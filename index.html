@@ -59,6 +59,8 @@ h1,h2,h3,h4{font-family:var(--display);color:var(--ink);letter-spacing:-.01em}
 .btn-primary{width:100%;background:var(--coral);color:#fff;border:0;border-radius:var(--radius-sm);padding:13px;font-size:15.5px;font-weight:600;margin-top:6px;transition:background .15s}
 .btn-primary:hover{background:var(--coral-deep)}
 .signin-note{font-size:12.5px;color:var(--ink-faint);margin-top:16px;text-align:center;line-height:1.5}
+.domain-note{font-size:12.5px;color:var(--ink-soft);margin:7px 0 0;line-height:1.45}
+.client-card .domain-chip{width:fit-content;max-width:100%;margin:-4px 0 12px;padding:4px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:11.5px;font-weight:600;color:var(--ink-soft);line-height:1.4;overflow-wrap:anywhere}
 .magic-hint{background:var(--teal-soft);border-radius:var(--radius-sm);padding:12px 14px;font-size:13px;color:var(--teal);margin-top:18px;display:flex;gap:8px;align-items:flex-start}
 
 /* ---------- app shell ---------- */
@@ -313,6 +315,80 @@ main{min-width:0}
 .explain-fig{margin:18px 0 0;padding:10px 10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .explain-fig .explain-shot{margin:0}
 .explain-fig figcaption{margin:11px 4px 0;padding-top:10px;border-top:1px solid var(--line-soft);font-size:13.5px;line-height:1.5;color:var(--ink)}
+/* ---------- page blocks (what learners read) ---------- */
+.blk{margin:20px 0}
+.blk-h{font-family:var(--display);color:var(--ink);line-height:1.25;letter-spacing:-.01em;margin:30px 0 8px}
+.blk-h1{font-size:26px;font-weight:700}
+.blk-h2{font-size:20px;font-weight:600}
+.blk-h3{font-size:16.5px;font-weight:600}
+.blk-rich{color:var(--ink);font-size:15.5px;line-height:1.7;overflow-wrap:anywhere}
+.blk-rich p,.blk-rich div{margin:0 0 10px}
+.blk-rich>:last-child{margin-bottom:0}
+.blk-rich ul{margin:8px 0 12px 24px;list-style:disc}
+.blk-rich ol{margin:8px 0 12px 24px;list-style:decimal}
+.blk-rich li{margin:4px 0}
+.blk-rich a{color:var(--teal);text-decoration:underline}
+.blk-rich blockquote{margin:10px 0;padding-left:14px;border-left:3px solid var(--line);color:var(--ink-soft)}
+.blk-callout{display:flex;gap:12px;align-items:flex-start;padding:15px 18px;border-radius:var(--radius-sm);border:1px solid var(--line)}
+.blk-callout .ico{font-size:18px;line-height:1.55;flex-shrink:0}
+.blk-callout .body{flex:1;min-width:0}
+.blk-callout-info{background:var(--teal-soft);border-color:#BDDAD6}
+.blk-callout-tip{background:#FEF7E0;border-color:#F1E0A6}
+.blk-callout-warning{background:var(--coral-soft);border-color:#F4C5BC}
+.blk-callout-success{background:var(--success-soft);border-color:#BCDCC9}
+.blk-divider{border:0;border-top:1px solid var(--line);margin:30px 0}
+.blk .explain-fig{margin:0}
+.blk-cap{margin:9px 4px 0;font-size:13.5px;line-height:1.5;color:var(--ink-soft)}
+.blk-video{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0F1720;border:1px solid var(--line)}
+.blk-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.blk-linkcard{display:flex;align-items:center;gap:13px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;transition:border-color .15s}
+.blk-linkcard:hover{border-color:var(--coral)}
+.blk-linkcard .t{flex:1;min-width:0;display:flex;flex-direction:column}
+.blk-linkcard .t b{font-size:14.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.blk-linkcard .t small{font-size:12.5px;color:var(--ink-faint)}
+.blk-linkcard .go{font-size:13px;font-weight:600;color:var(--coral-deep);flex-shrink:0}
+/* ---------- page-block editor (admin) ---------- */
+.add-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.btn-add.btn-add-alt{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.btn-add.btn-add-alt:hover{background:var(--bg);border-color:var(--coral)}
+.card-tools{display:flex;align-items:center;gap:2px}
+.card-tool{background:none;border:0;color:var(--ink-faint);font-size:14px;width:28px;height:26px;border-radius:6px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.card-tool:hover{background:var(--bg);color:var(--ink)}
+.bcard{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:var(--radius);padding:14px 20px 14px;margin-bottom:16px;box-shadow:var(--shadow);position:relative}
+.bcard.is-hidden{opacity:.62}
+.bcard-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.bcard-type{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--teal);display:inline-flex;gap:7px;align-items:center}
+.bc-seg{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px;background:var(--surface)}
+.bc-seg button{background:none;border:0;padding:6px 13px;font-size:13px;font-weight:600;color:var(--ink-soft)}
+.bc-seg button+button{border-left:1.5px solid var(--line)}
+.bc-seg button.active{background:var(--coral-soft);color:var(--coral-deep)}
+.bc-input{width:100%;border:1.5px solid var(--line);border-radius:var(--radius-sm);padding:10px 13px;font-size:15px;font-family:var(--body);color:var(--ink);background:var(--surface);margin-bottom:8px}
+.bc-input:hover{border-color:#C9D0D8}
+.bc-input:focus{border-color:var(--coral);outline:none;background:var(--bg)}
+.bc-heading.lvl1{font-size:24px;font-weight:700;font-family:var(--display)}
+.bc-heading.lvl2{font-size:19px;font-weight:600;font-family:var(--display)}
+.bc-heading.lvl3{font-size:16px;font-weight:600;font-family:var(--display)}
+.bc-upload{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1.5px dashed var(--line);border-radius:var(--radius-sm);background:var(--bg);padding:26px 16px;color:var(--ink-soft);font-size:14px;cursor:pointer;text-align:center}
+.bc-upload:hover,.bc-upload.drag,.bcard.drag .bc-upload{border-color:var(--coral);color:var(--coral-deep)}
+.bc-upload.busy{opacity:.6;pointer-events:none}
+.bc-imgprev img{display:block;max-width:100%;max-height:340px;border-radius:8px;border:1px solid var(--line);margin:0 auto;background:#fff}
+.bc-imgactions{display:flex;gap:8px;margin:10px 0}
+.bc-err{color:var(--coral-deep);font-size:13px;margin:8px 0}
+.bc-note{font-size:12.5px;color:var(--ink-faint);margin:4px 0 8px}
+.bc-note.ok{color:var(--success)}
+.bc-divider-prev{border:0;border-top:2px solid var(--line);margin:10px 0 6px}
+.bc-callout-info .rt-editor{background:var(--teal-soft)}
+.bc-callout-tip .rt-editor{background:#FEF7E0}
+.bc-callout-warning .rt-editor{background:var(--coral-soft)}
+.bc-callout-success .rt-editor{background:var(--success-soft)}
+.block-menu{position:fixed;z-index:80;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 36px rgba(27,36,48,.18);padding:6px;width:292px;display:none}
+.block-menu.show{display:block}
+.block-menu button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:8px;color:var(--ink)}
+.block-menu button:hover{background:var(--bg)}
+.block-menu .bm-ico{font-size:19px;width:28px;text-align:center;flex-shrink:0}
+.block-menu b{display:block;font-size:14px;font-weight:600}
+.block-menu small{display:block;color:var(--ink-faint);font-size:12.5px;line-height:1.35}
+.block-menu .bm-sep{height:1px;background:var(--line-soft);margin:5px 4px}
 .qcard-include{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:13.5px;font-weight:500;color:var(--ink-soft)}
 .qcard-include input{width:16px;height:16px;accent-color:var(--coral)}
 
@@ -610,6 +686,7 @@ main{min-width:0}
       <div class="field">
         <label for="workemail">Work email</label>
         <input id="workemail" type="email" placeholder="you@aprilhousing.com" required>
+        <p class="domain-note" id="domainNote" style="display:none"></p>
       </div>
       <p class="auth-error" id="authError" style="display:none"></p>
       <button type="submit" class="btn-primary" id="authSubmitBtn">Sign up</button>
@@ -833,6 +910,12 @@ main{min-width:0}
         <div class="slug-preview">Their site will be at: yourdomain.com/<b id="slugPreview">clientname</b></div>
       </div>
       <div class="form-row">
+        <label for="clientDomains">Limit sign-in to certain email domains <span style="font-weight:400;color:var(--ink-faint)">(optional)</span></label>
+        <input type="text" id="clientDomains" placeholder="e.g. withbanner.com, happy.co" autocomplete="off" spellcheck="false">
+        <div class="hint">Leave this blank and anyone with the link can sign up with any email. Add one or more domains (separated by commas) and only people with those email addresses can sign up or log in.</div>
+        <p class="auth-error" id="clientDomainsError" style="display:none"></p>
+      </div>
+      <div class="form-row">
         <label>Logo</label>
         <div class="upload-box" id="logoUploadBox">
           <div class="uicon">🖼️</div>
@@ -871,13 +954,17 @@ main{min-width:0}
     </div>
 
     <div class="section-head" style="margin-top:8px">
-      <h2 style="font-size:17px">Questions in this tab</h2>
+      <h2 style="font-size:17px">Content in this tab</h2>
     </div>
+    <p style="color:var(--ink-soft);font-size:13.5px;margin-bottom:16px">Mix guide blocks (headings, text, callouts, images, videos) and quiz questions in any order. Use ↑ ↓ to reorder, and ＋ on any card to add something right below it.</p>
     <div id="qcardList">
-      <!-- question cards injected here -->
+      <!-- question cards and page blocks injected here -->
     </div>
 
-    <button class="btn-add" id="addQuestionCardBtn" style="margin-bottom:20px">+ Add question</button>
+    <div class="add-row">
+      <button class="btn-add" id="addQuestionCardBtn">+ Add question</button>
+      <button class="btn-add btn-add-alt" id="addBlockBtn" type="button">+ Add page block ▾</button>
+    </div>
 
     <hr class="divider" style="margin:36px 0 24px">
     <div class="section-head">
@@ -1093,9 +1180,12 @@ function showCelebration(scorePct, isCourseComplete, onContinue, finale){
     overallEl.style.display = 'none';
     overallEl.innerHTML = '';
     textEl.style.display = '';
-    textEl.textContent = isCourseComplete
-      ? `You scored ${scorePct}% on this final section.`
-      : `You scored ${scorePct}% on this section.`;
+    // a guide-only section has no questions, so there is no score to announce
+    textEl.textContent = (typeof scorePct !== 'number')
+      ? (isCourseComplete ? 'You finished the final section.' : 'Section complete.')
+      : isCourseComplete
+        ? `You scored ${scorePct}% on this final section.`
+        : `You scored ${scorePct}% on this section.`;
   }
   const overlay = document.getElementById('celebrationOverlay');
   overlay.classList.add('show');
@@ -1109,40 +1199,72 @@ function showCelebration(scorePct, isCourseComplete, onContinue, finale){
   btn.addEventListener('click', handler);
 }
 
+// A request that never answers would leave the button stuck on "Saving…" forever — fail it after a while instead.
+function withTimeout(promise, ms, what){
+  let timer;
+  const timeout = new Promise((_, reject)=>{ timer = setTimeout(()=>reject(new Error((what||'The request')+' took too long')), ms); });
+  return Promise.race([promise, timeout]).finally(()=>clearTimeout(timer));
+}
+// just the ids of this course's tabs — a few bytes, versus the whole course with every screenshot
+async function fetchModuleIdsForClient(client){
+  const { data, error } = await sb.from('modules').select('id').eq('client_id', client.dbId);
+  if(error) throw error;
+  return (data||[]).map(r=>r.id);
+}
+function sameIds(freshIds, modules){
+  const have = new Set(modules.map(m=>m.id));
+  return freshIds.length===modules.length && freshIds.every(id=>have.has(id));
+}
+
 async function markModuleComplete(){
   if(!currentLearner || !activeLearnerModuleId) return;
   const btn = document.getElementById('completeBtn');
   const gateHint = document.getElementById('gateHint');
   btn.disabled = true;
   btn.textContent = 'Saving…';
+  const startedAt = performance.now();
 
-  // re-fetch the current tab list right now, rather than trusting whatever
-  // was loaded at login — avoids wrongly marking "all done" if a tab was
-  // added to this client after this learner's session started.
-  const freshModules = await fetchModulesForClient(currentClient);
-  sampleModules[currentClient.name] = freshModules;
-  const modules = freshModules;
+  let modules, progress, scorePct, allComplete;
+  try{
+    // Is the list of tabs still the one this learner loaded? An admin may have added or removed one since,
+    // and we must not wrongly mark the whole course "complete". Ask for just the tab IDs (a few bytes) and only
+    // re-download the full course in the rare case they differ — the full course includes every screenshot,
+    // which is what used to make this save take seconds.
+    async function reloadCourse(){
+      const reloaded = await withTimeout(fetchModulesForClient(currentClient), 40000, 'Reloading the course');
+      if(!reloaded.length) throw new Error('Could not reload the course');   // never swap the learner's course for nothing
+      sampleModules[currentClient.name] = reloaded;
+      return reloaded;
+    }
+    modules = sampleModules[currentClient.name] || [];
+    if(currentClient.dbId){
+      const freshIds = await withTimeout(fetchModuleIdsForClient(currentClient), 20000, 'Checking the course');
+      if(!sameIds(freshIds, modules)) modules = await reloadCourse();
+    } else {
+      modules = await reloadCourse();
+    }
 
-  const scorePct = currentModuleScore.total > 0
-    ? Math.round((currentModuleScore.correct / currentModuleScore.total) * 100)
-    : 100;
-  const progress = {
-    ...(currentLearner.progress||{}),
-    [activeLearnerModuleId]: { done:true, correct: currentModuleScore.correct, total: currentModuleScore.total, scorePct }
-  };
-  const allComplete = modules.length>0 && modules.every(m=>progress[m.id] && progress[m.id].done);
+    scorePct = currentModuleScore.total > 0
+      ? Math.round((currentModuleScore.correct / currentModuleScore.total) * 100)
+      : 100;
+    progress = {
+      ...(currentLearner.progress||{}),
+      [activeLearnerModuleId]: { done:true, correct: currentModuleScore.correct, total: currentModuleScore.total, scorePct }
+    };
+    allComplete = modules.length>0 && modules.every(m=>progress[m.id] && progress[m.id].done);
 
-  const { error } = await sb.rpc('save_progress', {
-    p_learner_id: currentLearner.id, p_progress: progress, p_completed: allComplete
-  });
-
-  if(error){
-    console.error('save_progress error:', error);
+    const { error } = await withTimeout(sb.rpc('save_progress', {
+      p_learner_id: currentLearner.id, p_progress: progress, p_completed: allComplete
+    }), 20000, 'Saving');
+    if(error) throw error;
+  } catch(err){
+    console.error('Saving progress failed:', err);
     btn.textContent = 'Mark module complete';
     btn.disabled = false;
     gateHint.textContent = "Couldn't save — check your connection and try again.";
     return;
   }
+  console.info('Progress saved in ' + Math.round(performance.now() - startedAt) + ' ms');
 
   currentLearner.progress = progress;
   renderLearnerNav();
@@ -1151,7 +1273,7 @@ async function markModuleComplete(){
     overall: overallScoreOf(progress),
     rows: modules.map(m=>({ title: m.title, correct: (progress[m.id]||{}).correct, total: (progress[m.id]||{}).total }))
   } : null;
-  showCelebration(scorePct, allComplete, ()=>{
+  showCelebration(currentModuleScore.total > 0 ? scorePct : null, allComplete, ()=>{
     renderActiveLearnerModule();
   }, finale);
 }
@@ -1479,7 +1601,7 @@ function renderActiveLearnerModule(){
   }
 
   const priorScore = currentLearner && currentLearner.progress && currentLearner.progress[mod.id];
-  if(alreadyDone && priorScore && typeof priorScore.scorePct === 'number'){
+  if(alreadyDone && priorScore && typeof priorScore.scorePct === 'number' && priorScore.total > 0){
     const pill = document.createElement('div');
     pill.className = 'score-pill';
     pill.textContent = `Your score: ${priorScore.scorePct}% (${priorScore.correct}/${priorScore.total})`;
@@ -1509,10 +1631,20 @@ function renderActiveLearnerModule(){
     checkAllAnswered();
   }
 
-  if(questions.length===0){
-    container.innerHTML += `<div class="quiz"><p style="color:var(--ink-faint);font-style:italic;margin:0">No questions published yet for this section.</p></div>`;
+  // page blocks and questions are ONE list in the order the admin arranged them
+  const items = orderedContent(mod, true);
+  if(items.length===0){
+    container.innerHTML += `<div class="quiz"><p style="color:var(--ink-faint);font-style:italic;margin:0">Nothing published yet for this section.</p></div>`;
   } else {
-    questions.forEach((q,qi)=>{
+    let qCounter = 0;
+    items.forEach(item=>{
+      if(item.kind==='b'){
+        const bel = renderBlockEl(item.item);
+        if(bel) container.appendChild(bel);
+        return;
+      }
+      const q = item.item;
+      const qi = qCounter++;
       const block = document.createElement('div');
       block.className = 'quiz';
       container.appendChild(block);
@@ -1646,6 +1778,7 @@ async function loadAnswerKey(client){
       section.innerHTML += `<p style="color:var(--ink-faint);font-style:italic">No published questions in this section.</p>`;
       return;
     }
+    // the answer key is about the questions only — guide blocks aren't part of it
     questions.forEach((q,qi)=>renderAnswerKeyQuestion(section, q, `${mi}-${qi}`));
   });
 }
@@ -1745,7 +1878,9 @@ async function fetchClients(){
   if(error){ console.error('Failed to load clients:', error); return; }
   clients = (data||[]).map(row => ({
     dbId: row.id, name: row.name, slug: row.slug, initials: row.initials,
-    logo: row.logo || null, archived: row.archived
+    logo: row.logo || null, archived: row.archived,
+    // missing/null column (SQL not run yet, or no limit set) = open to any email
+    allowedDomains: Array.isArray(row.allowed_domains) ? row.allowed_domains.filter(Boolean) : []
   }));
 }
 
@@ -1814,6 +1949,26 @@ async function loadProgressDashboard(){
 let editingIndex = null;
 
 function slugify(name){ return name.trim().toLowerCase().replace(/[^a-z0-9]+/g,''); }
+
+/* ---- optional email-domain limit (per client) ----
+   Blank list = anyone with the link. The database enforces it; this is just the editing + messaging side. */
+const DOMAIN_RE = /^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
+function parseDomainList(raw){
+  const domains = [], invalid = [];
+  String(raw||'').split(/[\s,;]+/).forEach(tok=>{
+    const shown = tok.trim(); if(!shown) return;
+    const d = shown.toLowerCase().replace(/^@+/, '');
+    if(!DOMAIN_RE.test(d)){ invalid.push(shown); return; }
+    if(!domains.includes(d)) domains.push(d);
+  });
+  return { domains, invalid };
+}
+// ['a.com','b.com','c.com'] -> "@a.com, @b.com or @c.com"
+function domainsPhrase(list){
+  const at = (list||[]).map(d=>'@'+d);
+  if(at.length<=1) return at[0]||'';
+  return at.slice(0,-1).join(', ') + ' or ' + at[at.length-1];
+}
 
 /* ---------- Supabase connection ---------- */
 const SITE_ORIGIN = 'https://banner-university.onrender.com';
@@ -1917,6 +2072,80 @@ function explanationBodyHtml(q){
 }
 function wireExplanationZoom(container){
   container.querySelectorAll('.hs-zoom-viewport').forEach(wireHsZoom);
+}
+
+/* ---------- rendering page blocks for learners ---------- */
+// Only these video sites become an inline player. Any other web address is shown as a plain link card,
+// so a pasted address can never put an arbitrary page inside ours.
+function embedInfo(raw){
+  let u;
+  try{ u = new URL(String(raw||'').trim()); }catch(_){ return null; }
+  if(u.protocol!=='https:' && u.protocol!=='http:') return null;
+  const host = u.hostname.toLowerCase().replace(/^(www|m)\./,'');
+  let m;
+  if(host==='youtube.com' || host==='youtube-nocookie.com'){
+    let id = u.searchParams.get('v');
+    if(!id && (m = u.pathname.match(/^\/(?:embed|shorts|live)\/([\w-]{11})/))) id = m[1];
+    if(id && /^[\w-]{11}$/.test(id)) return { kind:'video', provider:'YouTube', src:'https://www.youtube-nocookie.com/embed/'+id };
+  } else if(host==='youtu.be'){
+    m = u.pathname.match(/^\/([\w-]{11})(?:$|\/)/);
+    if(m) return { kind:'video', provider:'YouTube', src:'https://www.youtube-nocookie.com/embed/'+m[1] };
+  } else if(host==='loom.com'){
+    m = u.pathname.match(/^\/(?:share|embed)\/([a-f0-9]{32})/i);
+    if(m) return { kind:'video', provider:'Loom', src:'https://www.loom.com/embed/'+m[1] };
+  } else if(host==='vimeo.com' || host==='player.vimeo.com'){
+    m = u.pathname.match(/^\/(?:video\/)?(\d{6,})/);
+    if(m){
+      const h = u.searchParams.get('h');
+      return { kind:'video', provider:'Vimeo', src:'https://player.vimeo.com/video/'+m[1] + (h && /^[a-f0-9]+$/i.test(h) ? '?h='+h : '') };
+    }
+  }
+  return { kind:'link', href:u.href, host };
+}
+function safeImageSrc(src){
+  const s = String(src||'').trim();
+  return /^(https?:\/\/|data:image\/)/i.test(s) ? s : '';
+}
+// one block -> a DOM element (or null when it has nothing to show, so empty blocks never leave gaps)
+function renderBlockEl(b){
+  const d = (b && b.data) || {};
+  const el = document.createElement('div');
+  el.className = 'blk blk-type-' + b.type;   // NOT "blk-callout"/"blk-divider": those are the inner elements' own styles
+  if(b.type==='heading'){
+    const text = String(d.text||'').trim();
+    if(!text) return null;
+    const lvl = [1,2,3].includes(+d.level) ? +d.level : 2;
+    el.innerHTML = `<h${lvl+1} class="blk-h blk-h${lvl}">${escapeHtml(text)}</h${lvl+1}>`;
+  } else if(b.type==='text'){
+    const h = richHtml(d.html);
+    if(!h) return null;
+    el.innerHTML = `<div class="blk-rich">${h}</div>`;
+  } else if(b.type==='callout'){
+    const h = richHtml(d.html);
+    if(!h) return null;
+    const v = CALLOUT_VARIANTS[d.variant] ? d.variant : 'info';
+    el.innerHTML = `<div class="blk-callout blk-callout-${v}" role="note"><span class="ico" aria-hidden="true">${CALLOUT_VARIANTS[v].icon}</span><div class="body blk-rich">${h}</div></div>`;
+  } else if(b.type==='divider'){
+    el.innerHTML = '<hr class="blk-divider">';
+  } else if(b.type==='image'){
+    const src = safeImageSrc(d.src);
+    if(!src) return null;
+    const cap = String(d.caption||'').trim();
+    el.innerHTML = `<figure class="explain-fig">${HS_ZOOM_OPEN}<div class="explain-shot"><img src="${escapeHtml(src)}" alt="${escapeHtml(cap)}"></div>${HS_ZOOM_CLOSE}${cap ? `<figcaption>${escapeHtml(cap)}</figcaption>` : ''}</figure>`;
+    wireExplanationZoom(el);
+  } else if(b.type==='embed'){
+    const info = embedInfo(d.url);
+    if(!info) return null;
+    const cap = String(d.caption||'').trim();
+    if(info.kind==='video'){
+      el.innerHTML = `<div class="blk-video"><iframe src="${escapeHtml(info.src)}" title="${escapeHtml(cap || info.provider+' video')}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"></iframe></div>${cap ? `<div class="blk-cap">${escapeHtml(cap)}</div>` : ''}`;
+    } else {
+      el.innerHTML = `<a class="blk-linkcard" href="${escapeHtml(info.href)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🔗</span><span class="t"><b>${escapeHtml(cap || info.host)}</b><small>${escapeHtml(info.host)}</small></span><span class="go">Open ↗</span></a>`;
+    }
+  } else {
+    return null;   // a block type this version doesn't know — skip it rather than break the page
+  }
+  return el;
 }
 
 function escapeHtml(str){
@@ -2109,7 +2338,22 @@ function setClientLogoEl(el, client){
 function brandSigninFor(client){
   setClientLogoEl(document.getElementById('signinClientLogo'), client);
   document.getElementById('signinClientName').textContent = client.name;
-  document.getElementById('workemail').placeholder = `you@${client.slug}.com`;
+  const doms = client.allowedDomains || [];
+  document.getElementById('workemail').placeholder = `you@${doms.length ? doms[0] : client.slug+'.com'}`;
+  const note = document.getElementById('domainNote');
+  if(doms.length){
+    note.textContent = `Sign-in is limited to ${domainsPhrase(doms)} email addresses.`;
+    note.style.display = 'block';
+  } else {
+    note.textContent = '';
+    note.style.display = 'none';
+  }
+}
+function domainBlockedMessage(client){
+  const doms = (client && client.allowedDomains) || [];
+  return doms.length
+    ? `This training is only open to ${domainsPhrase(doms)} email addresses. Please use your work email.`
+    : 'That email address can’t be used for this training. Please use your work email.';
 }
 function brandSidebarFor(client){
   setClientLogoEl(document.getElementById('sbClientLogo'), client);
@@ -2131,8 +2375,38 @@ function dbQuestionToLocal(row){
     dbId: row.id, type: row.type, question: row.question || '',
     options: row.options || [], correctIndex: row.correct_index,
     slides,
-    explanation: row.explanation || '', explanationImages: dbExplanationImages(row), published: !!row.published
+    explanation: row.explanation || '', explanationImages: dbExplanationImages(row), published: !!row.published,
+    sortOrder: row.sort_order
   };
+}
+
+/* ---------- page blocks (headings, text, callouts, dividers, images, video) ----------
+   Blocks live in their own table but share ONE ordering with the quiz questions, so a block can sit
+   between any two questions. `data` holds each block type's own fields. */
+const BLOCK_TYPES = ['heading','text','callout','divider','image','embed'];
+const CALLOUT_VARIANTS = {
+  info:    { icon:'ℹ️', label:'Info' },
+  tip:     { icon:'💡', label:'Tip' },
+  warning: { icon:'⚠️', label:'Warning' },
+  success: { icon:'✅', label:'Success' }
+};
+// false once we learn the module_blocks table hasn't been created yet (so old workflows keep working until the SQL is run)
+let blocksTableAvailable = null;
+function dbBlockToLocal(row){
+  const d = (row.data && typeof row.data === 'object') ? row.data : {};
+  return { dbId: row.id, type: row.type, data: d, published: row.published !== false, sortOrder: row.sort_order };
+}
+function localBlockToDbRow(b, moduleId, clientId, sortOrder){
+  return { module_id: moduleId, client_id: clientId, type: b.type, data: b.data || {}, published: b.published !== false, sort_order: sortOrder };
+}
+// questions and blocks as ONE ordered list: [{kind:'q'|'b', item, sortOrder}]
+function orderedContent(mod, publishedOnly){
+  const qs = (mod.questions||[]).filter(q=>!publishedOnly || q.published).map(q=>({ kind:'q', item:q, sortOrder:q.sortOrder }));
+  const bs = (mod.blocks||[]).filter(b=>!publishedOnly || b.published!==false).map(b=>({ kind:'b', item:b, sortOrder:b.sortOrder }));
+  return qs.concat(bs)
+    .map((x,i)=>({ x, key: Number.isFinite(x.sortOrder) ? x.sortOrder : 1e9+i, i }))
+    .sort((a,b)=> a.key-b.key || a.i-b.i)
+    .map(o=>o.x);
 }
 // quizzes saved before captions existed kept ONE screenshot in explanation_image — still shown, now as the first of the list
 function dbExplanationImages(row){
@@ -2192,15 +2466,26 @@ async function fetchModulesForClient(client){
   const [
     { data: moduleRows, error: modErr },
     { data: qRows, error: qErr },
-    { data: fRows, error: fErr }
+    { data: fRows, error: fErr },
+    { data: bRows, error: bErr }
   ] = await Promise.all([
     sb.from('modules').select('*').eq('client_id', clientDbId).order('sort_order'),
     sb.from('quiz_questions').select('*').eq('client_id', clientDbId).order('sort_order'),
-    sb.from('glossary_terms').select('*').eq('client_id', clientDbId).order('sort_order')
+    sb.from('glossary_terms').select('*').eq('client_id', clientDbId).order('sort_order'),
+    sb.from('module_blocks').select('*').eq('client_id', clientDbId).order('sort_order')
   ]);
   if(modErr){ console.error('Error loading modules:', modErr); return []; }
   if(qErr) console.error('Error loading questions:', qErr);
   if(fErr) console.error('Error loading flashcards:', fErr);
+  // The blocks table only exists once banner-university-module-blocks.sql has been run. Until then,
+  // everything else keeps working exactly as before — blocks are simply empty.
+  if(bErr){
+    const missing = bErr.code==='42P01' || bErr.code==='PGRST205' || /module_blocks/.test(bErr.message||'');
+    if(missing) blocksTableAvailable = false;
+    console.warn('Page blocks unavailable:', bErr.message || bErr);
+  } else {
+    blocksTableAvailable = true;
+  }
 
   const questionsByModule = {};
   (qRows||[]).forEach(row=>{
@@ -2211,9 +2496,15 @@ async function fetchModulesForClient(client){
     (flashcardsByModule[row.module_id] = flashcardsByModule[row.module_id] || []).push(dbFlashcardToLocal(row));
   });
 
+  const blocksByModule = {};
+  (bRows||[]).forEach(row=>{
+    (blocksByModule[row.module_id] = blocksByModule[row.module_id] || []).push(dbBlockToLocal(row));
+  });
+
   return (moduleRows||[]).map(mrow => ({
     id: mrow.id, dbId: mrow.id, title: mrow.title,
     questions: questionsByModule[mrow.id] || [],
+    blocks: blocksByModule[mrow.id] || [],
     flashcards: flashcardsByModule[mrow.id] || []
   }));
 }
@@ -2275,6 +2566,8 @@ document.getElementById('signinForm').addEventListener('submit', async e=>{
           errorEl.textContent = 'This email is already registered. Try logging in instead.';
         } else if(error.message.includes('invalid_client')){
           errorEl.textContent = "This link isn't recognized. Please check it with your training administrator.";
+        } else if(error.message.includes('email_domain_not_allowed')){
+          errorEl.textContent = domainBlockedMessage(currentClient);
         } else {
           errorEl.textContent = 'Something went wrong. Please try again.';
         }
@@ -2289,7 +2582,9 @@ document.getElementById('signinForm').addEventListener('submit', async e=>{
         p_email: email, p_client_slug: currentClient.slug
       });
       if(error || !data || data.length===0){
-        errorEl.textContent = "We couldn't find an account with that email for this link. Click Sign up above to create one.";
+        errorEl.textContent = (error && String(error.message||'').includes('email_domain_not_allowed'))
+          ? domainBlockedMessage(currentClient)
+          : "We couldn't find an account with that email for this link. Click Sign up above to create one.";
         errorEl.style.display='block';
         return;
       }
@@ -2544,6 +2839,7 @@ function clientCardTemplate(c, idx){
       <button type="button" class="danger" data-role="deletebtn">Delete permanently</button>
     </div>
     <div class="chead"><div class="clogo">${logo}</div><h4>${escapeHtml(c.name)}</h4></div>
+    ${(c.allowedDomains && c.allowedDomains.length) ? `<div class="domain-chip" data-role="domainchip" title="Only these email domains can sign up or log in">🔒 ${c.allowedDomains.map(d=>'@'+escapeHtml(d)).join(', ')}</div>` : ''}
     <div class="link-row">
       <span class="link-label">Learner:</span>
       <a href="${SITE_ORIGIN}/${c.slug}" target="_blank" rel="noopener" title="${SITE_ORIGIN}/${c.slug}">${SITE_ORIGIN}/${c.slug}</a>
@@ -2680,6 +2976,8 @@ document.getElementById('clientCardsList').addEventListener('click', (e)=>{
     document.getElementById('clientPanelTitle').textContent = 'Edit client';
     document.getElementById('newClientName').value = c.name;
     document.getElementById('slugPreview').textContent = c.slug;
+    document.getElementById('clientDomains').value = (c.allowedDomains||[]).join(', ');
+    document.getElementById('clientDomainsError').style.display = 'none';
     document.getElementById('logoPreviewWrap').innerHTML = c.logo ? `<div class="upload-preview" style="margin-top:10px"><img src="${escapeHtml(c.logo)}"><span class="fname">Current logo</span></div>` : '';
     document.getElementById('saveClientBtn').textContent = 'Save changes';
     document.getElementById('addClientPanel').style.display='block';
@@ -2740,6 +3038,8 @@ document.getElementById('showAddClient').addEventListener('click', ()=>{
   document.getElementById('clientPanelTitle').textContent = 'Add a new client';
   document.getElementById('newClientName').value='';
   document.getElementById('slugPreview').textContent='clientname';
+  document.getElementById('clientDomains').value='';
+  document.getElementById('clientDomainsError').style.display='none';
   document.getElementById('logoPreviewWrap').innerHTML='';
   document.getElementById('saveClientBtn').textContent = 'Save client';
   document.getElementById('addClientPanel').style.display='block';
@@ -2772,6 +3072,17 @@ document.getElementById('saveClientBtn').addEventListener('click', async ()=>{
   const logoImg = document.getElementById('logoPreviewWrap').querySelector('img');
   const logo = logoImg ? logoImg.src : null;
 
+  // optional email-domain limit: blank = open to anyone with the link
+  const { domains, invalid: badDomains } = parseDomainList(document.getElementById('clientDomains').value);
+  const domErrEl = document.getElementById('clientDomainsError');
+  if(badDomains.length){
+    domErrEl.textContent = `These don’t look like email domains: ${badDomains.join(', ')}. Use just the part after the @, like withbanner.com.`;
+    domErrEl.style.display = 'block';
+    document.getElementById('clientDomains').focus();
+    return;
+  }
+  domErrEl.style.display = 'none';
+
   const btn = document.getElementById('saveClientBtn');
   const originalBtnText = btn.textContent;
   btn.disabled = true;
@@ -2781,8 +3092,11 @@ document.getElementById('saveClientBtn').addEventListener('click', async ()=>{
     if(editingIndex !== null){
       const old = clients[editingIndex];
       const finalLogo = logo || old.logo;
+      const patch = { name, slug, initials, logo: finalLogo };
+      // Only send the column when it matters, so saving still works before the database update has been run.
+      if(domains.length || (old.allowedDomains||[]).length) patch.allowed_domains = domains.length ? domains : null;
       const { error } = await sb.from('clients')
-        .update({ name, slug, initials, logo: finalLogo })
+        .update(patch)
         .eq('id', old.dbId);
       if(error) throw error;
 
@@ -2792,13 +3106,15 @@ document.getElementById('saveClientBtn').addEventListener('click', async ()=>{
         activeModuleId[name] = activeModuleId[old.name];
         delete activeModuleId[old.name];
       }
-      clients[editingIndex] = {...old, name, slug, initials, logo: finalLogo};
+      clients[editingIndex] = {...old, name, slug, initials, logo: finalLogo, allowedDomains: domains};
     } else {
+      const row = { name, slug, initials, logo, archived:false };
+      if(domains.length) row.allowed_domains = domains;
       const { data: inserted, error } = await sb.from('clients')
-        .insert({ name, slug, initials, logo, archived:false })
+        .insert(row)
         .select().single();
       if(error) throw error;
-      clients.push({ dbId: inserted.id, name, slug, initials, logo, archived:false });
+      clients.push({ dbId: inserted.id, name, slug, initials, logo, archived:false, allowedDomains: domains });
       sampleModules[name] = [];
     }
     renderClientCards();
@@ -2806,12 +3122,20 @@ document.getElementById('saveClientBtn').addEventListener('click', async ()=>{
     document.getElementById('clientSavedToast').classList.add('show');
     document.getElementById('newClientName').value='';
     document.getElementById('slugPreview').textContent='clientname';
+    document.getElementById('clientDomains').value='';
     document.getElementById('logoPreviewWrap').innerHTML='';
     editingIndex = null;
     setTimeout(()=>document.getElementById('clientSavedToast').classList.remove('show'), 3500);
   } catch(err){
     console.error('Save client failed:', err);
-    openModal({ title:'Could not save client', body:'Something went wrong saving to the database: '+(err.message||String(err)), confirmText:'OK', onConfirm:()=>{} });
+    const msg = (err && err.message) || String(err);
+    openModal({
+      title:'Could not save client',
+      body: /allowed_domains/.test(msg)
+        ? 'The email-domain limit needs a one-time database update first. Run banner-university-allowed-domains.sql in the Supabase SQL Editor, then try saving again. (Or clear the email-domain box to save without it.)'
+        : 'Something went wrong saving to the database: '+msg,
+      confirmText:'OK', onConfirm:()=>{}
+    });
   } finally {
     btn.disabled = false;
     btn.textContent = originalBtnText;
@@ -2958,7 +3282,12 @@ function qcardTemplate(q){
   return `<div class="qcard" data-id="${id}" data-type="${type}">
     <div class="qcard-top">
       <span class="qcard-badge${q.published?'':' unpub'}">${q.published?'Published':'Not published'}</span>
-      <button class="qcard-remove" data-role="remove" type="button" title="Remove question">✕</button>
+      <div class="card-tools">
+        <button class="card-tool" data-role="cardadd" type="button" title="Add something below this">＋</button>
+        <button class="card-tool" data-role="cardup" type="button" title="Move up">↑</button>
+        <button class="card-tool" data-role="carddown" type="button" title="Move down">↓</button>
+        <button class="qcard-remove" data-role="remove" type="button" title="Remove question">✕</button>
+      </div>
     </div>
     <div class="qtype-toggle">
       <button type="button" class="qtype-btn${type==='mcq'?' active':''}" data-role="settype" data-type="mcq">Multiple choice</button>
@@ -3421,12 +3750,14 @@ function hsInitCard(cardEl, q){
   hsActiveCard = cardEl;
 }
 
-function mountQcard(q){
+function mountQcard(q, afterEl){
   const html = qcardTemplate(q);
   const temp = document.createElement('div');
   temp.innerHTML = html;
   const cardEl = temp.firstElementChild;
-  document.getElementById('qcardList').appendChild(cardEl);
+  const list = document.getElementById('qcardList');
+  if(afterEl && afterEl.parentElement===list) list.insertBefore(cardEl, afterEl.nextSibling);   // "＋ below this card"
+  else list.appendChild(cardEl);
   cardEl.expImages = (q.explanationImages||[]).map(x=>({ src:x.src, caption:x.caption||'' }));
   renderExpShots(cardEl);
   if(q.type==='hotspot'){
@@ -3440,6 +3771,386 @@ function mountQcard(q){
   }
   return cardEl;
 }
+
+/* ---------- page-block editor (admin) ---------- */
+const BLOCK_META = {
+  heading: { icon:'🔠', label:'Heading',      hint:'A section title — three sizes' },
+  text:    { icon:'📝', label:'Text',         hint:'Paragraphs, lists, links, bold…' },
+  callout: { icon:'💡', label:'Callout',      hint:'Make a tip, note or warning stand out' },
+  divider: { icon:'➖', label:'Divider',      hint:'A thin line between parts of a guide' },
+  image:   { icon:'🖼️', label:'Image',        hint:'A screenshot or photo, with a caption' },
+  embed:   { icon:'▶️', label:'Video / link', hint:'YouTube, Loom or Vimeo — or any web link' }
+};
+let bcardCounter = 0;
+
+function rtEditorHtml(stored, placeholder){
+  const h = richHtml(stored);
+  return `<div class="rt-editor-wrap">
+    <div class="rt-toolbar" data-role="rtToolbar">
+      <button type="button" class="rt-btn" data-cmd="bold" title="Bold (Ctrl/⌘+B)"><b>B</b></button>
+      <button type="button" class="rt-btn" data-cmd="italic" title="Italic (Ctrl/⌘+I)"><i>I</i></button>
+      <button type="button" class="rt-btn" data-cmd="underline" title="Underline (Ctrl/⌘+U)"><u>U</u></button>
+      <span class="rt-sep"></span>
+      <button type="button" class="rt-btn" data-cmd="insertUnorderedList" title="Bulleted list">• List</button>
+      <button type="button" class="rt-btn" data-cmd="insertOrderedList" title="Numbered list">1. List</button>
+      <span class="rt-sep"></span>
+      <button type="button" class="rt-btn" data-cmd="link" title="Add or remove a link">🔗 Link</button>
+      <button type="button" class="rt-btn" data-cmd="clear" title="Clear formatting">Clear</button>
+    </div>
+    <div class="rt-editor${h?'':' is-empty'}" contenteditable="true" data-role="rtEditor" data-placeholder="${escapeHtml(placeholder)}">${h}</div>
+  </div>`;
+}
+
+function blockCardTemplate(b){
+  const id = 'bc'+(bcardCounter++);
+  const d = b.data || {};
+  const meta = BLOCK_META[b.type] || { icon:'▫️', label:b.type };
+  let attrs = '', body = '';
+  if(b.type==='heading'){
+    const lvl = [1,2,3].includes(+d.level) ? +d.level : 2;
+    attrs = ` data-level="${lvl}"`;
+    body = `<div class="bc-seg" role="group" aria-label="Heading size">${[1,2,3].map(n=>`<button type="button" data-role="bhlevel" data-level="${n}" class="${n===lvl?'active':''}">H${n}</button>`).join('')}</div>
+      <input type="text" class="bc-input bc-heading lvl${lvl}" data-role="bheadtext" placeholder="Heading text" value="${escapeHtml(d.text||'')}">`;
+  } else if(b.type==='text'){
+    body = rtEditorHtml(d.html, 'Write something — use the toolbar for bold, lists and links…');
+  } else if(b.type==='callout'){
+    const v = CALLOUT_VARIANTS[d.variant] ? d.variant : 'info';
+    attrs = ` data-variant="${v}"`;
+    body = `<div class="bc-seg" role="group" aria-label="Callout style">${Object.keys(CALLOUT_VARIANTS).map(k=>`<button type="button" data-role="bvariant" data-variant="${k}" class="${k===v?'active':''}">${CALLOUT_VARIANTS[k].icon} ${CALLOUT_VARIANTS[k].label}</button>`).join('')}</div>
+      <div class="bc-callout-${v}" data-role="bcalloutwrap">${rtEditorHtml(d.html, 'What should learners not miss?')}</div>`;
+  } else if(b.type==='divider'){
+    body = `<hr class="bc-divider-prev"><div class="bc-note">A thin line appears here — handy for separating parts of a guide.</div>`;
+  } else if(b.type==='image'){
+    body = `<div data-role="bimgarea"></div>
+      <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none" data-role="bimgInput">
+      <input type="text" class="bc-input" data-role="bcaption" placeholder="Caption (optional) — say what to look at" value="${escapeHtml(d.caption||'')}">`;
+  } else if(b.type==='embed'){
+    body = `<input type="text" class="bc-input" data-role="bembedurl" placeholder="Paste a YouTube, Loom or Vimeo address — or any web link" value="${escapeHtml(d.url||'')}">
+      <div class="bc-note" data-role="bembedstatus"></div>
+      <input type="text" class="bc-input" data-role="bcaption" placeholder="Caption (optional)" value="${escapeHtml(d.caption||'')}">`;
+  }
+  const shown = b.published !== false;
+  return `<div class="bcard${shown?'':' is-hidden'}" data-id="${id}" data-type="${b.type}"${attrs}>
+    <div class="bcard-top">
+      <span class="bcard-type"><span aria-hidden="true">${meta.icon}</span> ${escapeHtml(meta.label)}</span>
+      <div class="card-tools">
+        <button class="card-tool" data-role="cardadd" type="button" title="Add something below this">＋</button>
+        <button class="card-tool" data-role="cardup" type="button" title="Move up">↑</button>
+        <button class="card-tool" data-role="carddown" type="button" title="Move down">↓</button>
+        <button class="qcard-remove" data-role="bremove" type="button" title="Remove this block">✕</button>
+      </div>
+    </div>
+    ${body}
+    <label class="qcard-include"><input type="checkbox" data-role="bshow" ${shown?'checked':''}> Show to learners</label>
+  </div>`;
+}
+
+function mountBlockCard(b, afterEl){
+  const temp = document.createElement('div');
+  temp.innerHTML = blockCardTemplate(b);
+  const card = temp.firstElementChild;
+  const list = document.getElementById('qcardList');
+  if(afterEl && afterEl.parentElement===list) list.insertBefore(card, afterEl.nextSibling);
+  else list.appendChild(card);
+  if(b.type==='image'){ card.blkImageSrc = (b.data && b.data.src) || ''; renderBlockImage(card); }
+  if(b.type==='embed') updateEmbedStatus(card);
+  return card;
+}
+
+function collectBlockData(card){
+  const type = card.dataset.type;
+  const published = card.querySelector('[data-role="bshow"]').checked;
+  const q = sel => card.querySelector(sel);
+  let data = {};
+  if(type==='heading') data = { level: +card.dataset.level || 2, text: q('[data-role="bheadtext"]').value.trim() };
+  else if(type==='text') data = { html: richToStored(q('[data-role="rtEditor"]')) };
+  else if(type==='callout') data = { variant: card.dataset.variant || 'info', html: richToStored(q('[data-role="rtEditor"]')) };
+  else if(type==='image') data = { src: card.blkImageSrc || '', caption: q('[data-role="bcaption"]').value.trim() };
+  else if(type==='embed') data = { url: q('[data-role="bembedurl"]').value.trim(), caption: q('[data-role="bcaption"]').value.trim() };
+  return { type, data, published };
+}
+// a block with nothing in it (dividers are the point of themselves) isn't worth saving
+function blockIsEmpty(b){
+  const d = b.data || {};
+  if(b.type==='divider') return false;
+  if(b.type==='heading') return !d.text;
+  if(b.type==='text' || b.type==='callout') return !d.html;
+  if(b.type==='image') return !d.src;
+  if(b.type==='embed') return !d.url;
+  return true;
+}
+
+function updateEmbedStatus(card){
+  const input = card.querySelector('[data-role="bembedurl"]');
+  const status = card.querySelector('[data-role="bembedstatus"]');
+  if(!input || !status) return;
+  const v = input.value.trim();
+  status.className = 'bc-note';
+  if(!v){ status.textContent = 'Videos from YouTube, Loom and Vimeo play right inside the page.'; return; }
+  const info = embedInfo(v);
+  if(!info){ status.textContent = "That doesn't look like a web address (it should start with https://)."; return; }
+  if(info.kind==='video'){ status.classList.add('ok'); status.textContent = '✓ ' + info.provider + ' video — it will play right inside the page.'; }
+  else status.textContent = "This site can't play inside the page, so learners will see a link card that opens it in a new tab.";
+}
+
+/* ---- image upload (Supabase Storage) ---- */
+const UPLOAD_MAX_W = 2400;
+const UPLOAD_TYPES = ['image/png','image/jpeg','image/webp','image/gif'];
+const UPLOAD_MAX_BYTES = 25 * 1024 * 1024;
+function validateImageFile(file){
+  if(!file) return 'No file chosen.';
+  if(!UPLOAD_TYPES.includes(file.type)) return 'Please choose a PNG, JPG, WebP or GIF image.';
+  if(file.size > UPLOAD_MAX_BYTES) return 'That image is over 25 MB — please use a smaller one.';
+  return '';
+}
+// big screenshots are scaled down before upload (smaller = faster for learners); anything we can't shrink goes up as-is
+async function prepareImageForUpload(file){
+  if(file.type==='image/gif') return file;                      // keep animations intact
+  try{
+    if(typeof createImageBitmap !== 'function') return file;
+    const bmp = await createImageBitmap(file);
+    if(bmp.width <= UPLOAD_MAX_W){ if(bmp.close) bmp.close(); return file; }
+    const canvas = document.createElement('canvas');
+    canvas.width = UPLOAD_MAX_W;
+    canvas.height = Math.round(bmp.height * (UPLOAD_MAX_W / bmp.width));
+    canvas.getContext('2d').drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    if(bmp.close) bmp.close();
+    const blob = await new Promise(res=>canvas.toBlob(res, file.type, 0.9));
+    return (blob && blob.size < file.size) ? blob : file;
+  } catch(_){ return file; }
+}
+function imageExtFor(type){ return ({ 'image/png':'png', 'image/jpeg':'jpg', 'image/webp':'webp', 'image/gif':'gif' })[type] || 'png'; }
+function friendlyUploadError(err){
+  const msg = (err && (err.message || err.error)) ? String(err.message || err.error) : String(err||'');
+  if(/bucket not found/i.test(msg)) return "Image storage isn't set up yet. Run banner-university-module-blocks.sql in Supabase, then try again.";
+  if(/row-level security|not authorized|unauthorized|jwt|403/i.test(msg)) return 'Only signed-in Banner admins can upload images. Try signing in again.';
+  if(/too large|payload|413|exceed/i.test(msg)) return 'That image is too large to upload.';
+  return "Couldn't upload that image: " + msg;
+}
+async function uploadTrainingImage(file, clientDbId){
+  const bad = validateImageFile(file);
+  if(bad) throw new Error(bad);
+  const blob = await prepareImageForUpload(file);
+  const type = blob.type || file.type;
+  const path = `${clientDbId || 'shared'}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${imageExtFor(type)}`;
+  const { error } = await withTimeout(
+    sb.storage.from('training-images').upload(path, blob, { contentType:type, cacheControl:'31536000', upsert:false }),
+    60000, 'The upload');
+  if(error) throw error;
+  const { data } = sb.storage.from('training-images').getPublicUrl(path);
+  return data.publicUrl;
+}
+function currentAdminClientDbId(){
+  const name = document.getElementById('quizClientName').textContent.trim();
+  const c = clients.find(x=>x.name===name);
+  return c && c.dbId;
+}
+function renderBlockImage(card, status){
+  const area = card.querySelector('[data-role="bimgarea"]');
+  if(!area) return;
+  const src = card.blkImageSrc;
+  if(src){
+    area.innerHTML = `<div class="bc-imgprev"><img src="${escapeHtml(src)}" alt=""></div>
+      <div class="bc-imgactions">
+        <button type="button" class="exp-shot-btn" data-role="bimgpick"${card.blkUploading?' disabled':''}>Replace image</button>
+        <button type="button" class="exp-shot-btn danger" data-role="bimgclear"${card.blkUploading?' disabled':''}>Remove image</button>
+      </div>`;
+  } else {
+    area.innerHTML = `<div class="bc-upload${card.blkUploading?' busy':''}" data-role="bimgpick" tabindex="0" role="button">
+      <span style="font-size:22px" aria-hidden="true">🖼️</span><b>Click to upload, or drop an image here</b><span class="bc-note" style="margin:0">PNG, JPG, WebP or GIF</span></div>`;
+  }
+  if(status) area.insertAdjacentHTML('beforeend', `<div class="${status.error ? 'bc-err' : 'bc-note'}">${escapeHtml(status.text)}</div>`);
+}
+async function handleBlockImageFile(card, file){
+  if(!file || card.blkUploading) return;
+  const bad = validateImageFile(file);
+  if(bad){ renderBlockImage(card, { error:true, text:bad }); return; }
+  card.blkUploading = true;
+  renderBlockImage(card, { text:'Uploading…' });
+  try{
+    card.blkImageSrc = await uploadTrainingImage(file, currentAdminClientDbId());
+    card.blkUploading = false;
+    renderBlockImage(card);
+  } catch(err){
+    console.error('Image upload failed:', err);
+    card.blkUploading = false;
+    renderBlockImage(card, { error:true, text: friendlyUploadError(err) });   // an earlier image, if there was one, stays
+  }
+}
+
+/* ---- reordering, "＋ add below" menu ---- */
+function moveCard(card, dir){
+  const list = card.parentElement;
+  const isCard = el => el && el.classList && (el.classList.contains('qcard') || el.classList.contains('bcard'));
+  if(dir < 0){
+    let prev = card.previousElementSibling;
+    while(prev && !isCard(prev)) prev = prev.previousElementSibling;
+    if(prev) list.insertBefore(card, prev);
+  } else {
+    let next = card.nextElementSibling;
+    while(next && !isCard(next)) next = next.nextElementSibling;
+    if(next) list.insertBefore(next, card);
+  }
+  if(card.scrollIntoView) card.scrollIntoView({ block:'nearest', behavior:'smooth' });
+}
+
+let blockMenuAnchor = null, blockMenuTrigger = null;
+function ensureBlockMenu(){
+  let menu = document.getElementById('blockMenu');
+  if(menu) return menu;
+  menu = document.createElement('div');
+  menu.id = 'blockMenu';
+  menu.className = 'block-menu';
+  menu.setAttribute('role','menu');
+  menu.innerHTML = Object.keys(BLOCK_META).map(k=>
+      `<button type="button" role="menuitem" data-bt="${k}"><span class="bm-ico" aria-hidden="true">${BLOCK_META[k].icon}</span><span><b>${BLOCK_META[k].label}</b><small>${BLOCK_META[k].hint}</small></span></button>`).join('')
+    + `<div class="bm-sep" data-role="bmsep"></div>
+       <button type="button" role="menuitem" data-bt="question"><span class="bm-ico" aria-hidden="true">❓</span><span><b>Quiz question</b><small>Multiple choice or image hotspot</small></span></button>`;
+  document.body.appendChild(menu);
+  menu.addEventListener('click', (e)=>{
+    const item = e.target.closest('[data-bt]');
+    if(!item) return;
+    const anchor = blockMenuAnchor;
+    closeBlockMenu();
+    addBlockOfType(item.dataset.bt, anchor);
+  });
+  return menu;
+}
+function openBlockMenu(trigger, anchorCard){
+  const menu = ensureBlockMenu();
+  blockMenuAnchor = anchorCard || null;
+  blockMenuTrigger = trigger;
+  // "Quiz question" is only offered under a card — the Add question button already covers the end of the list
+  const showQ = !!anchorCard;
+  menu.querySelector('[data-bt="question"]').style.display = showQ ? '' : 'none';
+  menu.querySelector('[data-role="bmsep"]').style.display = showQ ? '' : 'none';
+  menu.classList.add('show');
+  const r = trigger.getBoundingClientRect();
+  const mh = menu.offsetHeight, mw = menu.offsetWidth;
+  let top = r.bottom + 6;
+  if(top + mh > window.innerHeight - 8) top = Math.max(8, r.top - mh - 6);
+  const left = Math.max(8, Math.min(r.left, window.innerWidth - mw - 8));
+  menu.style.top = top + 'px';
+  menu.style.left = left + 'px';
+}
+function closeBlockMenu(){
+  const menu = document.getElementById('blockMenu');
+  if(menu) menu.classList.remove('show');
+  blockMenuTrigger = null;
+}
+function blockMenuIsOpen(){
+  const menu = document.getElementById('blockMenu');
+  return !!(menu && menu.classList.contains('show'));
+}
+function addBlockOfType(type, anchorCard){
+  let card;
+  if(type==='question'){
+    card = mountQcard({ type:'mcq', question:'', options:['',''], correctIndex:0, explanation:'', published:false }, anchorCard);
+  } else {
+    const defaults = { heading:{ level:2, text:'' }, text:{ html:'' }, callout:{ variant:'info', html:'' }, divider:{}, image:{ src:'', caption:'' }, embed:{ url:'', caption:'' } };
+    if(!defaults[type]) return null;
+    card = mountBlockCard({ type, data:defaults[type], published:true }, anchorCard);
+    const focusEl = card.querySelector('[data-role="bheadtext"], [data-role="rtEditor"], [data-role="bembedurl"]');
+    if(focusEl) focusEl.focus();
+    if(type==='image'){ const inp = card.querySelector('[data-role="bimgInput"]'); if(inp) inp.click(); }
+  }
+  if(card && card.scrollIntoView) card.scrollIntoView({ block:'center', behavior:'smooth' });
+  return card;
+}
+
+document.getElementById('addBlockBtn').addEventListener('click', (e)=>{
+  const btn = e.currentTarget;
+  if(blockMenuIsOpen() && blockMenuTrigger===btn){ closeBlockMenu(); return; }
+  openBlockMenu(btn, null);
+});
+document.addEventListener('mousedown', (e)=>{
+  if(!blockMenuIsOpen()) return;
+  if(e.target.closest('#blockMenu') || e.target.closest('#addBlockBtn') || e.target.closest('[data-role="cardadd"]')) return;
+  closeBlockMenu();
+});
+document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeBlockMenu(); });
+window.addEventListener('scroll', ()=>{ if(blockMenuIsOpen()) closeBlockMenu(); }, true);
+
+// clicks on the move / add-below controls (both card kinds) and on everything inside a block card
+document.getElementById('qcardList').addEventListener('click', (e)=>{
+  const t = e.target.closest && e.target.closest('[data-role]');
+  if(!t) return;
+  const role = t.dataset.role;
+  const card = t.closest('.qcard, .bcard');
+  if(!card) return;
+  if(role==='cardup' || role==='carddown'){ moveCard(card, role==='cardup' ? -1 : 1); return; }
+  if(role==='cardadd'){
+    if(blockMenuIsOpen() && blockMenuTrigger===t){ closeBlockMenu(); return; }
+    openBlockMenu(t, card);
+    return;
+  }
+  if(!card.classList.contains('bcard')) return;
+
+  if(role==='bremove'){
+    const has = !blockIsEmpty(collectBlockData(card)) && card.dataset.type!=='divider';
+    if(!has){ card.remove(); return; }
+    openModal({
+      title:'Remove this block?', body:"This can't be undone.",
+      danger:true, confirmText:'Remove block', onConfirm:()=> card.remove()
+    });
+  } else if(role==='bhlevel'){
+    const lvl = +t.dataset.level;
+    card.dataset.level = lvl;
+    card.querySelectorAll('[data-role="bhlevel"]').forEach(b=>b.classList.toggle('active', +b.dataset.level===lvl));
+    const input = card.querySelector('[data-role="bheadtext"]');
+    input.className = `bc-input bc-heading lvl${lvl}`;
+  } else if(role==='bvariant'){
+    const v = t.dataset.variant;
+    card.dataset.variant = v;
+    card.querySelectorAll('[data-role="bvariant"]').forEach(b=>b.classList.toggle('active', b.dataset.variant===v));
+    card.querySelector('[data-role="bcalloutwrap"]').className = 'bc-callout-' + v;
+  } else if(role==='bimgpick'){
+    if(card.blkUploading) return;
+    card.querySelector('[data-role="bimgInput"]').click();
+  } else if(role==='bimgclear'){
+    card.blkImageSrc = '';
+    renderBlockImage(card);
+  }
+});
+document.getElementById('qcardList').addEventListener('keydown', (e)=>{
+  if((e.key==='Enter' || e.key===' ') && e.target.classList && e.target.classList.contains('bc-upload')){
+    e.preventDefault(); e.target.click();
+  }
+});
+document.getElementById('qcardList').addEventListener('change', (e)=>{
+  const role = e.target.dataset && e.target.dataset.role;
+  if(role==='bimgInput'){
+    const card = e.target.closest('.bcard');
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';                  // choosing the same file again should still fire
+    if(card && file) handleBlockImageFile(card, file);
+  } else if(role==='bshow'){
+    e.target.closest('.bcard').classList.toggle('is-hidden', !e.target.checked);
+  }
+});
+document.getElementById('qcardList').addEventListener('input', (e)=>{
+  if(e.target.dataset && e.target.dataset.role==='bembedurl') updateEmbedStatus(e.target.closest('.bcard'));
+});
+// drop a picture straight onto an Image block
+document.getElementById('qcardList').addEventListener('dragover', (e)=>{
+  const card = e.target.closest && e.target.closest('.bcard[data-type="image"]');
+  if(!card || !e.dataTransfer || !Array.from(e.dataTransfer.types||[]).includes('Files')) return;
+  e.preventDefault();
+  card.classList.add('drag');
+});
+document.getElementById('qcardList').addEventListener('dragleave', (e)=>{
+  const card = e.target.closest && e.target.closest('.bcard[data-type="image"]');
+  if(card && !card.contains(e.relatedTarget)) card.classList.remove('drag');
+});
+document.getElementById('qcardList').addEventListener('drop', (e)=>{
+  const card = e.target.closest && e.target.closest('.bcard[data-type="image"]');
+  if(!card) return;
+  card.classList.remove('drag');
+  const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if(!file) return;
+  e.preventDefault();
+  handleBlockImageFile(card, file);
+});
 
 function moduleTabTemplate(m, clientName){
   const isActive = activeModuleId[clientName] === m.id;
@@ -3462,7 +4173,8 @@ function loadActiveModuleContent(clientName){
   document.getElementById('qcardList').innerHTML = '';
   document.getElementById('glossCardList').innerHTML = '';
   if(!mod) return;
-  (mod.questions||[]).forEach(q => mountQcard(q));
+  // questions and page blocks come back in the one order the admin arranged them
+  orderedContent(mod, false).forEach(it => it.kind==='b' ? mountBlockCard(it.item) : mountQcard(it.item));
   (mod.flashcards||[]).forEach(f => mountFlashcard(f));
 }
 
@@ -3498,7 +4210,7 @@ document.getElementById('moduleTabBar').addEventListener('click', (e)=>{
   if(e.target.id === 'addModuleTabBtn'){
     const title = prompt('Name this tab (e.g. "Getting started"):', '');
     if(title === null) return;
-    const mod = { id:'mod-'+(moduleCounter++)+'-'+Date.now(), title: title.trim()||'Untitled tab', questions:[], flashcards:[] };
+    const mod = { id:'mod-'+(moduleCounter++)+'-'+Date.now(), title: title.trim()||'Untitled tab', questions:[], blocks:[], flashcards:[] };
     (sampleModules[clientName] = sampleModules[clientName]||[]).push(mod);
     activeModuleId[clientName] = mod.id;
     renderModuleTabBar(clientName);
@@ -3516,7 +4228,7 @@ document.getElementById('moduleTabBar').addEventListener('click', (e)=>{
     const mod = modules[idx];
     openModal({
       title:'Delete this tab?',
-      body:`<em>"${escapeHtml(mod.title)}"</em> and its ${mod.questions.length} question(s) and ${mod.flashcards.length} flashcard(s) will be removed. This can't be undone.`,
+      body:`<em>"${escapeHtml(mod.title)}"</em> and its ${mod.questions.length} question(s), ${(mod.blocks||[]).length} page block(s) and ${mod.flashcards.length} flashcard(s) will be removed. This can't be undone.`,
       danger:true, confirmText:'Delete tab',
       onConfirm:async ()=>{
         modules.splice(idx,1);
@@ -3885,8 +4597,24 @@ document.getElementById('publishQuizBtn').addEventListener('click', async ()=>{
     return;
   }
 
-  const cards = Array.from(document.querySelectorAll('#qcardList .qcard'));
-  mod.questions = cards.map(collectQcardData);
+  // questions and page blocks share one ordering: each card's position in the list IS its sort order
+  const allCards = Array.from(document.querySelectorAll('#qcardList .qcard, #qcardList .bcard'));
+  // an image that is still on its way to storage would be saved as an empty block — wait for it instead
+  if(allCards.some(c=>c.blkUploading)){
+    openModal({ title:'An image is still uploading', body:'Give it a moment to finish, then press Publish again.', confirmText:'Got it', onConfirm:()=>{} });
+    return;
+  }
+  const cards = allCards.filter(c=>!c.classList.contains('bcard'));
+  const qList = [], bList = [];
+  allCards.forEach((card,i)=>{
+    if(card.classList.contains('bcard')){
+      const b = collectBlockData(card);
+      if(blockIsEmpty(b)) return;           // e.g. an Image block nothing was uploaded to — nothing to save
+      b.sortOrder = i; bList.push(b);
+    } else { const q = collectQcardData(card); q.sortOrder = i; qList.push(q); }
+  });
+  mod.questions = qList;
+  mod.blocks = bList;
   const rows = Array.from(document.querySelectorAll('#glossCardList .flashcard-row'));
   mod.flashcards = rows.map(collectFlashcardData);
 
@@ -3912,8 +4640,16 @@ document.getElementById('publishQuizBtn').addEventListener('click', async ()=>{
       if(renameErr) throw renameErr;
     }
 
+    // Blocks first: if the module_blocks table hasn't been created yet, we find out BEFORE touching the questions.
+    // Until the SQL is run, a tab with no blocks publishes exactly as it always did.
+    if(blocksTableAvailable === false){
+      if(mod.blocks.length) throw new Error('module_blocks table is missing');
+    } else {
+      await replaceModuleRows('module_blocks', mod.dbId,
+        mod.blocks.map(b=>localBlockToDbRow(b, mod.dbId, client.dbId, b.sortOrder)));
+    }
     await replaceModuleRows('quiz_questions', mod.dbId,
-      mod.questions.map((q,i)=>localQuestionToDbRow(q, mod.dbId, client.dbId, i)));
+      mod.questions.map(q=>localQuestionToDbRow(q, mod.dbId, client.dbId, q.sortOrder)));
     await replaceModuleRows('glossary_terms', mod.dbId,
       mod.flashcards.map((f,i)=>localFlashcardToDbRow(f, mod.dbId, client.dbId, i)));
 
@@ -3933,7 +4669,9 @@ document.getElementById('publishQuizBtn').addEventListener('click', async ()=>{
     const msg = err.message || String(err);
     openModal({
       title: 'Publish failed',
-      body: /explanation_images/.test(msg)
+      body: /module_blocks/.test(msg)
+        ? 'The database needs one quick update before page blocks (headings, text, callouts, images…) can be saved. Run banner-university-module-blocks.sql in the Supabase SQL Editor, then publish again. Your existing content is untouched.'
+        : /explanation_images/.test(msg)
         ? 'The database needs one quick update before screenshots with captions can be saved. Run banner-university-explanation-images.sql in the Supabase SQL Editor, then publish again. Your existing quiz is untouched.'
         : 'Something went wrong saving to the database: ' + msg + '. Nothing was deleted — you can try publishing again.',
       confirmText: 'OK', onConfirm: ()=>{}
