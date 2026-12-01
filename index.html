@@ -380,7 +380,9 @@ a.rt-button-outline:hover,.blk-rich a.rt-button-outline:hover{background:var(--c
 .blk-callout-tip{background:#FEF7E0;border-color:#F1E0A6}
 .blk-callout-warning{background:var(--coral-soft);border-color:#F4C5BC}
 .blk-callout-success{background:var(--success-soft);border-color:#BCDCC9}
-.blk-divider{border:0;border-top:1px solid var(--line);margin:30px 0}
+.blk-divider{border:0;border-top:1px solid var(--line);margin:0}
+/* a divider hugs its neighbours: the -6px pulls the usual 20px block gap in to ~14px on each side */
+.blk.blk-type-divider{margin:-6px 0}
 .blk .explain-fig{margin:0}
 .blk-cap{margin:9px 4px 0;font-size:13.5px;line-height:1.5;color:var(--ink-soft)}
 .blk-video{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0F1720;border:1px solid var(--line)}
@@ -392,13 +394,12 @@ a.rt-button-outline:hover,.blk-rich a.rt-button-outline:hover{background:var(--c
 .blk-linkcard .t small{font-size:12.5px;color:var(--ink-faint)}
 .blk-linkcard .go{font-size:13px;font-weight:600;color:var(--coral-deep);flex-shrink:0}
 /* table */
-.blk-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface)}
-.blk-table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}
-.blk-table th,.blk-table td{padding:10px 14px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere;min-width:110px;max-width:420px}
-.blk-table th+th,.blk-table td+td{border-left:1px solid var(--line-soft)}
-.blk-table thead th{background:var(--bg);font-weight:700;color:var(--ink);border-bottom:1.5px solid var(--line)}
-.blk-table tbody tr:last-child td{border-bottom:0}
-.blk-table tbody tr:nth-child(even) td{background:rgba(246,247,249,.55)}
+/* Notion-style table: hairline grid on every cell, no card, no stripes; the header row / column is a soft gray with semibold text */
+:root{--tbl-line:#E3E5E8;--tbl-head:#F5F6F7}
+.blk-table-wrap{overflow-x:auto}
+.blk-table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5;border:1px solid var(--tbl-line);background:var(--surface)}
+.blk-table th,.blk-table td{padding:7px 11px;border:1px solid var(--tbl-line);text-align:left;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere;min-width:110px;max-width:420px;font-weight:400;color:var(--ink)}
+.blk-table thead th,.blk-table th[scope="row"]{background:var(--tbl-head);font-weight:600}
 /* to-do list */
 .blk-todo{border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);padding:14px 18px 12px}
 .blk-todo .todo-title{font-family:var(--display);font-weight:600;font-size:16px;margin-bottom:8px}
@@ -460,17 +461,29 @@ a.rt-button-outline:hover,.blk-rich a.rt-button-outline:hover{background:var(--c
 .bc-callout-success .rt-editor{background:var(--success-soft)}
 /* editor cards for the table / to-do / button / toggle blocks */
 .tbl-scroll{overflow-x:auto;margin:6px 0 4px}
-.tbl-edit{border-collapse:separate;border-spacing:6px;width:100%}
-.tbl-edit td{padding:0;vertical-align:top;min-width:130px}
-.tbl-edit td.tbl-ctl{min-width:0;width:30px;text-align:center;vertical-align:middle}
-.tbl-edit textarea{field-sizing:content;width:100%;min-height:38px;border:1.5px solid var(--line);border-radius:7px;padding:8px 10px;font-size:14px;font-family:var(--body);color:var(--ink);resize:vertical;display:block;background:var(--surface)}
-.tbl-edit textarea:focus{border-color:var(--coral);outline:none}
-.tbl-edit.has-header tr:first-child textarea{background:var(--teal-soft);border-color:#BDDAD6;font-weight:700}
+/* the editing grid looks like the table learners will see (Notion-style): click a cell and type */
+.tbl-edit{border-collapse:collapse;width:100%}
+.tbl-edit td{padding:0;vertical-align:top;min-width:130px;border:1px solid var(--tbl-line);background:var(--surface)}
+.tbl-edit td.tbl-ctl{min-width:0;width:30px;text-align:center;vertical-align:middle;border:0;background:none}
+.tbl-edit mini-field{width:100%;min-height:36px;padding:7px 10px;font-size:14px;font-family:var(--body);color:var(--ink);line-height:1.5}
+.tbl-edit td:not(.tbl-ctl):focus-within{box-shadow:inset 0 0 0 2px var(--coral)}
+.tbl-edit.has-header tr:first-child td:not(.tbl-ctl),.tbl-edit.has-hcol tr td:first-child:not(.tbl-ctl){background:var(--tbl-head)}
+.tbl-edit.has-header tr:first-child td:not(.tbl-ctl) mini-field,.tbl-edit.has-hcol tr td:first-child:not(.tbl-ctl) mini-field{font-weight:600}
+.tbl-edit .tbl-ctl .opt-remove{opacity:.35}
+.tbl-edit tr:hover .tbl-ctl .opt-remove,.tbl-edit .tbl-ctl .opt-remove:focus{opacity:1}
+.tbl-toggles{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 8px}
+.tbl-toggles label{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:var(--ink-soft);cursor:pointer}
+.tbl-toggles input{position:absolute;opacity:0;width:0;height:0}
+.tbl-toggles .sw{width:32px;height:19px;border-radius:99px;background:#CDD3DA;position:relative;transition:background .15s;flex-shrink:0}
+.tbl-toggles .sw::after{content:'';position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.tbl-toggles input:checked + .sw{background:var(--coral)}
+.tbl-toggles input:checked + .sw::after{transform:translateX(13px)}
+.tbl-toggles input:focus-visible + .sw{outline:2.5px solid var(--coral);outline-offset:2px}
 .tbl-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .todo-edit-row{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .todo-edit-row .todo-box{color:var(--ink-faint);font-size:18px;line-height:1}
-.todo-edit-row input[type=text]{flex:1;border:1.5px solid var(--line);border-radius:7px;padding:8px 11px;font-size:14.5px;font-family:var(--body);color:var(--ink)}
-.todo-edit-row input[type=text]:focus{border-color:var(--coral);outline:none}
+.todo-edit-row mini-field{flex:1;min-height:38px;border:1.5px solid var(--line);border-radius:7px;padding:8px 11px;font-size:14.5px;font-family:var(--body);color:var(--ink);background:var(--surface)}
+.todo-edit-row mini-field:focus{border-color:var(--coral);outline:none}
 .bc-btn-prev{margin:10px 0 2px;padding:14px;border:1px dashed var(--line);border-radius:var(--radius-sm);background:var(--bg)}
 .bc-btn-prev.center{text-align:center}
 .bc-btn-prev .blk-button{pointer-events:none}
@@ -541,6 +554,20 @@ a.rt-button-outline:hover,.blk-rich a.rt-button-outline:hover{background:var(--c
 .module-tab .tabdel:hover{opacity:1;color:var(--coral-deep)}
 .module-tab-add{background:none;border:1.5px dashed var(--line);border-radius:9px;padding:8px 14px;font-size:13.5px;font-weight:600;color:var(--ink-soft)}
 .module-tab-add:hover{border-color:var(--coral);color:var(--coral-deep)}
+/* tabs: click to open, rename and duplicate right in the tab, naming happens inside the tab itself */
+.module-tab{cursor:pointer;user-select:none}
+.module-tab:hover:not(.active){border-color:#C9D0D8}
+.module-tab .tablabel{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.module-tab .tab-actions{display:none;align-items:center;gap:1px;margin-right:-4px}
+.module-tab.active .tab-actions,.module-tab:hover .tab-actions,.module-tab:focus-within .tab-actions{display:inline-flex}
+@media (hover:none){.module-tab:not(.active) .tab-actions{display:none}}
+.tab-act{background:none;border:0;color:inherit;opacity:.55;font-size:13px;line-height:1;padding:4px 5px;border-radius:6px;cursor:pointer}
+.tab-act:hover,.tab-act:focus-visible{opacity:1;background:rgba(27,36,48,.08)}
+.tab-act.danger:hover{color:var(--coral-deep);background:var(--coral-soft)}
+.tab-dot{color:var(--coral);font-size:9px;line-height:1}
+.module-tab .tab-name-input{border:0;border-bottom:2px solid var(--coral);background:transparent;font:inherit;font-weight:700;color:var(--ink);min-width:110px;padding:0 0 1px;outline:none;border-radius:0}
+.module-tab.editing{border-color:var(--coral);background:var(--surface)}
+.module-tab.editing .tab-actions,.module-tab.editing .tab-dot{display:none !important}   /* just the name box while you type */
 
 /* ---------- hotspot slide navigator (admin, multi-step questions) ---------- */
 .hs-slide-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
@@ -748,6 +775,81 @@ a.rt-button-outline:hover,.blk-rich a.rt-button-outline:hover{background:var(--c
   .topbar{padding:14px 20px}
   .page h1{font-size:27px}
 }
+
+/* ================= rich fields: every text box in the editor takes Ctrl/⌘+B, I, U, Shift+Enter and pasted links ================= */
+mini-field{display:block;min-width:0;outline:none;white-space:pre-wrap;overflow-wrap:anywhere;cursor:text}
+mini-field.is-empty::before{content:attr(placeholder);color:var(--ink-faint);float:left;height:0;pointer-events:none;white-space:nowrap}
+mini-field.is-empty{overflow:hidden}   /* a long placeholder is clipped at the field's edge instead of pushing the page sideways on phones */
+mini-field a{color:var(--teal);text-decoration:underline}
+mini-field b,mini-field strong{font-weight:700}
+mini-field.qcard-question{min-height:66px;line-height:1.4}
+.qcard-opt mini-field{flex:1;min-height:24px;padding:2px 0;font-size:14.5px;font-family:var(--body);color:var(--ink)}
+.flashcard-row mini-field{min-height:38px;border:1.5px solid var(--line);border-radius:7px;padding:8px 10px;font-size:14px;font-family:var(--body);color:var(--ink);background:var(--surface)}
+.flashcard-row mini-field:focus{border-color:var(--coral)}
+mini-field.exp-shot-caption{min-height:36px}
+/* inline formatting needs a base size in every place it can appear, so "large" is large relative to THAT text */
+.blk-h1{--rt-base:26px}.blk-h2{--rt-base:20px}.blk-h3{--rt-base:16.5px}
+.quiz .qtext{--rt-base:18px}
+.blk-table{--rt-base:14.5px}
+.blk-toggle summary{--rt-base:15.5px}
+.flashcard-front{--rt-base:16px}.flashcard-back{--rt-base:13px}
+.qtext a,.opt a,.todo-title a,.blk-table a,.blk-toggle summary a,.flashcard-back a,.blk-h a,.blk-todo label a,figcaption a,.blk-cap a{color:var(--teal);text-decoration:underline}
+.flashcard-back a{pointer-events:auto}
+
+/* ================= link box (Ctrl/⌘+K, the Link button, and "paste a link over selected text") ================= */
+.link-pop{position:fixed;z-index:410;display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:min(400px,calc(100vw - 16px));background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 36px rgba(27,36,48,.24);padding:10px}
+.link-pop input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;font-family:var(--body);color:var(--ink)}
+.link-pop input:focus{border-color:var(--coral);outline:none}
+.link-pop .lp-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.link-pop .lp-btn.primary{background:var(--coral);border-color:var(--coral);color:#fff}
+.link-pop .lp-btn.danger:hover{color:var(--coral-deep);border-color:var(--coral)}
+.link-pop .lp-err{flex-basis:100%;color:var(--coral-deep);font-size:12.5px}
+
+/* ================= drag to reorder ================= */
+.card-lead{display:flex;align-items:center;gap:6px;min-width:0}
+.card-grip{background:none;border:0;color:var(--ink-faint);width:26px;height:28px;border-radius:6px;cursor:grab;font-size:15px;line-height:1;touch-action:none;display:inline-flex;align-items:center;justify-content:center;letter-spacing:-3px;flex-shrink:0}
+.card-grip:hover,.card-grip:focus-visible{background:var(--bg);color:var(--ink)}
+.bcard-top,.qcard-top{cursor:grab}
+.bcard-top button,.qcard-top button,.bcard-top .card-tools,.qcard-top .card-tools{cursor:pointer}
+body.is-dragging,body.is-dragging *{cursor:grabbing !important;user-select:none !important;-webkit-user-select:none !important}
+.drag-src{opacity:.38;outline:2px dashed var(--coral);outline-offset:-2px}
+.drag-ghost{position:fixed;z-index:430;pointer-events:none;display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--coral);border-radius:10px;box-shadow:0 12px 32px rgba(27,36,48,.28);padding:9px 14px;font-size:13.5px;font-weight:600;color:var(--ink);max-width:min(360px,80vw);transform:rotate(-1deg)}
+.drag-ghost span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drop-indicator{position:fixed;z-index:429;height:4px;border-radius:4px;background:var(--coral);pointer-events:none;box-shadow:0 0 0 3px rgba(225,80,61,.2)}
+.just-moved{animation:justmoved 1.1s ease}
+@keyframes justmoved{0%{box-shadow:0 0 0 4px rgba(225,80,61,.55)}100%{box-shadow:var(--shadow)}}
+@media (prefers-reduced-motion:reduce){.just-moved{animation:none}}
+
+/* ================= back to top (admin + learner pages) ================= */
+.to-top{position:fixed;right:22px;bottom:22px;z-index:35;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:0 6px 20px rgba(27,36,48,.2);cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .2s,background .15s,color .15s}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover,.to-top:focus-visible{background:var(--coral);border-color:var(--coral);color:#fff}
+.to-top svg{width:20px;height:20px}
+.to-top.in-preview{z-index:135}
+@media (max-width:640px){.to-top{right:14px;bottom:14px;width:42px;height:42px}}
+
+/* ================= little notice at the bottom of the screen ================= */
+.app-toast{position:fixed;left:50%;bottom:26px;z-index:440;max-width:calc(100vw - 32px);transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:10px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(27,36,48,.3)}
+.app-toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ================= preview the whole module ================= */
+.preview-overlay{display:none;position:fixed;inset:0;z-index:120;background:var(--bg);flex-direction:column}
+.preview-overlay.show{display:flex}
+.pv-bar{flex:none;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:10px 20px;background:var(--ink);color:#fff}
+.pv-tag{background:var(--coral);color:#fff;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:99px;letter-spacing:.05em;text-transform:uppercase;flex-shrink:0}
+.pv-note{font-size:13px;opacity:.85;flex:1;min-width:220px;line-height:1.4}
+.pv-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.pv-tab{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv-tab:hover{background:rgba(255,255,255,.22)}
+.pv-tab.active{background:#fff;color:var(--ink)}
+.pv-btn{background:transparent;border:1.5px solid rgba(255,255,255,.55);color:#fff;border-radius:8px;padding:6px 13px;font-size:13px;font-weight:600;cursor:pointer}
+.pv-btn:hover{background:rgba(255,255,255,.15)}
+.pv-btn.close{background:#fff;color:var(--ink);border-color:#fff}
+.pv-scroll{flex:1;overflow-y:auto;min-height:0}
+.pv-scroll .page{padding-top:34px}
+.pv-end{margin-top:30px;padding:14px 16px;border:1px dashed var(--line);border-radius:var(--radius-sm);color:var(--ink-faint);font-size:13.5px;text-align:center}
+body.pv-open{overflow:hidden}
+@media (max-width:640px){.pv-bar{padding:10px 14px}.pv-scroll .page{padding:24px 16px 70px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1052,10 +1154,11 @@ a.rt-button-outline:hover,.blk-rich a.rt-button-outline:hover{background:var(--c
       <!-- module/tab buttons injected here -->
     </div>
 
-    <div class="section-head" style="margin-top:8px">
+    <div class="section-head" style="margin-top:8px;flex-wrap:wrap;gap:8px 12px">
       <h2 style="font-size:17px">Content in this tab</h2>
+      <button type="button" class="btn-add btn-add-alt preview-trigger" title="See this whole tab the way learners will, including changes you haven't published yet">👁 Preview this tab</button>
     </div>
-    <p style="color:var(--ink-soft);font-size:13.5px;margin-bottom:16px">Build the page in any order: text, tables, to-do lists, buttons, images, videos, quiz questions and more. Use ↑ ↓ to reorder, and ＋ on any card to add something right below it.</p>
+    <p style="color:var(--ink-soft);font-size:13.5px;margin-bottom:16px">Build the page in any order: text, tables, to-do lists, buttons, images, videos, quiz questions and more. Drag a card by its ⋮⋮ handle to reorder it (or use ↑ ↓), and use ＋ on any card to add something right below it.</p>
     <div id="qcardList">
       <!-- question cards and page blocks injected here -->
     </div>
@@ -1074,6 +1177,7 @@ a.rt-button-outline:hover,.blk-rich a.rt-button-outline:hover{background:var(--c
     </div>
     <br>
     <button class="btn-publish" id="publishQuizBtn">Publish</button>
+    <button type="button" class="btn-add btn-add-alt preview-trigger" style="margin:16px 0 0 10px;padding:12px 20px;font-size:15px">👁 Preview</button>
     <div class="publish-toast" id="quizPublishedToast">✓ Published — changes are live on their site now</div>
   </div>
   <!-- /screenQuizzes -->
@@ -1134,14 +1238,14 @@ a.rt-button-outline:hover,.blk-rich a.rt-button-outline:hover{background:var(--c
 </div>
 
 <script>
-document.getElementById('adminBackToLogin').addEventListener('click', async ()=>{
+document.getElementById('adminBackToLogin').addEventListener('click', ()=> guardLeaveEditor(async ()=>{
   document.getElementById('adminView').classList.remove('active');
   await sb.auth.signOut();
   document.getElementById('adminEmail').value='';
   document.getElementById('adminPassword').value='';
   document.getElementById('adminGateError').style.display='none';
   document.getElementById('adminGateScreen').style.display='flex';
-});
+}));
 </script>
 <script>
 function openMobileSidebar(){
@@ -1228,13 +1332,13 @@ function renderInlineFlashcards(containerEl, flashcards){
     terms.map(f=>`
       <div class="flashcard">
         <div class="flashcard-inner">
-          <div class="flashcard-face flashcard-front">${escapeHtml(f.term)}</div>
-          <div class="flashcard-face flashcard-back">${escapeHtml(f.definition)}</div>
+          <div class="flashcard-face flashcard-front">${richInlineHtml(f.term, { links:false })}</div>
+          <div class="flashcard-face flashcard-back">${richInlineHtml(f.definition)}</div>
         </div>
       </div>`).join('')
   }</div></div>`;
   containerEl.querySelectorAll('.flashcard').forEach(card=>{
-    card.addEventListener('click', ()=> card.classList.toggle('flipped'));
+    card.addEventListener('click', (e)=>{ if(e.target.closest && e.target.closest('a')) return; card.classList.toggle('flipped'); });   // a link on the back opens, it doesn't flip
   });
 }
 
@@ -1495,7 +1599,7 @@ function renderHotspotSlides(block, q, qi, alreadyDone, onSlideResult, onQuestio
   function renderReviewOnly(){
     const chips = slides.map((s,i)=> s.image ? `<button type="button" class="hs-step-chip" data-role="hsReviewStep" data-idx="${i}">Step ${i+1}</button>` : '').join('');
     block.innerHTML = `
-      <div class="qtext">${escapeHtml(q.question)}</div>
+      <div class="qtext">${richInlineHtml(q.question)}</div>
       ${chips ? `<div class="hs-step-chips">${chips}</div>` : ''}
       <div id="hsReviewSlot"></div>
     `;
@@ -1553,7 +1657,7 @@ function renderHotspotSlides(block, q, qi, alreadyDone, onSlideResult, onQuestio
     const stepBar = multi ? hsStepBarHtml(idx, slides.length) : '';
     const note = `<div class="hs-slide-note" id="hsSlideNote${qi}"></div>`;
     block.innerHTML = `
-      <div class="qtext">${escapeHtml(q.question)}</div>
+      <div class="qtext">${richInlineHtml(q.question)}</div>
       ${slide.image
         ? `${hsZoomOpen(stepPill)}<div class="hs-imgwrap" id="hsSlideWrap${qi}"><img src="${escapeHtml(slide.image)}"></div></div><div class="hs-zoom-foot">${stepBar}${note}</div></div>`
         : `${multi ? `<div style="margin-bottom:10px">${stepPill}</div>` : ''}<p style="color:var(--ink-faint);font-style:italic">This step isn't fully set up yet.</p>${stepBar}${note}`}
@@ -1613,7 +1717,7 @@ function renderHotspotSlides(block, q, qi, alreadyDone, onSlideResult, onQuestio
     applyQuizResultTint(block, ratio);
     const badgeClass = ratio<=0.4 ? 'badge-wrong' : 'badge-correct';
     block.innerHTML = `
-      <div class="qtext">${escapeHtml(q.question)}</div>
+      <div class="qtext">${richInlineHtml(q.question)}</div>
       <div class="hs-complete-badge ${badgeClass}">✓ Section complete</div>
       ${scored.length ? `<div class="hs-summary-score">${correctCount} of ${scored.length} steps correct</div>` : ''}
       ${chips ? `<div class="hs-step-chips">${chips}</div>` : ''}
@@ -1729,77 +1833,85 @@ function renderActiveLearnerModule(){
   }
 
   // page blocks and questions are ONE list in the order the admin arranged them
-  const items = orderedContent(mod, true);
-  if(items.length===0){
-    container.innerHTML += `<div class="quiz"><p style="color:var(--ink-faint);font-style:italic;margin:0">Nothing published yet for this section.</p></div>`;
-  } else {
-    let qCounter = 0;
-    items.forEach(item=>{
-      if(item.kind==='b'){
-        const bel = renderBlockEl(item.item);
-        if(bel) container.appendChild(bel);
-        return;
-      }
-      const q = item.item;
-      const qi = qCounter++;
-      const block = document.createElement('div');
-      block.className = 'quiz';
-      container.appendChild(block);
-
-      if(q.type==='hotspot'){
-        const slides = (q.slides && q.slides.length) ? q.slides : [{image:'', regions:[], focusArea:null}];
-        const scorableCount = slides.filter(s=>s.image).length;
-        if(!alreadyDone) currentModuleScore.total += scorableCount;
-
-        renderHotspotSlides(block, q, qi, alreadyDone,
-          (wasCorrect)=>{ if(wasCorrect) currentModuleScore.correct++; },
-          ()=>{
-            if(explanationHasContent(q)){
-              const wrap = document.createElement('div');
-              wrap.className = 'explain show';
-              wrap.innerHTML = `<span class="tag">Notes</span>${explanationBodyHtml(q)}`;
-              block.appendChild(wrap);
-              wireExplanationZoom(wrap);
-            }
-            answered.add(qi);
-            checkAllAnswered();
-          }
-        );
-      } else {
-        if(!alreadyDone) currentModuleScore.total += 1;
-        const opts = (q.options||[]).map((opt,i)=>`<button type="button" class="opt" data-idx="${i}" data-correct="${i===q.correctIndex}"${alreadyDone?' disabled':''}><span class="dot"></span> ${escapeHtml(opt)}</button>`).join('');
-        block.innerHTML = `
-          <div class="qtext">${escapeHtml(q.question)}</div>
-          <div class="qopts-${qi}">${opts}</div>
-          <div class="explain${alreadyDone?' show':''}" id="learnerExplain${qi}">
-            <span class="tag">Correct</span>
-            ${explanationBodyHtml(q)}
-          </div>`;
-        wireExplanationZoom(block);
-        if(alreadyDone){
-          const correctBtn = block.querySelector(`.qopts-${qi} .opt[data-correct="true"]`);
-          if(correctBtn) correctBtn.classList.add('correct');
-        }
-        block.querySelectorAll(`.qopts-${qi} .opt`).forEach(btn=>{
-          btn.addEventListener('click', ()=>{
-            block.querySelectorAll(`.qopts-${qi} .opt`).forEach(b=>b.disabled=true);
-            const correct = btn.dataset.correct === 'true';
-            btn.classList.add(correct ? 'correct' : 'wrong');
-            if(!correct){
-              block.querySelector(`.qopts-${qi} .opt[data-correct="true"]`).classList.add('correct');
-            }
-            block.querySelector(`#learnerExplain${qi}`).classList.add('show');
-            applyQuizResultTint(block, correct ? 1 : 0);
-            if(correct) currentModuleScore.correct++;
-            answered.add(qi);
-            checkAllAnswered();
-          });
-        });
-      }
-    });
-  }
+  renderModuleItems(container, orderedContent(mod, true), alreadyDone, {
+    addTotal: n => { if(!alreadyDone) currentModuleScore.total += n; },
+    addCorrect: () => { currentModuleScore.correct++; },
+    answered: qi => { answered.add(qi); checkAllAnswered(); }
+  });
 
   renderInlineFlashcards(flashEl, mod.flashcards);
+}
+
+// Draws a tab's blocks and questions into `container`, exactly as a learner sees them.
+// Used by the learner page and by the admin's "Preview"; `hooks` say what to do with scores and answers
+// (the learner page records them, the preview just throws them away).
+function renderModuleItems(container, items, alreadyDone, hooks){
+  if(items.length===0){
+    container.innerHTML += `<div class="quiz"><p style="color:var(--ink-faint);font-style:italic;margin:0">Nothing published yet for this section.</p></div>`;
+    return;
+  }
+  let qCounter = 0;
+  items.forEach(item=>{
+    if(item.kind==='b'){
+      const bel = renderBlockEl(item.item);
+      if(bel) container.appendChild(bel);
+      return;
+    }
+    const q = item.item;
+    const qi = qCounter++;
+    const block = document.createElement('div');
+    block.className = 'quiz';
+    container.appendChild(block);
+
+    if(q.type==='hotspot'){
+      const slides = (q.slides && q.slides.length) ? q.slides : [{image:'', regions:[], focusArea:null}];
+      const scorableCount = slides.filter(s=>s.image).length;
+      hooks.addTotal(scorableCount);
+
+      renderHotspotSlides(block, q, qi, alreadyDone,
+        (wasCorrect)=>{ if(wasCorrect) hooks.addCorrect(); },
+        ()=>{
+          if(explanationHasContent(q)){
+            const wrap = document.createElement('div');
+            wrap.className = 'explain show';
+            wrap.innerHTML = `<span class="tag">Notes</span>${explanationBodyHtml(q)}`;
+            block.appendChild(wrap);
+            wireExplanationZoom(wrap);
+          }
+          hooks.answered(qi);
+        }
+      );
+    } else {
+      hooks.addTotal(1);
+      const opts = (q.options||[]).map((opt,i)=>`<button type="button" class="opt" data-idx="${i}" data-correct="${i===q.correctIndex}"${alreadyDone?' disabled':''}><span class="dot"></span> ${richInlineHtml(opt, { links:false })}</button>`).join('');
+      block.innerHTML = `
+        <div class="qtext">${richInlineHtml(q.question)}</div>
+        <div class="qopts-${qi}">${opts}</div>
+        <div class="explain${alreadyDone?' show':''}" id="learnerExplain${qi}">
+          <span class="tag">Correct</span>
+          ${explanationBodyHtml(q)}
+        </div>`;
+      wireExplanationZoom(block);
+      if(alreadyDone){
+        const correctBtn = block.querySelector(`.qopts-${qi} .opt[data-correct="true"]`);
+        if(correctBtn) correctBtn.classList.add('correct');
+      }
+      block.querySelectorAll(`.qopts-${qi} .opt`).forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          block.querySelectorAll(`.qopts-${qi} .opt`).forEach(b=>b.disabled=true);
+          const correct = btn.dataset.correct === 'true';
+          btn.classList.add(correct ? 'correct' : 'wrong');
+          if(!correct){
+            block.querySelector(`.qopts-${qi} .opt[data-correct="true"]`).classList.add('correct');
+          }
+          block.querySelector(`#learnerExplain${qi}`).classList.add('show');
+          applyQuizResultTint(block, correct ? 1 : 0);
+          if(correct) hooks.addCorrect();
+          hooks.answered(qi);
+        });
+      });
+    }
+  });
 }
 
 function renderGlossary(){
@@ -1813,12 +1925,12 @@ function renderGlossary(){
   grid.innerHTML = terms.map(f=>`
     <div class="flashcard">
       <div class="flashcard-inner">
-        <div class="flashcard-face flashcard-front">${escapeHtml(f.term)}</div>
-        <div class="flashcard-face flashcard-back">${escapeHtml(f.definition)}</div>
+        <div class="flashcard-face flashcard-front">${richInlineHtml(f.term, { links:false })}</div>
+        <div class="flashcard-face flashcard-back">${richInlineHtml(f.definition)}</div>
       </div>
     </div>`).join('');
   grid.querySelectorAll('.flashcard').forEach(card=>{
-    card.addEventListener('click', ()=> card.classList.toggle('flipped'));
+    card.addEventListener('click', (e)=>{ if(e.target.closest && e.target.closest('a')) return; card.classList.toggle('flipped'); });
   });
 }
 
@@ -1838,9 +1950,9 @@ function renderAnswerKeyQuestion(container, q, qi){
       }
     });
   } else {
-    const opts = (q.options||[]).map((opt,i)=>`<button type="button" class="opt" data-idx="${i}" data-correct="${i===q.correctIndex}" disabled><span class="dot"></span> ${escapeHtml(opt)}</button>`).join('');
+    const opts = (q.options||[]).map((opt,i)=>`<button type="button" class="opt" data-idx="${i}" data-correct="${i===q.correctIndex}" disabled><span class="dot"></span> ${richInlineHtml(opt, { links:false })}</button>`).join('');
     block.innerHTML = `
-      <div class="qtext">${escapeHtml(q.question)}</div>
+      <div class="qtext">${richInlineHtml(q.question)}</div>
       <div class="qopts-ak${qi}">${opts}</div>
       <div class="explain show">
         <span class="tag">Correct</span>
@@ -1918,7 +2030,7 @@ function showAdminTab(name){
   if(name==='progress') loadProgressDashboard();
 }
 document.querySelectorAll('.admin-tab').forEach(t=>{
-  t.addEventListener('click', ()=> showAdminTab(t.dataset.tab));
+  t.addEventListener('click', ()=> guardLeaveEditor(()=> showAdminTab(t.dataset.tab)));
 });
 document.getElementById('bannerRefreshBtn').addEventListener('click', ()=>{
   const current = document.querySelector('.admin-tab.active');
@@ -2142,7 +2254,12 @@ function rtStyleProp(style, prop){
 
 /* `pasted` = text pasted from Word / the web: structure is kept (bold, lists, links) but its fonts, sizes and
    colors are not, so pasted content doesn't drag a foreign look in. */
-function sanitizeRichHtml(html, pasted){
+const RT_BLOCKISH = new Set(['P','DIV','UL','OL','LI','BLOCKQUOTE']);
+/* opts.inline  = a one-line style field (headings, answer choices, table cells…): paragraphs and lists are flattened
+                  into line breaks, so only inline formatting + <br> survive.
+   opts.links === false = links are removed too (answer choices are buttons, so a link inside one makes no sense). */
+function sanitizeRichHtml(html, pasted, opts){
+  const inline = !!(opts && opts.inline), noLinks = !!(opts && opts.links===false);
   const tpl = document.createElement('template');           // inert: nothing in here runs or loads
   tpl.innerHTML = String(html==null ? '' : html);
   const wrapKids = (el, tag)=>{ const w=document.createElement(tag); while(el.firstChild) w.appendChild(el.firstChild); el.appendChild(w); };
@@ -2189,6 +2306,11 @@ function sanitizeRichHtml(html, pasted){
         node.replaceWith(out);
         return;
       }
+      if(inline && RT_BLOCKISH.has(tag)){
+        const kids = Array.from(node.childNodes);
+        if(kids.length && node.nextSibling) kids.push(document.createElement('br'));   // a paragraph break becomes a line break
+        node.replaceWith(...kids); return;
+      }
       if(!RT_KEEP.has(tag)){ node.replaceWith(...Array.from(node.childNodes)); return; }
       // Google Docs wraps everything it copies in <b style="font-weight:normal">
       if((tag==='B' || tag==='STRONG') && /font-weight\s*:\s*(normal|[1-5]00)/.test(style)){
@@ -2198,10 +2320,11 @@ function sanitizeRichHtml(html, pasted){
       Array.from(node.attributes).forEach(a=>{ if(!(tag==='A' && a.name==='href')) node.removeAttribute(a.name); });
       if(tag==='A'){
         const href = (node.getAttribute('href')||'').trim();
+        if(noLinks){ node.replaceWith(...Array.from(node.childNodes)); return; }
         if(/^(https?:|mailto:)/i.test(href)){
           node.setAttribute('target','_blank'); node.setAttribute('rel','noopener noreferrer');
           // a link made with the editor's Button control keeps its button look (only these two class names are allowed)
-          if(!pasted && /(^|\s)rt-button(\s|$)/.test(oldClass)){
+          if(!pasted && !inline && /(^|\s)rt-button(\s|$)/.test(oldClass)){
             node.setAttribute('class', /(^|\s)rt-button-outline(\s|$)/.test(oldClass) ? 'rt-button rt-button-outline' : 'rt-button rt-button-primary');
           }
         }
@@ -2226,6 +2349,58 @@ function richToStored(editorEl){
   return probe.textContent.trim() ? RT_MARK + clean : '';
 }
 
+/* ---------- rich text in single-line style fields (headings, questions, answer choices, captions, table cells, to-dos, flashcards…) ----------
+   These keep working exactly as before when nothing is formatted: the stored value is then plain text, so everything
+   already written is untouched. Bold, italic, underline, strikethrough, links and line breaks save behind the same marker as
+   the big text editor, and show up on learners' pages. */
+function isRichStored(s){ return typeof s==='string' && s.startsWith(RT_MARK); }
+function richInlineHtml(str, opts){
+  const s = String(str==null ? '' : str);
+  if(!s.trim()) return '';
+  if(isRichStored(s)) return sanitizeRichHtml(s.slice(RT_MARK.length), false, { inline:true, links: !(opts && opts.links===false) });
+  return escapeHtml(s).replace(/\r?\n/g, '<br>');
+}
+// a stored value as plain text (for alt text, aria-labels, confirmation messages…)
+function plainText(str){
+  const s = String(str==null ? '' : str);
+  if(!isRichStored(s)) return s;
+  const probe = document.createElement('div');
+  probe.innerHTML = richInlineHtml(s, { links:false }).replace(/<br\s*\/?>/gi, '\n');
+  return probe.textContent.replace(/\s*\n\s*/g, ' ').trim();
+}
+function mfUpdateEmpty(el){ el.classList.toggle('is-empty', !el.textContent.length && !el.querySelector('img')); }
+// field -> stored value: '' if empty, plain text if nothing is formatted, otherwise marker + sanitized inline HTML
+function mfStored(el){
+  const noLinks = el.hasAttribute('nolinks');
+  let clean = sanitizeRichHtml(el.innerHTML, false, { inline:true, links:!noLinks });
+  clean = clean.replace(/^(?:\s|<br>)+|(?:\s|<br>)+$/gi, '');
+  const probe = document.createElement('div'); probe.innerHTML = clean;
+  const text = probe.textContent;
+  if(!text.trim()) return '';
+  if(!/<[a-z]/i.test(clean)) return text.replace(/ /g, ' ').trim();
+  // the browser may type a line break as a raw newline inside these boxes; saved as HTML that would collapse to a space
+  return RT_MARK + clean.replace(/&nbsp;/g, ' ').replace(/[ \t]*\r?\n[ \t]*/g, '<br>');
+}
+class MiniField extends HTMLElement{
+  connectedCallback(){
+    if(this._mfInit) return;
+    this._mfInit = true;
+    this.setAttribute('contenteditable', 'true');
+    this.setAttribute('role', 'textbox');
+    if(this.hasAttribute('multiline')) this.setAttribute('aria-multiline', 'true');
+    mfUpdateEmpty(this);
+  }
+  // behaves like an <input>'s value: reads the stored form, writes plain or stored text
+  get value(){ return mfStored(this); }
+  set value(v){ this.innerHTML = richInlineHtml(v, { links: !this.hasAttribute('nolinks') }); mfUpdateEmpty(this); }
+}
+if(!customElements.get('mini-field')) customElements.define('mini-field', MiniField);
+// markup for a field, filled from a stored value (used inside the editor templates)
+function mfHtml(attrs, stored, opts){
+  const noLinks = !!(opts && opts.links===false);
+  return `<mini-field ${attrs}${noLinks ? ' nolinks' : ''}>${richInlineHtml(stored, { links:!noLinks })}</mini-field>`;
+}
+
 // what learners (and the Answer Guide) see under a question: formatted text, then each screenshot with its caption
 function explanationHasContent(q){
   return !!(richHtml(q.explanation) || (q.explanationImages||[]).some(x=>x && x.src));
@@ -2233,7 +2408,7 @@ function explanationHasContent(q){
 function explanationBodyHtml(q){
   const text = richHtml(q.explanation);
   const figs = (q.explanationImages||[]).filter(x=>x && x.src).map(im=>
-    `<figure class="explain-fig">${HS_ZOOM_OPEN}<div class="explain-shot"><img src="${escapeHtml(im.src)}" alt="${escapeHtml(im.caption||'')}"></div>${HS_ZOOM_CLOSE}${im.caption ? `<figcaption>${escapeHtml(im.caption)}</figcaption>` : ''}</figure>`
+    `<figure class="explain-fig">${HS_ZOOM_OPEN}<div class="explain-shot"><img src="${escapeHtml(im.src)}" alt="${escapeHtml(plainText(im.caption||''))}"></div>${HS_ZOOM_CLOSE}${im.caption ? `<figcaption>${richInlineHtml(im.caption)}</figcaption>` : ''}</figure>`
   ).join('');
   return (text ? `<div class="explain-text">${text}</div>` : '') + figs;
 }
@@ -2301,6 +2476,7 @@ function tableHasText(rows){ return normalizeTableRows(rows).some(row=>row.some(
 /* ---- to-do list block: learners tick items off; ticks are remembered on their own device ---- */
 function hashString(s){ let h = 5381; s = String(s); for(let i=0;i<s.length;i++) h = ((h<<5) + h + s.charCodeAt(i)) | 0; return (h>>>0).toString(36); }
 function todoStorageKey(title, items){
+  if(pvState) return null;                 // the admin's Preview never reads or writes a learner's ticks
   if(typeof currentLearner==='undefined' || !currentLearner || !currentLearner.email || typeof currentClient==='undefined' || !currentClient) return null;
   return 'bu_todo:' + currentClient.slug + ':' + String(currentLearner.email).toLowerCase() + ':' + hashString(title + '\u0001' + items.join('\u0001'));
 }
@@ -2316,9 +2492,9 @@ function renderTodoEl(el, d){
   const title = String(d.title||'').trim();
   const key = todoStorageKey(title, items);
   const done = new Set(todoLoad(key, items.length));
-  el.innerHTML = `<div class="blk-todo" role="group" aria-label="${escapeHtml(title || 'To-do list')}">
-      ${title ? `<div class="todo-title">${escapeHtml(title)}</div>` : ''}
-      <ul>${items.map((t,i)=>`<li><label><input type="checkbox" data-i="${i}"${done.has(i)?' checked':''}><span>${escapeHtml(t)}</span></label></li>`).join('')}</ul>
+  el.innerHTML = `<div class="blk-todo" role="group" aria-label="${escapeHtml(plainText(title) || 'To-do list')}">
+      ${title ? `<div class="todo-title">${richInlineHtml(title)}</div>` : ''}
+      <ul>${items.map((t,i)=>`<li><label><input type="checkbox" data-i="${i}"${done.has(i)?' checked':''}><span>${richInlineHtml(t)}</span></label></li>`).join('')}</ul>
       <div class="todo-count" aria-live="polite"></div></div>`;
   const count = el.querySelector('.todo-count');
   const refresh = ()=>{
@@ -2342,7 +2518,7 @@ function renderBlockEl(b){
     const text = String(d.text||'').trim();
     if(!text) return null;
     const lvl = [1,2,3].includes(+d.level) ? +d.level : 2;
-    el.innerHTML = `<h${lvl+1} class="blk-h blk-h${lvl}">${escapeHtml(text)}</h${lvl+1}>`;
+    el.innerHTML = `<h${lvl+1} class="blk-h blk-h${lvl}">${richInlineHtml(text)}</h${lvl+1}>`;
   } else if(b.type==='text'){
     const h = richHtml(d.html);
     if(!h) return null;
@@ -2358,25 +2534,29 @@ function renderBlockEl(b){
     const src = safeImageSrc(d.src);
     if(!src) return null;
     const cap = String(d.caption||'').trim();
-    el.innerHTML = `<figure class="explain-fig">${HS_ZOOM_OPEN}<div class="explain-shot"><img src="${escapeHtml(src)}" alt="${escapeHtml(cap)}"></div>${HS_ZOOM_CLOSE}${cap ? `<figcaption>${escapeHtml(cap)}</figcaption>` : ''}</figure>`;
+    el.innerHTML = `<figure class="explain-fig">${HS_ZOOM_OPEN}<div class="explain-shot"><img src="${escapeHtml(src)}" alt="${escapeHtml(plainText(cap))}"></div>${HS_ZOOM_CLOSE}${cap ? `<figcaption>${richInlineHtml(cap)}</figcaption>` : ''}</figure>`;
     wireExplanationZoom(el);
   } else if(b.type==='embed'){
     const info = embedInfo(d.url);
     if(!info) return null;
     const cap = String(d.caption||'').trim();
     if(info.kind==='video'){
-      el.innerHTML = `<div class="blk-video"><iframe src="${escapeHtml(info.src)}" title="${escapeHtml(cap || info.provider+' video')}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"></iframe></div>${cap ? `<div class="blk-cap">${escapeHtml(cap)}</div>` : ''}`;
+      el.innerHTML = `<div class="blk-video"><iframe src="${escapeHtml(info.src)}" title="${escapeHtml(plainText(cap) || info.provider+' video')}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"></iframe></div>${cap ? `<div class="blk-cap">${richInlineHtml(cap)}</div>` : ''}`;
     } else {
-      el.innerHTML = `<a class="blk-linkcard" href="${escapeHtml(info.href)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🔗</span><span class="t"><b>${escapeHtml(cap || info.host)}</b><small>${escapeHtml(info.host)}</small></span><span class="go">Open ↗</span></a>`;
+      // the whole card is one link, so a caption here is plain text (a link inside a link isn't allowed)
+      el.innerHTML = `<a class="blk-linkcard" href="${escapeHtml(info.href)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🔗</span><span class="t"><b>${escapeHtml(plainText(cap) || info.host)}</b><small>${escapeHtml(info.host)}</small></span><span class="go">Open ↗</span></a>`;
     }
   } else if(b.type==='table'){
     const rows = normalizeTableRows(d.rows);
     if(!tableHasText(rows)) return null;
-    const head = d.header !== false && rows.length ? rows[0] : null;
+    const head = d.header !== false && rows.length ? rows[0] : null;     // header row (on unless switched off)
+    const hcol = !!d.headerCol;                                          // header column (off unless switched on)
     const body = head ? rows.slice(1) : rows;
+    const cell = (c, ci, isHead)=> isHead ? `<th scope="col">${richInlineHtml(c)}</th>`
+      : (hcol && ci===0 ? `<th scope="row">${richInlineHtml(c)}</th>` : `<td>${richInlineHtml(c)}</td>`);
     el.innerHTML = `<div class="blk-table-wrap" role="region" aria-label="Table" tabindex="0"><table class="blk-table">${
-      head ? `<thead><tr>${head.map(c=>`<th scope="col">${escapeHtml(c)}</th>`).join('')}</tr></thead>` : ''}${
-      body.length ? `<tbody>${body.map(r=>`<tr>${r.map(c=>`<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody>` : ''}</table></div>`;
+      head ? `<thead><tr>${head.map((c,ci)=>cell(c, ci, true)).join('')}</tr></thead>` : ''}${
+      body.length ? `<tbody>${body.map(r=>`<tr>${r.map((c,ci)=>cell(c, ci, false)).join('')}</tr>`).join('')}</tbody>` : ''}</table></div>`;
   } else if(b.type==='todo'){
     if(!renderTodoEl(el, d)) return null;
   } else if(b.type==='button'){
@@ -2390,7 +2570,7 @@ function renderBlockEl(b){
     const h = richHtml(d.html);
     const title = String(d.title||'').trim();
     if(!title && !h) return null;
-    el.innerHTML = `<details class="blk-toggle"><summary>${escapeHtml(title || 'Details')}</summary>${h ? `<div class="tg-body blk-rich">${h}</div>` : ''}</details>`;
+    el.innerHTML = `<details class="blk-toggle"><summary>${richInlineHtml(title) || 'Details'}</summary>${h ? `<div class="tg-body blk-rich">${h}</div>` : ''}</details>`;
   } else {
     return null;   // a block type this version doesn't know — skip it rather than break the page
   }
@@ -3417,13 +3597,15 @@ const sampleModules = {
 let qcardCounter = 0;
 let fcCounter = 0;
 let moduleCounter = 0;
+// the grip on every card: drag it (or press ↑ / ↓ while it is focused) to reorder
+const GRIP_BTN = `<button class="card-grip" data-role="cardgrip" type="button" title="Drag to reorder" aria-label="Drag to reorder this block"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true" fill="currentColor"><circle cx="2.5" cy="3" r="1.4"/><circle cx="7.5" cy="3" r="1.4"/><circle cx="2.5" cy="8" r="1.4"/><circle cx="7.5" cy="8" r="1.4"/><circle cx="2.5" cy="13" r="1.4"/><circle cx="7.5" cy="13" r="1.4"/></svg></button>`;
 let activeModuleId = {}; // per-client, which tab is selected in the admin builder right now
 
 function flashcardTemplate(f){
   const id = 'fc'+(fcCounter++);
   return `<div class="flashcard-row" data-id="${id}">
-    <input type="text" class="fc-term" placeholder="Term" value="${escapeHtml(f.term)}">
-    <textarea class="fc-def" placeholder="Definition" rows="2">${escapeHtml(f.definition)}</textarea>
+    ${mfHtml('class="fc-term" placeholder="Term"', f.term, { links:false })}
+    ${mfHtml('class="fc-def" placeholder="Definition" multiline', f.definition)}
     <label class="fc-include"><input type="checkbox" data-role="fcinclude" ${f.published?'checked':''}> Include</label>
     <button type="button" class="fc-remove" data-role="fcremove" title="Remove flashcard">✕</button>
   </div>`;
@@ -3447,7 +3629,15 @@ function addFlashcardRow(){
 
 document.getElementById('glossCardList').addEventListener('click', (e)=>{
   if(e.target.closest('[data-role="fcremove"]')){
-    e.target.closest('.flashcard-row').remove();
+    const row = e.target.closest('.flashcard-row');
+    const term = plainText(row.querySelector('.fc-term').value), def = plainText(row.querySelector('.fc-def').value);
+    if(!term.trim() && !def.trim()){ row.remove(); markActiveModuleDirty(); return; }          // nothing in it: just remove
+    openModal({
+      title:'Remove this flashcard?',
+      body:`<em>"${escapeHtml(term.slice(0,60) || def.slice(0,60))}${(term||def).length>60?'…':''}"</em><br><br>This can't be undone.`,
+      danger:true, confirmText:'Remove flashcard',
+      onConfirm:()=>{ row.remove(); markActiveModuleDirty(); }
+    });
   }
 });
 
@@ -3456,7 +3646,7 @@ function mcqBody(q, id){
   const opts = (q.options||['','']).map((opt,i)=>`
     <div class="qcard-opt${i===q.correctIndex?' iscorrect':''}">
       <input type="radio" name="correct-${id}" data-role="correctradio" ${i===q.correctIndex?'checked':''}>
-      <input type="text" value="${escapeHtml(opt)}">
+      ${mfHtml('class="qopt-text" placeholder="Answer choice"', opt, { links:false })}
       <button type="button" class="opt-remove" data-role="removeopt" title="Remove this choice">✕</button>
     </div>`).join('');
   return `<div class="qcard-opts">${opts}</div>
@@ -3538,7 +3728,7 @@ function qcardTemplate(q){
   const type = q.type||'mcq';
   return `<div class="qcard" data-id="${id}" data-type="${type}">
     <div class="qcard-top">
-      <span class="qcard-badge${q.published?'':' unpub'}">${q.published?'Published':'Not published'}</span>
+      <div class="card-lead">${GRIP_BTN}<span class="qcard-badge${q.published?'':' unpub'}">${q.published?'Published':'Not published'}</span></div>
       <div class="card-tools">
         <button class="card-tool" data-role="cardadd" type="button" title="Add something below this">＋</button>
         <button class="card-tool" data-role="cardup" type="button" title="Move up">↑</button>
@@ -3550,7 +3740,7 @@ function qcardTemplate(q){
       <button type="button" class="qtype-btn${type==='mcq'?' active':''}" data-role="settype" data-type="mcq">Multiple choice</button>
       <button type="button" class="qtype-btn${type==='hotspot'?' active':''}" data-role="settype" data-type="hotspot">Image hotspot</button>
     </div>
-    <textarea class="qcard-question" rows="2" placeholder="Type your question...">${escapeHtml(q.question)}</textarea>
+    ${mfHtml('class="qcard-question" placeholder="Type your question..." multiline', q.question)}
     <div class="qcard-body" data-role="qcardbody">${renderQcardBody(q, id)}</div>
     <div class="qcard-explain">
       <label>Explanation</label>
@@ -3572,7 +3762,7 @@ let hsActiveCard = null;
 document.addEventListener('keydown', (e)=>{
   if(!hsActiveCard || !document.body.contains(hsActiveCard)) return;
   const tag = (e.target.tagName||'').toLowerCase();
-  if(tag==='input' || tag==='textarea' || e.target.isContentEditable) return;
+  if(tag==='input' || tag==='textarea' || tag==='mini-field' || e.target.isContentEditable) return;
 
   // undo — Ctrl+Z (Windows/Linux) or Cmd+Z (Mac)
   if((e.ctrlKey||e.metaKey) && !e.shiftKey && e.key.toLowerCase()==='z'){
@@ -4083,7 +4273,7 @@ function blockCardTemplate(b){
     const lvl = [1,2,3].includes(+d.level) ? +d.level : 2;
     attrs = ` data-level="${lvl}"`;
     body = `<div class="bc-seg" role="group" aria-label="Heading size">${[1,2,3].map(n=>`<button type="button" data-role="bhlevel" data-level="${n}" class="${n===lvl?'active':''}">H${n}</button>`).join('')}</div>
-      <input type="text" class="bc-input bc-heading lvl${lvl}" data-role="bheadtext" placeholder="Heading text" value="${escapeHtml(d.text||'')}">`;
+      ${mfHtml(`class="bc-input bc-heading lvl${lvl}" data-role="bheadtext" placeholder="Heading text"`, d.text)}`;
   } else if(b.type==='text'){
     body = rtEditorHtml(d.html, 'Write something — use the toolbar for bold, lists and links…');
   } else if(b.type==='callout'){
@@ -4096,25 +4286,28 @@ function blockCardTemplate(b){
   } else if(b.type==='image'){
     body = `<div data-role="bimgarea"></div>
       <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none" data-role="bimgInput">
-      <input type="text" class="bc-input" data-role="bcaption" placeholder="Caption (optional) — say what to look at" value="${escapeHtml(d.caption||'')}">`;
+      ${mfHtml('class="bc-input" data-role="bcaption" placeholder="Caption (optional) — say what to look at"', d.caption)}`;
   } else if(b.type==='embed'){
     body = `<input type="text" class="bc-input" data-role="bembedurl" placeholder="Paste a YouTube, Loom or Vimeo address — or any web link" value="${escapeHtml(d.url||'')}">
       <div class="bc-note" data-role="bembedstatus"></div>
-      <input type="text" class="bc-input" data-role="bcaption" placeholder="Caption (optional)" value="${escapeHtml(d.caption||'')}">`;
+      ${mfHtml('class="bc-input" data-role="bcaption" placeholder="Caption (optional)"', d.caption)}`;
   } else if(b.type==='toggle'){
-    body = `<input type="text" class="bc-input" data-role="tglTitle" placeholder="Toggle title — what learners click to open it" value="${escapeHtml(d.title||'')}">
+    body = `${mfHtml('class="bc-input" data-role="tglTitle" placeholder="Toggle title — what learners click to open it"', d.title)}
       ${rtEditorHtml(d.html, 'What shows when it opens…')}`;
   } else if(b.type==='table'){
-    const hdr = d.header !== false;
-    body = `<label class="qcard-include" style="margin:0 0 6px"><input type="checkbox" data-role="tblHeader" ${hdr?'checked':''}> First row is a header</label>
-      <div class="tbl-scroll"><table class="tbl-edit${hdr?' has-header':''}" data-role="tblGrid">${tableGridInner(d.rows && d.rows.length ? d.rows : [['',''],['',''],['','']], hdr)}</table></div>
+    const hdr = d.header !== false, hcol = !!d.headerCol;
+    body = `<div class="tbl-toggles">
+        <label><input type="checkbox" data-role="tblHeader" ${hdr?'checked':''}><span class="sw" aria-hidden="true"></span> Header row</label>
+        <label><input type="checkbox" data-role="tblHeaderCol" ${hcol?'checked':''}><span class="sw" aria-hidden="true"></span> Header column</label>
+      </div>
+      <div class="tbl-scroll"><table class="tbl-edit${hdr?' has-header':''}${hcol?' has-hcol':''}" data-role="tblGrid">${tableGridInner(d.rows && d.rows.length ? d.rows : [['',''],['',''],['','']], hdr)}</table></div>
       <div class="tbl-actions">
         <button type="button" class="exp-shot-btn" data-role="tblAddRow">+ Row</button>
         <button type="button" class="exp-shot-btn" data-role="tblAddCol">+ Column</button>
       </div>`;
   } else if(b.type==='todo'){
     const items = (Array.isArray(d.items) && d.items.length) ? d.items : ['',''];
-    body = `<input type="text" class="bc-input" data-role="todoTitle" placeholder="List title (optional) — e.g. Before your first call" value="${escapeHtml(d.title||'')}">
+    body = `${mfHtml('class="bc-input" data-role="todoTitle" placeholder="List title (optional) — e.g. Before your first call"', d.title)}
       <div data-role="todoList">${items.map(todoRowHtml).join('')}</div>
       <button type="button" class="btn-add-opt" data-role="todoAdd">+ Add item</button>
       <div class="bc-note">Learners tick items off as they go. Their ticks are remembered on their own device and don't count toward the score.</div>`;
@@ -4137,7 +4330,7 @@ function blockCardTemplate(b){
   const shown = b.published !== false;
   return `<div class="bcard${shown?'':' is-hidden'}" data-id="${id}" data-type="${b.type}"${attrs}>
     <div class="bcard-top">
-      <span class="bcard-type"><span aria-hidden="true">${meta.icon}</span> ${escapeHtml(meta.label)}</span>
+      <div class="card-lead">${GRIP_BTN}<span class="bcard-type"><span aria-hidden="true">${meta.icon}</span> ${escapeHtml(meta.label)}</span></div>
       <div class="card-tools">
         <button class="card-tool" data-role="cardadd" type="button" title="Add something below this">＋</button>
         <button class="card-tool" data-role="cardup" type="button" title="Move up">↑</button>
@@ -4155,26 +4348,28 @@ function tableGridInner(rows, hdr){
   const r = normalizeTableRows(rows);
   const cols = r[0] ? r[0].length : 0;
   return '<tbody>' + r.map((row,ri)=>`<tr>${row.map((c,ci)=>
-      `<td><textarea rows="1" data-role="tblCell" aria-label="Row ${ri+1}, column ${ci+1}" placeholder="${ri===0 && hdr ? 'Header' : ''}">${escapeHtml(c)}</textarea></td>`).join('')
+      `<td>${mfHtml(`data-role="tblCell" aria-label="Row ${ri+1}, column ${ci+1}" placeholder="${ri===0 && hdr ? 'Header' : ''}"`, c)}</td>`).join('')
     }<td class="tbl-ctl"><button type="button" class="opt-remove" data-role="tblDelRow" data-r="${ri}" title="Remove this row" aria-label="Remove row ${ri+1}">✕</button></td></tr>`).join('')
     + `<tr>${Array.from({length:cols}, (_,ci)=>`<td class="tbl-ctl"><button type="button" class="opt-remove" data-role="tblDelCol" data-c="${ci}" title="Remove this column" aria-label="Remove column ${ci+1}">✕</button></td>`).join('')}<td class="tbl-ctl"></td></tr></tbody>`;
 }
 function tblRead(card){
   return Array.from(card.querySelectorAll('[data-role="tblGrid"] tr'))
-    .filter(tr=>tr.querySelector('textarea'))
-    .map(tr=>Array.from(tr.querySelectorAll('textarea')).map(t=>t.value));
+    .filter(tr=>tr.querySelector('mini-field'))
+    .map(tr=>Array.from(tr.querySelectorAll('mini-field')).map(t=>t.value));
 }
 function tblWrite(card, rows, focusRC){
   const grid = card.querySelector('[data-role="tblGrid"]');
   const hdr = card.querySelector('[data-role="tblHeader"]').checked;
+  const hcol = card.querySelector('[data-role="tblHeaderCol"]').checked;
   grid.classList.toggle('has-header', hdr);
+  grid.classList.toggle('has-hcol', hcol);
   grid.innerHTML = tableGridInner(rows, hdr);
   const r = normalizeTableRows(rows);
   card.querySelector('[data-role="tblAddRow"]').disabled = r.length >= TABLE_MAX_ROWS;
   card.querySelector('[data-role="tblAddCol"]').disabled = (r[0] ? r[0].length : 0) >= TABLE_MAX_COLS;
   if(focusRC){
     const cell = grid.querySelectorAll('tr')[focusRC[0]];
-    const ta = cell && cell.querySelectorAll('textarea')[focusRC[1]];
+    const ta = cell && cell.querySelectorAll('mini-field')[focusRC[1]];
     if(ta) ta.focus();
   }
 }
@@ -4187,7 +4382,7 @@ function tidyTableRows(rows){
   return r.map(row=>row.slice(0, cols));
 }
 function todoRowHtml(t){
-  return `<div class="todo-edit-row"><span class="todo-box" aria-hidden="true">☐</span><input type="text" data-role="todoItem" placeholder="To-do item" value="${escapeHtml(t)}"><button type="button" class="opt-remove" data-role="todoDel" title="Remove this item" aria-label="Remove this item">✕</button></div>`;
+  return `<div class="todo-edit-row"><span class="todo-box" aria-hidden="true">☐</span>${mfHtml('data-role="todoItem" placeholder="To-do item"', t)}<button type="button" class="opt-remove" data-role="todoDel" title="Remove this item" aria-label="Remove this item">✕</button></div>`;
 }
 function updateButtonPreview(card){
   const prev = card.querySelector('[data-role="btnprev"]'); if(!prev) return;
@@ -4233,7 +4428,7 @@ function collectBlockData(card){
   else if(type==='image') data = { src: card.blkImageSrc || '', caption: q('[data-role="bcaption"]').value.trim() };
   else if(type==='embed') data = { url: q('[data-role="bembedurl"]').value.trim(), caption: q('[data-role="bcaption"]').value.trim() };
   else if(type==='toggle') data = { title: q('[data-role="tglTitle"]').value.trim(), html: richToStored(q('[data-role="rtEditor"]')) };
-  else if(type==='table') data = { header: q('[data-role="tblHeader"]').checked, rows: tidyTableRows(tblRead(card)) };
+  else if(type==='table') data = { header: q('[data-role="tblHeader"]').checked, headerCol: q('[data-role="tblHeaderCol"]').checked, rows: tidyTableRows(tblRead(card)) };
   else if(type==='todo') data = { title: q('[data-role="todoTitle"]').value.trim(), items: Array.from(card.querySelectorAll('[data-role="todoItem"]')).map(i=>i.value.trim()).filter(Boolean) };
   else if(type==='button'){
     const url = q('[data-role="btnurl"]').value.trim();
@@ -4371,6 +4566,140 @@ function moveCard(card, dir){
   if(card.scrollIntoView) card.scrollIntoView({ block:'nearest', behavior:'smooth' });
 }
 
+/* ---- drag to reorder: grab the ⋮⋮ handle (or the card's top bar), drop where the coral line is ---- */
+(function setupCardDrag(){
+  const list = document.getElementById('qcardList');
+  const IGNORE = 'button:not(.card-grip), input, textarea, select, a, label, mini-field, [contenteditable="true"], .card-tools';
+  const isCard = el => !!(el && el.classList && (el.classList.contains('qcard') || el.classList.contains('bcard')));
+  const cardsOf = except => Array.from(list.children).filter(c=> c!==except && isCard(c));
+  let s = null, swallowClick = false;
+
+  function say(msg){                                  // screen-reader announcement
+    let el = document.getElementById('dragLive');
+    if(!el){
+      el = document.createElement('div'); el.id = 'dragLive'; el.setAttribute('aria-live','polite');
+      el.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+      document.body.appendChild(el);
+    }
+    el.textContent = ''; setTimeout(()=>{ el.textContent = msg; }, 30);
+  }
+  function ghostLabel(card){
+    const isB = card.classList.contains('bcard');
+    const typeEl = card.querySelector('.bcard-type');
+    const type = isB ? (typeEl ? typeEl.textContent.trim() : 'Block') : 'Question';
+    const mf = card.querySelector('mini-field');
+    const snip = mf ? mf.textContent.replace(/\s+/g,' ').trim().slice(0, 48) : '';
+    return snip ? type + ' — ' + snip : type;
+  }
+  function computeDrop(y){
+    const others = cardsOf(s.card);
+    let before = null;
+    for(const c of others){ const r = c.getBoundingClientRect(); if(y < r.top + r.height/2){ before = c; break; } }
+    s.before = before;
+    const lr = list.getBoundingClientRect();
+    let top;
+    if(before) top = before.getBoundingClientRect().top - 7;
+    else if(others.length) top = others[others.length-1].getBoundingClientRect().bottom + 5;
+    else top = lr.top;
+    const ind = s.indicator;
+    ind.style.top = (top - 2) + 'px'; ind.style.left = lr.left + 'px'; ind.style.width = lr.width + 'px';
+  }
+  function tick(){
+    if(!s || !s.started) return;
+    const h = window.innerHeight, edge = 90;
+    let dy = 0;
+    if(s.y < edge) dy = -Math.min(28, Math.ceil((edge - s.y) / 5));
+    else if(s.y > h - edge) dy = Math.min(28, Math.ceil((s.y - (h - edge)) / 5));
+    if(dy){ window.scrollBy(0, dy); computeDrop(s.y); }
+    s.raf = requestAnimationFrame(tick);
+  }
+  function begin(){
+    s.started = true;
+    s.card.classList.add('drag-src');
+    document.body.classList.add('is-dragging');
+    const g = document.createElement('div'); g.className = 'drag-ghost';
+    const ico = document.createElement('span'); ico.setAttribute('aria-hidden','true'); ico.textContent = '⋮⋮';
+    const txt = document.createElement('span'); txt.textContent = ghostLabel(s.card);
+    g.append(ico, txt);
+    document.body.appendChild(g); s.ghost = g;
+    const ind = document.createElement('div'); ind.className = 'drop-indicator'; document.body.appendChild(ind); s.indicator = ind;
+    const sel = window.getSelection && window.getSelection(); if(sel && sel.removeAllRanges) sel.removeAllRanges();
+    s.raf = requestAnimationFrame(tick);
+  }
+  function onMove(e){
+    if(!s || e.pointerId !== s.pid) return;
+    s.x = e.clientX; s.y = e.clientY;
+    if(!s.started){
+      if(Math.hypot(s.x - s.sx, s.y - s.sy) < 5) return;
+      begin();
+    }
+    s.ghost.style.left = (s.x + 14) + 'px'; s.ghost.style.top = (s.y + 10) + 'px';
+    computeDrop(s.y);
+    if(e.cancelable) e.preventDefault();
+  }
+  function finish(commit){
+    if(!s) return;
+    const st = s; s = null;
+    document.removeEventListener('pointermove', onMove);
+    document.removeEventListener('pointerup', onUp);
+    document.removeEventListener('pointercancel', onCancel);
+    document.removeEventListener('keydown', onKey, true);
+    window.removeEventListener('blur', onCancel);
+    if(!st.started) return;                           // it was just a click
+    cancelAnimationFrame(st.raf);
+    st.ghost.remove(); st.indicator.remove();
+    st.card.classList.remove('drag-src');
+    document.body.classList.remove('is-dragging');
+    swallowClick = true; setTimeout(()=>{ swallowClick = false; }, 80);
+    if(!commit) return;
+    const card = st.card;
+    let next = card.nextElementSibling; while(next && !isCard(next)) next = next.nextElementSibling;
+    if(st.before === next) return;                    // dropped back where it was
+    if(st.before) list.insertBefore(card, st.before);
+    else { const all = cardsOf(card); if(all.length) all[all.length-1].after(card); }
+    card.classList.remove('just-moved'); void card.offsetWidth; card.classList.add('just-moved');
+    setTimeout(()=>card.classList.remove('just-moved'), 1200);
+    const all = cardsOf(null);
+    say('Moved to position ' + (all.indexOf(card) + 1) + ' of ' + all.length);
+    markActiveModuleDirty();
+    if(st.fromGrip){ const g = card.querySelector('.card-grip'); if(g) g.focus({ preventScroll:true }); }
+  }
+  function onUp(e){ if(s && e.pointerId === s.pid) finish(true); }
+  function onCancel(){ finish(false); }
+  function onKey(e){ if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); finish(false); } }
+
+  list.addEventListener('pointerdown', (e)=>{
+    if(s) return;
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    const grip = e.target.closest('.card-grip');
+    const bar = e.target.closest('.qcard-top, .bcard-top');
+    if(!grip && !bar) return;
+    if(!grip && e.pointerType === 'touch') return;    // on a touch screen only the handle drags, so the page still scrolls
+    if(!grip && e.target.closest(IGNORE)) return;
+    const card = (grip || bar).closest('.qcard, .bcard');
+    if(!card || card.parentElement !== list) return;
+    s = { card, pid:e.pointerId, sx:e.clientX, sy:e.clientY, x:e.clientX, y:e.clientY, started:false, fromGrip:!!grip, before:null };
+    document.addEventListener('pointermove', onMove, { passive:false });
+    document.addEventListener('pointerup', onUp);
+    document.addEventListener('pointercancel', onCancel);
+    document.addEventListener('keydown', onKey, true);
+    window.addEventListener('blur', onCancel);
+  });
+  // the click that follows a drop must not trigger whatever button the pointer ended up over
+  document.addEventListener('click', (e)=>{ if(swallowClick){ swallowClick = false; e.stopPropagation(); e.preventDefault(); } }, true);
+  // keyboard: focus the handle, then ↑ / ↓ moves the card
+  list.addEventListener('keydown', (e)=>{
+    const grip = e.target.closest && e.target.closest('.card-grip');
+    if(!grip || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+    e.preventDefault();
+    const card = grip.closest('.qcard, .bcard'); if(!card) return;
+    moveCard(card, e.key === 'ArrowUp' ? -1 : 1);
+    grip.focus({ preventScroll:true });
+    const all = cardsOf(null);
+    say('Moved to position ' + (all.indexOf(card) + 1) + ' of ' + all.length);
+  });
+})();
+
 let blockMenuAnchor = null, blockMenuTrigger = null;
 function ensureBlockMenu(){
   let menu = document.getElementById('blockMenu');
@@ -4402,7 +4731,14 @@ function openBlockMenu(trigger, anchorCard){
   menu.classList.add('show');
   menu.scrollTop = 0;
   trigger.setAttribute('aria-expanded','true');
+  positionBlockMenu();
+}
+// keeps the picker attached to the button it came from (the page may still be gliding after a block was added)
+function positionBlockMenu(){
+  const menu = document.getElementById('blockMenu'), trigger = blockMenuTrigger;
+  if(!menu || !trigger) return;
   const r = trigger.getBoundingClientRect();
+  if(!trigger.isConnected || r.bottom < 0 || r.top > window.innerHeight){ closeBlockMenu(); return; }
   const mh = menu.offsetHeight, mw = menu.offsetWidth;
   let top = r.bottom + 6;
   if(top + mh > window.innerHeight - 8) top = Math.max(8, r.top - mh - 6);
@@ -4453,7 +4789,15 @@ document.addEventListener('mousedown', (e)=>{
   closeBlockMenu();
 });
 document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeBlockMenu(); });
-window.addEventListener('scroll', ()=>{ if(blockMenuIsOpen()) closeBlockMenu(); }, true);
+// scrolling the PAGE moves the picker along with its button (and closes it once the button is off screen);
+// the picker scrolling itself (mouse wheel, its scrollbar, touch) must leave it alone
+window.addEventListener('scroll', (e)=>{
+  if(!blockMenuIsOpen()) return;
+  const t = e.target;
+  if(t && t.nodeType===1 && t.closest && t.closest('#blockMenu')) return;
+  positionBlockMenu();
+}, true);
+window.addEventListener('resize', ()=>{ if(blockMenuIsOpen()) positionBlockMenu(); });
 
 // clicks on the move / add-below controls (both card kinds) and on everything inside a block card
 document.getElementById('qcardList').addEventListener('click', (e)=>{
@@ -4482,7 +4826,7 @@ document.getElementById('qcardList').addEventListener('click', (e)=>{
     card.dataset.level = lvl;
     card.querySelectorAll('[data-role="bhlevel"]').forEach(b=>b.classList.toggle('active', +b.dataset.level===lvl));
     const input = card.querySelector('[data-role="bheadtext"]');
-    input.className = `bc-input bc-heading lvl${lvl}`;
+    [1,2,3].forEach(n=>input.classList.toggle('lvl'+n, n===lvl));      // (classList, so the "empty" placeholder state is kept)
   } else if(role==='bvariant'){
     const v = t.dataset.variant;
     card.dataset.variant = v;
@@ -4507,11 +4851,11 @@ document.getElementById('qcardList').addEventListener('click', (e)=>{
     const list = card.querySelector('[data-role="todoList"]');
     if(list.children.length >= 60) return;
     list.insertAdjacentHTML('beforeend', todoRowHtml(''));
-    list.lastElementChild.querySelector('input').focus();
+    list.lastElementChild.querySelector('mini-field').focus();
   } else if(role==='todoDel'){
     const list = card.querySelector('[data-role="todoList"]');
     const row = t.closest('.todo-edit-row');
-    if(list.children.length<=1){ row.querySelector('input').value=''; return; }      // always keep one row to type in
+    if(list.children.length<=1){ row.querySelector('mini-field').value=''; return; }      // always keep one row to type in
     row.remove();
   } else if(role==='bimgpick'){
     if(card.blkUploading) return;
@@ -4535,7 +4879,7 @@ document.getElementById('qcardList').addEventListener('change', (e)=>{
     if(card && file) handleBlockImageFile(card, file);
   } else if(role==='bshow'){
     e.target.closest('.bcard').classList.toggle('is-hidden', !e.target.checked);
-  } else if(role==='tblHeader'){
+  } else if(role==='tblHeader' || role==='tblHeaderCol'){
     const card = e.target.closest('.bcard');
     tblWrite(card, tblRead(card));                 // redraws the grid with / without the header look
   }
@@ -4545,14 +4889,24 @@ document.getElementById('qcardList').addEventListener('input', (e)=>{
   if(role==='bembedurl') updateEmbedStatus(e.target.closest('.bcard'));
   else if(role==='btnlabel' || role==='btnurl') updateButtonPreview(e.target.closest('.bcard'));
 });
-// Enter in a to-do item starts the next item right below it
+// Enter in a to-do item starts the next item right below it (Shift+Enter is a line break inside the item)
 document.getElementById('qcardList').addEventListener('keydown', (e)=>{
-  if(e.key!=='Enter' || !e.target.dataset || e.target.dataset.role!=='todoItem') return;
+  if(e.key!=='Enter' || e.shiftKey || e.isComposing || !e.target.dataset || e.target.dataset.role!=='todoItem') return;
   e.preventDefault();
   const row = e.target.closest('.todo-edit-row'), list = row.parentElement;
   if(list.children.length >= 60) return;
   row.insertAdjacentHTML('afterend', todoRowHtml(''));
-  row.nextElementSibling.querySelector('input').focus();
+  row.nextElementSibling.querySelector('mini-field').focus();
+});
+// Enter in a table cell moves down to the cell below (Shift+Enter is a line break inside the cell)
+document.getElementById('qcardList').addEventListener('keydown', (e)=>{
+  if(e.key!=='Enter' || e.shiftKey || e.isComposing || !e.target.dataset || e.target.dataset.role!=='tblCell') return;
+  const td = e.target.closest('td'), tr = td.parentElement;
+  const col = Array.from(tr.children).indexOf(td);
+  let next = tr.nextElementSibling;
+  while(next && !next.querySelector('mini-field')) next = next.nextElementSibling;
+  const target = next && next.children[col] && next.children[col].querySelector('mini-field');
+  if(target) target.focus();
 });
 // drop a picture straight onto an Image block
 document.getElementById('qcardList').addEventListener('dragover', (e)=>{
@@ -4577,9 +4931,15 @@ document.getElementById('qcardList').addEventListener('drop', (e)=>{
 
 function moduleTabTemplate(m, clientName){
   const isActive = activeModuleId[clientName] === m.id;
-  return `<div class="module-tab${isActive?' active':''}" data-id="${m.id}">
+  const unsaved = !!(m.dirty || !m.dbId);
+  return `<div class="module-tab${isActive?' active':''}" data-id="${m.id}" role="button" tabindex="0" aria-label="Open the tab ${escapeHtml(m.title || 'Untitled tab')}">
     <span class="tablabel" data-role="tablabel">${escapeHtml(m.title) || 'Untitled tab'}</span>
-    <button type="button" class="tabdel" data-role="tabdel" title="Delete tab">✕</button>
+    ${unsaved ? `<span class="tab-dot" data-role="tabdot" title="${m.dbId ? 'Changes not published yet' : 'Not published yet'}" aria-label="${m.dbId ? 'Changes not published yet' : 'Not published yet'}">●</span>` : ''}
+    <span class="tab-actions">
+      <button type="button" class="tab-act" data-role="tabrename" title="Rename tab" aria-label="Rename tab">✎</button>
+      <button type="button" class="tab-act" data-role="tabdup" title="Duplicate tab" aria-label="Duplicate tab">⧉</button>
+      <button type="button" class="tab-act danger" data-role="tabdel" title="Delete tab" aria-label="Delete tab">✕</button>
+    </span>
   </div>`;
 }
 
@@ -4590,15 +4950,222 @@ function renderModuleTabBar(clientName){
     `<button type="button" class="module-tab-add" id="addModuleTabBtn">+ Add tab</button>`;
 }
 
+let editorModuleId = null;          // which tab the editor on screen is showing right now
+// any card added, removed or moved in the editor lists counts as an unpublished change
+const listObserver = new MutationObserver(()=> markActiveModuleDirty());
 function loadActiveModuleContent(clientName){
   const modules = sampleModules[clientName] || [];
   const mod = modules.find(m=>m.id===activeModuleId[clientName]);
   document.getElementById('qcardList').innerHTML = '';
   document.getElementById('glossCardList').innerHTML = '';
-  if(!mod) return;
+  editorModuleId = mod ? mod.id : null;
+  if(!mod){ listObserver.takeRecords(); return; }
   // questions and page blocks come back in the one order the admin arranged them
   orderedContent(mod, false).forEach(it => it.kind==='b' ? mountBlockCard(it.item) : mountQcard(it.item));
   (mod.flashcards||[]).forEach(f => mountFlashcard(f));
+  listObserver.takeRecords();         // putting the page on screen is not an edit
+}
+['qcardList','glossCardList'].forEach(id=>{
+  const el = document.getElementById(id);
+  listObserver.observe(el, { childList:true });
+  ['input','change'].forEach(ev=> el.addEventListener(ev, ()=> markActiveModuleDirty()));
+  el.addEventListener('click', (e)=>{
+    const b = e.target.closest && e.target.closest('button, [data-role]');
+    if(b && !b.closest('[data-role="cardgrip"]')) markActiveModuleDirty();
+  });
+});
+
+/* ---- tabs: switching keeps your unpublished edits; naming happens inside the tab itself ---- */
+function currentClientName(){ return document.getElementById('quizClientName').textContent.trim(); }
+function activeModule(clientName){ return (sampleModules[clientName]||[]).find(m=>m.id===activeModuleId[clientName]); }
+function tabElFor(modId){ return Array.from(document.querySelectorAll('#moduleTabBar .module-tab')).find(t=>t.dataset.id===modId) || null; }
+// everything in the editor right now, in the shape Publish saves it (empty blocks and empty flashcards are left out)
+function collectModuleFromDom(){
+  const allCards = Array.from(document.querySelectorAll('#qcardList .qcard, #qcardList .bcard'));
+  const questions = [], blocks = [];
+  allCards.forEach((card,i)=>{
+    if(card.classList.contains('bcard')){
+      const b = collectBlockData(card);
+      if(blockIsEmpty(b)) return;
+      b.sortOrder = i; blocks.push(b);
+    } else { const q = collectQcardData(card); q.sortOrder = i; questions.push(q); }
+  });
+  const flashcards = Array.from(document.querySelectorAll('#glossCardList .flashcard-row')).map(collectFlashcardData).filter(f=>f.term.trim() || f.definition.trim());
+  return { questions, blocks, flashcards };
+}
+// copy what is on screen into the tab's data, so switching tabs, duplicating or previewing never loses an edit
+function syncActiveModuleFromDom(clientName){
+  const mod = activeModule(clientName);
+  if(!mod || editorModuleId !== mod.id) return mod;
+  Object.assign(mod, collectModuleFromDom());
+  return mod;
+}
+function editorHasUploadInFlight(){ return Array.from(document.querySelectorAll('#qcardList .bcard')).some(c=>c.blkUploading); }
+function warnUploadInFlight(what){
+  openModal({ title:'An image is still uploading', body:`Give it a moment to finish, then ${what}.`, confirmText:'Got it', onConfirm:()=>{} });
+}
+function markActiveModuleDirty(){
+  const clientName = currentClientName();
+  const mod = activeModule(clientName);
+  if(!mod || editorModuleId !== mod.id || mod.dirty) return;
+  mod.dirty = true;
+  refreshTabDot(mod);
+}
+function refreshTabDot(mod){
+  const tabEl = tabElFor(mod.id); if(!tabEl) return;
+  const dot = tabEl.querySelector('[data-role="tabdot"]');
+  const unsaved = !!(mod.dirty || !mod.dbId);
+  if(unsaved && !dot){
+    const d = document.createElement('span');
+    d.className = 'tab-dot'; d.dataset.role = 'tabdot'; d.textContent = '●';
+    d.title = mod.dbId ? 'Changes not published yet' : 'Not published yet';
+    const label = tabEl.querySelector('[data-role="tablabel"]') || tabEl.firstElementChild;
+    label.after(d);
+  } else if(!unsaved && dot) dot.remove();
+}
+// tabs with changes that are not in the database yet (edited, or a new tab that was never published)
+function unpublishedTabTitles(){
+  return Object.values(sampleModules).flatMap(list => (list||[]).filter(m=>m && (m.dirty || !m.dbId)).map(m=>m.title || 'Untitled tab'));
+}
+function anyUnpublishedChanges(){ return unpublishedTabTitles().length > 0; }
+// leaving the editor from inside the app (menu, Back to clients, Log out) would throw those edits away, so ask first
+function guardLeaveEditor(go){
+  const editorOpen = document.getElementById('screenQuizzes').classList.contains('active') && document.getElementById('adminView').classList.contains('active');
+  const names = editorOpen ? unpublishedTabTitles() : [];
+  if(!names.length){ go(); return; }
+  openModal({
+    title:'Leave without publishing?',
+    body:`These tabs have changes that haven't been published: <b>${names.map(escapeHtml).join('</b>, <b>')}</b>. If you leave now, those changes will be lost.`,
+    danger:true, confirmText:'Leave and discard',
+    onConfirm:()=>{
+      Object.keys(sampleModules).forEach(k=>{ sampleModules[k] = (sampleModules[k]||[]).filter(m=>m.dbId); (sampleModules[k]).forEach(m=>{ m.dirty = false; }); });
+      go();
+    }
+  });
+}
+window.addEventListener('beforeunload', (e)=>{ if(anyUnpublishedChanges()){ e.preventDefault(); e.returnValue = ''; } });
+
+function switchToTab(clientName, id){
+  if(activeModuleId[clientName]===id) return;
+  if(editorHasUploadInFlight()){ warnUploadInFlight('switch tabs'); return; }
+  syncActiveModuleFromDom(clientName);
+  activeModuleId[clientName] = id;
+  renderModuleTabBar(clientName);
+  loadActiveModuleContent(clientName);
+}
+function showToast(msg){
+  let t = document.getElementById('appToast');
+  if(!t){ t = document.createElement('div'); t.id = 'appToast'; t.className = 'app-toast'; t.setAttribute('role','status'); document.body.appendChild(t); }
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=>t.classList.remove('show'), 3200);
+}
+async function persistTabRename(mod){
+  try{
+    const { error } = await sb.from('modules').update({ title: mod.title }).eq('id', mod.dbId);
+    if(error) throw error;
+    showToast('Tab renamed');
+  } catch(err){
+    console.error('Failed to rename tab:', err);
+    mod.dirty = true; refreshTabDot(mod);
+    openModal({ title:"Couldn't save the new name", body:'The tab shows the new name here, but it was not saved. Press Publish on this tab to try again.', confirmText:'OK', onConfirm:()=>{} });
+  }
+}
+// naming / renaming: the tab itself turns into the text box. Enter or clicking away keeps it, Esc cancels.
+function startTabEdit(clientName, modId, opts){
+  opts = opts || {};
+  const mod = (sampleModules[clientName]||[]).find(m=>m.id===modId); if(!mod) return;
+  const tabEl = tabElFor(modId); if(!tabEl) return;
+  const labelEl = tabEl.querySelector('[data-role="tablabel"]'); if(!labelEl) return;
+  const startTitle = mod.title;
+  const input = document.createElement('input');
+  input.type = 'text'; input.className = 'tab-name-input'; input.maxLength = 60;
+  input.value = mod.title; input.placeholder = 'Name this tab';
+  input.setAttribute('aria-label', 'Tab name');
+  labelEl.replaceWith(input);
+  tabEl.classList.add('editing');
+  const fit = ()=>{ input.style.width = Math.min(28, Math.max(12, input.value.length + 2)) + 'ch'; };
+  fit();
+  input.focus(); input.select();
+  let done = false;
+  const finish = (commit)=>{
+    if(done) return; done = true;
+    if(!commit){
+      if(opts.isNew){                                   // cancelled a brand-new tab: take it back out
+        const list = sampleModules[clientName] || [];
+        const i = list.findIndex(m=>m.id===modId); if(i>-1) list.splice(i, 1);
+        activeModuleId[clientName] = (opts.prevId && list.find(m=>m.id===opts.prevId)) ? opts.prevId : (list[0] ? list[0].id : null);
+        renderModuleTabBar(clientName); loadActiveModuleContent(clientName);
+        return;
+      }
+      renderModuleTabBar(clientName);
+      return;
+    }
+    const finalName = input.value.trim() || startTitle || 'Untitled tab';
+    mod.title = finalName;
+    renderModuleTabBar(clientName);
+    if(finalName !== startTitle && mod.dbId) persistTabRename(mod);
+  };
+  input.addEventListener('keydown', (ev)=>{
+    if(ev.key==='Enter'){ ev.preventDefault(); finish(true); }
+    else if(ev.key==='Escape'){ ev.preventDefault(); finish(false); }
+    ev.stopPropagation();
+  });
+  input.addEventListener('blur', ()=> finish(true));
+  input.addEventListener('input', fit);
+  input.addEventListener('click', (ev)=> ev.stopPropagation());
+  input.addEventListener('dblclick', (ev)=> ev.stopPropagation());
+}
+function addModuleTab(clientName){
+  if(editorHasUploadInFlight()){ warnUploadInFlight('add a tab'); return; }
+  const prevId = activeModuleId[clientName];
+  syncActiveModuleFromDom(clientName);
+  const mod = { id:'mod-'+(moduleCounter++)+'-'+Date.now(), title:'', questions:[], blocks:[], flashcards:[] };
+  (sampleModules[clientName] = sampleModules[clientName]||[]).push(mod);
+  activeModuleId[clientName] = mod.id;
+  renderModuleTabBar(clientName);
+  loadActiveModuleContent(clientName);
+  startTabEdit(clientName, mod.id, { isNew:true, prevId });
+}
+// a copy lives only in this browser until you press Publish on it — learners never see a half-finished copy
+function duplicateTab(clientName, modId){
+  if(editorHasUploadInFlight()){ warnUploadInFlight('duplicate this tab'); return; }
+  syncActiveModuleFromDom(clientName);
+  const list = sampleModules[clientName] || [];
+  const src = list.find(m=>m.id===modId); if(!src) return;
+  const copy = JSON.parse(JSON.stringify({ questions: src.questions||[], blocks: src.blocks||[], flashcards: src.flashcards||[] }));
+  copy.questions.concat(copy.blocks, copy.flashcards).forEach(x=>{ delete x.dbId; });      // brand-new rows, not the originals
+  const mod = { id:'mod-'+(moduleCounter++)+'-'+Date.now(), title: (src.title || 'Untitled tab') + ' (copy)', questions:copy.questions, blocks:copy.blocks, flashcards:copy.flashcards, dirty:true };
+  list.push(mod);
+  activeModuleId[clientName] = mod.id;
+  renderModuleTabBar(clientName);
+  loadActiveModuleContent(clientName);
+  startTabEdit(clientName, mod.id, {});
+  showToast('Duplicated. Name it, then press Publish to save it.');
+}
+function deleteTab(clientName, modId){
+  const modules = sampleModules[clientName]||[];
+  if(modules.findIndex(m=>m.id===modId)===-1) return;
+  if(activeModuleId[clientName]===modId) syncActiveModuleFromDom(clientName);       // so the counts below are what's really there
+  const mod = modules.find(m=>m.id===modId);
+  openModal({
+    title:'Delete this tab?',
+    body:`<em>"${escapeHtml(mod.title || 'Untitled tab')}"</em> and its ${mod.questions.length} question(s), ${(mod.blocks||[]).length} page block(s) and ${mod.flashcards.length} flashcard(s) will be removed. This can't be undone.`,
+    danger:true, confirmText:'Delete tab',
+    onConfirm:async ()=>{
+      const i = modules.findIndex(m=>m.id===modId); if(i>-1) modules.splice(i,1);
+      if(activeModuleId[clientName]===mod.id){
+        activeModuleId[clientName] = modules[0] ? modules[0].id : null;
+        renderModuleTabBar(clientName);
+        loadActiveModuleContent(clientName);
+      } else renderModuleTabBar(clientName);
+      if(mod.dbId){
+        const { error } = await sb.from('modules').delete().eq('id', mod.dbId);
+        if(error) console.error('Failed to delete tab from database:', error);
+      }
+    }
+  });
 }
 
 async function loadClientModules(clientName){
@@ -4628,70 +5195,38 @@ async function loadClientModules(clientName){
 }
 
 document.getElementById('moduleTabBar').addEventListener('click', (e)=>{
-  const clientName = document.getElementById('quizClientName').textContent.trim();
-
-  if(e.target.id === 'addModuleTabBtn'){
-    const title = prompt('Name this tab (e.g. "Getting started"):', '');
-    if(title === null) return;
-    const mod = { id:'mod-'+(moduleCounter++)+'-'+Date.now(), title: title.trim()||'Untitled tab', questions:[], blocks:[], flashcards:[] };
-    (sampleModules[clientName] = sampleModules[clientName]||[]).push(mod);
-    activeModuleId[clientName] = mod.id;
-    renderModuleTabBar(clientName);
-    loadActiveModuleContent(clientName);
-    return;
-  }
-
+  const clientName = currentClientName();
+  if(e.target.closest('#addModuleTabBtn')){ addModuleTab(clientName); return; }
   const tabEl = e.target.closest('.module-tab');
-  if(!tabEl) return;
-
-  if(e.target.closest('[data-role="tabdel"]')){
-    const modules = sampleModules[clientName]||[];
-    const idx = modules.findIndex(m=>m.id===tabEl.dataset.id);
-    if(idx===-1) return;
-    const mod = modules[idx];
-    openModal({
-      title:'Delete this tab?',
-      body:`<em>"${escapeHtml(mod.title)}"</em> and its ${mod.questions.length} question(s), ${(mod.blocks||[]).length} page block(s) and ${mod.flashcards.length} flashcard(s) will be removed. This can't be undone.`,
-      danger:true, confirmText:'Delete tab',
-      onConfirm:async ()=>{
-        modules.splice(idx,1);
-        if(activeModuleId[clientName]===mod.id) activeModuleId[clientName] = modules[0] ? modules[0].id : null;
-        renderModuleTabBar(clientName);
-        loadActiveModuleContent(clientName);
-        if(mod.dbId){
-          const { error } = await sb.from('modules').delete().eq('id', mod.dbId);
-          if(error) console.error('Failed to delete tab from database:', error);
-        }
-      }
-    });
+  if(!tabEl || e.target.closest('.tab-name-input')) return;
+  const id = tabEl.dataset.id;
+  if(e.target.closest('[data-role="tabrename"]')){
+    switchToTab(clientName, id);
+    if(activeModuleId[clientName]===id) startTabEdit(clientName, id);
     return;
   }
-
-  activeModuleId[clientName] = tabEl.dataset.id;
-  renderModuleTabBar(clientName);
-  loadActiveModuleContent(clientName);
+  if(e.target.closest('[data-role="tabdup"]')){ duplicateTab(clientName, id); return; }
+  if(e.target.closest('[data-role="tabdel"]')){ deleteTab(clientName, id); return; }
+  switchToTab(clientName, id);
 });
-
+// double-click a tab's name (or press F2 on a focused tab) to rename it in place
 document.getElementById('moduleTabBar').addEventListener('dblclick', (e)=>{
   const labelEl = e.target.closest('[data-role="tablabel"]');
   if(!labelEl) return;
-  const clientName = document.getElementById('quizClientName').textContent.trim();
-  const tabEl = labelEl.closest('.module-tab');
-  const mod = (sampleModules[clientName]||[]).find(m=>m.id===tabEl.dataset.id);
-  if(!mod) return;
-  const input = document.createElement('input');
-  input.type = 'text'; input.value = mod.title;
-  labelEl.replaceWith(input);
-  input.focus(); input.select();
-  function commit(){
-    mod.title = input.value.trim() || 'Untitled tab';
-    renderModuleTabBar(clientName);
-  }
-  input.addEventListener('blur', commit);
-  input.addEventListener('keydown', ev=>{ if(ev.key==='Enter') input.blur(); });
+  const clientName = currentClientName();
+  const id = labelEl.closest('.module-tab').dataset.id;
+  switchToTab(clientName, id);
+  if(activeModuleId[clientName]===id) startTabEdit(clientName, id);
+});
+document.getElementById('moduleTabBar').addEventListener('keydown', (e)=>{
+  const tabEl = e.target.classList && e.target.classList.contains('module-tab') ? e.target : null;
+  if(!tabEl) return;
+  const clientName = currentClientName();
+  if(e.key==='Enter' || e.key===' '){ e.preventDefault(); switchToTab(clientName, tabEl.dataset.id); }
+  else if(e.key==='F2'){ e.preventDefault(); switchToTab(clientName, tabEl.dataset.id); if(activeModuleId[clientName]===tabEl.dataset.id) startTabEdit(clientName, tabEl.dataset.id); }
 });
 
-document.getElementById('backToClients').addEventListener('click', ()=> showAdminTab('clients'));
+document.getElementById('backToClients').addEventListener('click', ()=> guardLeaveEditor(()=> showAdminTab('clients')));
 
 /* event delegation for all dynamically-added question cards */
 document.getElementById('qcardList').addEventListener('click', (e)=>{
@@ -4704,10 +5239,10 @@ document.getElementById('qcardList').addEventListener('click', (e)=>{
     row.className = 'qcard-opt';
     row.innerHTML = `
       <input type="radio" name="${radioName}" data-role="correctradio">
-      <input type="text" value="">
+      ${mfHtml('class="qopt-text" placeholder="Answer choice"', '', { links:false })}
       <button type="button" class="opt-remove" data-role="removeopt" title="Remove this choice">✕</button>`;
     optsWrap.appendChild(row);
-    row.querySelector('input[type=text]').focus();
+    row.querySelector('mini-field').focus();
     return;
   }
   if(e.target.closest('[data-role="removeopt"]')){
@@ -4725,12 +5260,13 @@ document.getElementById('qcardList').addEventListener('click', (e)=>{
   }
   if(e.target.dataset.role === 'remove'){
     const card = e.target.closest('.qcard');
-    const qPreview = card.querySelector('.qcard-question').value.trim();
+    const qPreview = plainText(card.querySelector('.qcard-question').value).trim();
+    if(qcardIsEmpty(card)){ card.remove(); markActiveModuleDirty(); return; }        // nothing typed in it: no need to ask
     openModal({
       title:'Remove this question?',
       body:`${qPreview ? `<em>"${escapeHtml(qPreview.slice(0,80))}${qPreview.length>80?'…':''}"</em><br><br>` : ''}This can't be undone.`,
       danger:true, confirmText:'Remove question',
-      onConfirm:()=> card.remove()
+      onConfirm:()=>{ card.remove(); markActiveModuleDirty(); }
     });
     return;
   }
@@ -4857,23 +5393,134 @@ function rtSyncToolbar(ed){
     b.classList.toggle('active', on);
   });
 }
-function rtToggleLink(ed){
-  const sel = window.getSelection();
-  if(!sel.rangeCount) return;
-  const range = sel.getRangeAt(0);
-  const host = range.commonAncestorContainer.nodeType===1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
-  if(host && host.closest('a.rt-button') && ed.contains(host)) return;        // a button is edited with the Button control, not turned back into a link
-  const existing = host && host.closest('a');
-  if(existing && ed.contains(existing)){ document.execCommand('unlink'); return; }
-  const saved = range.cloneRange();
-  let url = window.prompt('Link address (e.g. https://…)');
-  if(!url || !url.trim()) return;
-  url = url.trim();
-  if(!/^(https?:\/\/|mailto:)/i.test(url)) url = 'https://' + url;
-  sel.removeAllRanges(); sel.addRange(saved);
-  if(saved.collapsed) document.execCommand('insertHTML', false, `<a href="${escapeHtml(url)}">${escapeHtml(url)}</a>`);
-  else document.execCommand('createLink', false, url);
+// the Link button: a little box right at the text (no browser pop-up)
+function rtToggleLink(ed){ openLinkPop(ed); }
+
+/* ---- links: Ctrl/⌘+K, the Link button, and pasting a web address over selected text ---- */
+let linkPop = null;
+function closeLinkPop(refocus){
+  if(!linkPop) return;
+  const { el, host, range } = linkPop;
+  el.remove(); linkPop = null;
+  if(refocus && host && document.body.contains(host)){
+    host.focus();
+    if(range){ const s = window.getSelection(); s.removeAllRanges(); s.addRange(range); }
+  }
 }
+function applyLink(host, range, href, existing){
+  host.focus();
+  const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+  try{ document.execCommand('styleWithCSS', false, false); }catch(_){}
+  if(existing && host.contains(existing)){ existing.setAttribute('href', href); }
+  else if(range.collapsed) document.execCommand('insertHTML', false, `<a href="${escapeHtml(href)}">${escapeHtml(href)}</a>`);
+  else document.execCommand('createLink', false, href);
+  host.dispatchEvent(new Event('input', { bubbles:true }));
+}
+function openLinkPop(host){
+  closeLinkPop();
+  host.focus();
+  const sel = window.getSelection();
+  let range = (sel && sel.rangeCount && host.contains(sel.getRangeAt(0).commonAncestorContainer)) ? sel.getRangeAt(0).cloneRange() : null;
+  if(!range){ range = document.createRange(); range.selectNodeContents(host); range.collapse(false); }
+  const node = range.commonAncestorContainer.nodeType===1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
+  if(node && node.closest && node.closest('a.rt-button')) return;                  // a button is edited with the Button control
+  const existing = (node && node.closest) ? node.closest('a') : null;
+  const el = document.createElement('form');
+  el.className = 'link-pop'; el.noValidate = true;
+  el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Add a link');
+  el.innerHTML = `<input type="text" data-lp-url placeholder="Paste or type a link — https://…" aria-label="Link address" value="${escapeHtml(existing ? (existing.getAttribute('href')||'') : '')}">
+    <button type="submit" class="lp-btn primary">${existing ? 'Update' : 'Add link'}</button>
+    ${existing ? '<button type="button" class="lp-btn danger" data-lp-remove>Remove</button>' : ''}
+    <div class="lp-err" data-lp-err hidden></div>`;
+  document.body.appendChild(el);
+  let rect = range.getBoundingClientRect();
+  if(!rect || (!rect.width && !rect.height)) rect = host.getBoundingClientRect();
+  const pw = el.offsetWidth, ph = el.offsetHeight;
+  let top = rect.bottom + 8;
+  if(top + ph > window.innerHeight - 8) top = Math.max(8, rect.top - ph - 8);
+  el.style.top = top + 'px';
+  el.style.left = Math.max(8, Math.min(rect.left, window.innerWidth - pw - 8)) + 'px';
+  linkPop = { el, host, range, existing };
+  const input = el.querySelector('input'); input.focus(); input.select();
+}
+document.addEventListener('submit', (e)=>{
+  const f = e.target.closest && e.target.closest('.link-pop');
+  if(!f || !linkPop) return;
+  e.preventDefault();
+  const href = safeLinkHref(f.querySelector('[data-lp-url]').value);
+  if(!href){
+    const err = f.querySelector('[data-lp-err]');
+    err.textContent = "That doesn't look like a web address — it should start with https://"; err.hidden = false;
+    return;
+  }
+  const { host, range, existing } = linkPop;
+  applyLink(host, range, href, existing);
+  closeLinkPop(false);
+});
+document.addEventListener('click', (e)=>{
+  const rm = e.target.closest && e.target.closest('[data-lp-remove]');
+  if(!rm || !linkPop) return;
+  const { host, existing } = linkPop;
+  if(existing && host.contains(existing)){ existing.replaceWith(...Array.from(existing.childNodes)); host.dispatchEvent(new Event('input', { bubbles:true })); }
+  closeLinkPop(true);
+});
+document.addEventListener('mousedown', (e)=>{ if(linkPop && !(e.target.closest && e.target.closest('.link-pop'))) closeLinkPop(false); });
+document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && linkPop){ e.preventDefault(); closeLinkPop(true); } });
+// select some text, paste a web address → the text becomes a link to it (the way Notion and Slack do)
+function pasteAsLink(host, text){
+  const s = String(text||'').trim();
+  if(!s || /\s/.test(s) || !/^(https?:\/\/|mailto:|www\.)/i.test(s)) return false;
+  const href = safeLinkHref(s);
+  if(!href) return false;
+  const sel = window.getSelection();
+  if(!sel || !sel.rangeCount || sel.isCollapsed) return false;
+  if(!host.contains(sel.getRangeAt(0).commonAncestorContainer)) return false;
+  try{ document.execCommand('styleWithCSS', false, false); }catch(_){}
+  return document.execCommand('createLink', false, href) !== false;
+}
+
+/* ---- keyboard: Ctrl/⌘+B, I, U (and Ctrl/⌘+Shift+X for strikethrough, Ctrl/⌘+K for a link) in every text box; Shift+Enter is a line break ---- */
+const MF_CMDS = { b:'bold', i:'italic', u:'underline' };
+function mfCmd(host, cmd){
+  host.focus();
+  // Some boxes are semibold/bold by design (questions, headings, a table's header cells). The browser decides "is this bold?"
+  // from the CSS, so it would TOGGLE BOLD OFF and paint the text "normal weight". While the command runs, measure from a
+  // regular weight instead, so Ctrl+B simply adds or removes a bold tag, the same everywhere.
+  const resetWeight = cmd==='bold' && host.matches && host.matches('mini-field');
+  const prevWeight = resetWeight ? host.style.fontWeight : '';
+  if(resetWeight) host.style.fontWeight = '400';
+  try{ document.execCommand('styleWithCSS', false, false); }catch(_){}
+  try{ document.execCommand(cmd); }
+  finally{ if(resetWeight){ host.style.fontWeight = prevWeight; if(!host.getAttribute('style')) host.removeAttribute('style'); } }
+  if(host.matches && host.matches('mini-field')) mfUpdateEmpty(host);
+  if(host.classList && host.classList.contains('rt-editor')){ rtUpdateEmpty(host); rtSyncToolbar(host); }
+}
+function mfLineBreak(){
+  if(!document.execCommand('insertLineBreak')) document.execCommand('insertHTML', false, '<br>');
+}
+document.addEventListener('keydown', (e)=>{
+  const t = e.target;
+  if(!t || !t.closest) return;
+  const mf = t.closest('mini-field');
+  const ed = mf ? null : t.closest('.rt-editor');
+  if(!mf && !ed) return;
+  const host = mf || ed;
+  const k = (e.key || '').toLowerCase();
+  if((e.ctrlKey || e.metaKey) && !e.altKey){
+    if(mf && !e.shiftKey && MF_CMDS[k]){ e.preventDefault(); mfCmd(mf, MF_CMDS[k]); return; }
+    if(e.shiftKey && k==='x'){ e.preventDefault(); mfCmd(host, 'strikeThrough'); return; }
+    if(!e.shiftKey && k==='k' && !(mf && mf.hasAttribute('nolinks'))){ e.preventDefault(); openLinkPop(host); return; }
+    return;
+  }
+  if(mf && e.key==='Enter' && !e.isComposing){
+    e.preventDefault();                                  // a box never grows a new paragraph of its own
+    if(e.shiftKey || mf.hasAttribute('multiline')) mfLineBreak();
+  }
+});
+document.addEventListener('input', (e)=>{
+  const mf = e.target.closest && e.target.closest('mini-field');
+  if(mf) mfUpdateEmpty(mf);
+});
 /* ---- size / font / color / button panel under the toolbar ---- */
 const RT_SIZES = [['2','Small','13px'], ['3','Normal','15px'], ['5','Large','20px'], ['6','Extra large','26px'], ['7','Huge','34px']];
 const RT_FONTS = [['Inter','Default',"var(--body)"], ['Georgia','Serif',"Georgia,'Times New Roman',serif"], ['monospace','Monospace',"ui-monospace,Menlo,Consolas,monospace"], ['Sora','Headline',"var(--display)"]];
@@ -5063,16 +5710,35 @@ document.addEventListener('input', (e)=>{
 });
 // pasted text keeps simple formatting (bold, lists, links) but drops everything else Word/web pages bring along
 document.addEventListener('paste', (e)=>{
-  const ed = e.target.closest && e.target.closest('.rt-editor');
-  if(!ed) return;
+  const t = e.target;
+  if(!t || !t.closest) return;
+  const mf = t.closest('mini-field');
+  const ed = mf ? null : t.closest('.rt-editor');
+  if(!mf && !ed) return;
+  const cd = e.clipboardData; if(!cd) return;
+  const plain = cd.getData('text/plain') || '';
   e.preventDefault();
-  const html = e.clipboardData.getData('text/html');
+  // a web address pasted over selected text turns that text into a link
+  if(!(mf && mf.hasAttribute('nolinks')) && pasteAsLink(mf || ed, plain)){
+    if(mf) mfUpdateEmpty(mf); else rtUpdateEmpty(ed);
+    return;
+  }
+  if(mf){
+    // one-line style boxes take plain text: line breaks become spaces (or real breaks in the boxes that allow them)
+    const multi = mf.hasAttribute('multiline');
+    const text = plain.replace(/\r\n?/g, '\n').replace(/^\n+|\n+$/g, '');
+    if(multi && text.includes('\n')) document.execCommand('insertHTML', false, text.split('\n').map(escapeHtml).join('<br>'));
+    else document.execCommand('insertText', false, multi ? text : text.replace(/\s*\n+\s*/g, ' '));
+    mfUpdateEmpty(mf);
+    return;
+  }
+  const html = cd.getData('text/html');
   if(html) document.execCommand('insertHTML', false, sanitizeRichHtml(html, true));
-  else document.execCommand('insertText', false, e.clipboardData.getData('text/plain'));
+  else document.execCommand('insertText', false, plain);
   rtUpdateEmpty(ed);
 });
 document.addEventListener('drop', (e)=>{
-  if(e.target.closest && e.target.closest('.rt-editor') && e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) e.preventDefault();
+  if(e.target.closest && e.target.closest('.rt-editor, mini-field') && e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) e.preventDefault();
 });
 
 function renderExpShots(card){
@@ -5083,7 +5749,7 @@ function renderExpShots(card){
     <div class="exp-shot-item" data-idx="${i}">
       <img src="${escapeHtml(im.src)}" alt="">
       <div class="exp-shot-fields">
-        <input type="text" class="exp-shot-caption" data-role="expShotCaption" placeholder="Caption for this screenshot (optional)" value="${escapeHtml(im.caption||'')}">
+        ${mfHtml('class="exp-shot-caption" data-role="expShotCaption" placeholder="Caption for this screenshot (optional)"', im.caption)}
         <div class="exp-shot-actions">
           <span class="exp-shot-num">Screenshot ${i+1} of ${imgs.length}</span>
           <button type="button" class="exp-shot-btn" data-role="expShotUp" title="Move earlier"${i===0?' disabled':''}>↑</button>
@@ -5154,12 +5820,21 @@ function collectQcardData(card){
   }
 
   const opts = Array.from(card.querySelectorAll('.qcard-opt')).map(row=>({
-    text: row.querySelector('input[type=text]').value,
+    text: row.querySelector('mini-field').value,
     correct: row.querySelector('input[type=radio]').checked
   }));
   let correctIndex = opts.findIndex(o=>o.correct);
   if(correctIndex===-1) correctIndex = 0;
   return { type:'mcq', question, explanation, published, explanationImages, options: opts.map(o=>o.text), correctIndex };
+}
+
+// true when a question card has nothing in it yet (so removing it needs no warning)
+function qcardIsEmpty(card){
+  const q = collectQcardData(card);
+  const has = s => !!plainText(s || '').trim();
+  if(has(q.question) || has(q.explanation) || (q.explanationImages||[]).length) return false;
+  if(q.type==='hotspot') return !(q.slides||[]).some(s=> s.image || (s.regions||[]).length);
+  return !(q.options||[]).some(has);
 }
 
 function collectFlashcardData(row){
@@ -5179,27 +5854,15 @@ document.getElementById('publishQuizBtn').addEventListener('click', async ()=>{
     return;
   }
 
-  // questions and page blocks share one ordering: each card's position in the list IS its sort order
-  const allCards = Array.from(document.querySelectorAll('#qcardList .qcard, #qcardList .bcard'));
   // an image that is still on its way to storage would be saved as an empty block — wait for it instead
-  if(allCards.some(c=>c.blkUploading)){
+  if(editorHasUploadInFlight()){
     openModal({ title:'An image is still uploading', body:'Give it a moment to finish, then press Publish again.', confirmText:'Got it', onConfirm:()=>{} });
     return;
   }
-  const cards = allCards.filter(c=>!c.classList.contains('bcard'));
-  const qList = [], bList = [];
-  allCards.forEach((card,i)=>{
-    if(card.classList.contains('bcard')){
-      const b = collectBlockData(card);
-      if(blockIsEmpty(b)) return;           // e.g. an Image block nothing was uploaded to — nothing to save
-      b.sortOrder = i; bList.push(b);
-    } else { const q = collectQcardData(card); q.sortOrder = i; qList.push(q); }
-  });
-  mod.questions = qList;
-  mod.blocks = bList;
-  const rows = Array.from(document.querySelectorAll('#glossCardList .flashcard-row'));
-  // a flashcard row nobody typed anything into isn't worth saving (same as empty page blocks)
-  mod.flashcards = rows.map(collectFlashcardData).filter(f=>f.term.trim() || f.definition.trim());
+  // questions and page blocks share one ordering: each card's position in the list IS its sort order.
+  // empty blocks (an Image block nothing was uploaded to) and empty flashcards are left out.
+  const cards = Array.from(document.querySelectorAll('#qcardList .qcard'));
+  Object.assign(mod, collectModuleFromDom());
 
   const btn = document.getElementById('publishQuizBtn');
   btn.disabled = true;
@@ -5218,6 +5881,7 @@ document.getElementById('publishQuizBtn').addEventListener('click', async ()=>{
       mod.dbId = newMod.id;
       mod.id = newMod.id;
       activeModuleId[clientName] = mod.id;
+      editorModuleId = mod.id;
     } else {
       const { error: renameErr } = await sb.from('modules').update({ title: mod.title }).eq('id', mod.dbId);
       if(renameErr) throw renameErr;
@@ -5242,7 +5906,9 @@ document.getElementById('publishQuizBtn').addEventListener('click', async ()=>{
       badge.textContent = included ? 'Published' : 'Not published';
       badge.classList.toggle('unpub', !included);
     });
+    mod.dirty = false;
     renderModuleTabBar(clientName);
+    listObserver.takeRecords();
 
     const t = document.getElementById('quizPublishedToast');
     t.classList.add('show');
@@ -5264,6 +5930,113 @@ document.getElementById('publishQuizBtn').addEventListener('click', async ()=>{
     btn.textContent = 'Publish';
   }
 });
+
+/* ---- Preview: the whole tab the way learners will see it. Nothing is saved; quiz answers aren't recorded. ---- */
+let pvState = null, pvReturnFocus = null;
+function pvOverlay(){
+  let o = document.getElementById('previewOverlay');
+  if(o) return o;
+  o = document.createElement('div');
+  o.id = 'previewOverlay'; o.className = 'preview-overlay';
+  o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-label','Preview of this tab as learners see it');
+  document.body.appendChild(o);
+  o.addEventListener('click', (e)=>{
+    const t = e.target.closest('[data-pv]'); if(!t || !pvState) return;
+    if(t.dataset.pv === 'close') closePreview();
+    else if(t.dataset.pv === 'restart') renderPreview();
+    else if(t.dataset.pv === 'tab'){ pvState.id = t.dataset.id; renderPreview(); }
+  });
+  return o;
+}
+function renderPreview(){
+  const o = pvOverlay();
+  const mods = sampleModules[pvState.clientName] || [];
+  const mod = mods.find(m=>m.id===pvState.id) || mods[0];
+  if(!mod){ closePreview(); return; }
+  pvState.id = mod.id;
+  const shown = orderedContent(mod, true);
+  const hidden = orderedContent(mod, false).length - shown.length;
+  const hasQuestions = shown.some(it=>it.kind==='q');
+  const tabs = mods.length > 1
+    ? `<div class="pv-tabs" aria-label="Tabs">${mods.map(m=>`<button type="button" class="pv-tab${m.id===mod.id?' active':''}" data-pv="tab" data-id="${escapeHtml(String(m.id))}"${m.id===mod.id?' aria-current="true"':''}>${escapeHtml(m.title || 'Untitled tab')}</button>`).join('')}</div>`
+    : '';
+  o.innerHTML = `
+    <div class="pv-bar">
+      <span class="pv-tag">Preview</span>
+      <span class="pv-note">This is how the tab looks to learners, including changes you haven't published yet. Nothing here is saved and quiz answers aren't recorded.${hidden>0 ? ` ${hidden} item${hidden===1?'':'s'} set to hidden ${hidden===1?'is':'are'} left out, as learners won't see ${hidden===1?'it':'them'}.` : ''}</span>
+      ${tabs}
+      <button type="button" class="pv-btn" data-pv="restart">↺ Restart</button>
+      <button type="button" class="pv-btn close" data-pv="close">✕ Close</button>
+    </div>
+    <div class="pv-scroll"><div class="page">
+      <div class="eyebrow">Module</div>
+      <h1>${escapeHtml(mod.title || 'Untitled tab')}</h1>
+      ${hasQuestions ? `<div class="scored-note">⏱️ <span>This section is scored — you get one attempt per question, which is recorded once you mark it complete.</span></div>` : ''}
+      <div class="pv-list"></div>
+      <div class="pv-flash"></div>
+      <div class="pv-end">End of this tab. Learners see “Mark module complete” here.</div>
+    </div></div>`;
+  const noop = { addTotal(){}, addCorrect(){}, answered(){} };
+  renderModuleItems(o.querySelector('.pv-list'), shown, false, noop);
+  renderInlineFlashcards(o.querySelector('.pv-flash'), mod.flashcards);
+  o.querySelector('.pv-scroll').scrollTop = 0;
+  if(window.__updateToTop) window.__updateToTop();
+}
+function openPreview(){
+  const clientName = currentClientName();
+  if(editorHasUploadInFlight()){ warnUploadInFlight('preview this tab'); return; }
+  syncActiveModuleFromDom(clientName);
+  if(!(sampleModules[clientName]||[]).length){
+    openModal({ title:'Add a tab first', body:'Create a tab above, then add some content to preview.', confirmText:'Got it', onConfirm:()=>{} });
+    return;
+  }
+  pvState = { clientName, id: activeModuleId[clientName] };
+  pvReturnFocus = document.activeElement;
+  renderPreview();
+  const o = pvOverlay();
+  o.classList.add('show');
+  document.body.classList.add('pv-open');
+  const admin = document.getElementById('adminView'); if(admin) admin.setAttribute('inert','');
+  const closeBtn = o.querySelector('[data-pv="close"]'); if(closeBtn) closeBtn.focus({ preventScroll:true });
+  if(window.__updateToTop) window.__updateToTop();
+}
+function closePreview(){
+  const o = document.getElementById('previewOverlay');
+  if(o){ hsExitFullview(); o.classList.remove('show'); o.innerHTML = ''; }
+  document.body.classList.remove('pv-open');
+  const admin = document.getElementById('adminView'); if(admin) admin.removeAttribute('inert');
+  pvState = null;
+  if(pvReturnFocus && pvReturnFocus.focus && document.contains(pvReturnFocus)) pvReturnFocus.focus({ preventScroll:true });
+  pvReturnFocus = null;
+  if(window.__updateToTop) window.__updateToTop();
+}
+document.querySelectorAll('.preview-trigger').forEach(b=> b.addEventListener('click', openPreview));
+// capture phase: if a screenshot is zoomed to full screen, Esc closes that first and leaves the preview open
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'Escape' && pvState && !document.querySelector('.hs-zoom-viewport.hs-zoom-full')) closePreview();
+}, true);
+
+/* ---- "back to top" button: on every long page (admin, client admin and learner), and inside the preview ---- */
+(function setupToTop(){
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'to-top'; btn.id = 'toTopBtn';
+  btn.setAttribute('aria-label','Back to top'); btn.title = 'Back to top';
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
+  document.body.appendChild(btn);
+  const pvScroller = ()=>{ const o = document.getElementById('previewOverlay'); return (o && o.classList.contains('show')) ? o.querySelector('.pv-scroll') : null; };
+  function update(){
+    const pv = pvScroller();
+    const y = pv ? pv.scrollTop : (window.pageYOffset || document.documentElement.scrollTop || 0);
+    btn.classList.toggle('show', y > 420);
+    btn.classList.toggle('in-preview', !!pv);
+  }
+  window.addEventListener('scroll', update, { passive:true });
+  window.addEventListener('resize', update);
+  document.addEventListener('scroll', (e)=>{ if(e.target && e.target.classList && e.target.classList.contains('pv-scroll')) update(); }, true);
+  btn.addEventListener('click', ()=>{ (pvScroller() || window).scrollTo({ top:0, left:0, behavior:'smooth' }); });
+  window.__updateToTop = update;
+  update();
+})();
 </script>
 </body>
 </html>
