@@ -294,6 +294,50 @@ main{min-width:0}
 .explain-text p{margin:8px 0}
 .explain-text div{margin:0}
 
+/* ---------- text formatting: size, font style, color, inline buttons ----------
+   Sizes are multiples of the container's own base size (--rt-base), so they never compound when nested. */
+:root{--rt-base:15px}
+.rt-editor{--rt-base:14.5px}
+.blk-rich{--rt-base:15.5px}
+.explain-text{--rt-base:15px}
+.rt-sz-sm{font-size:calc(var(--rt-base) * .85)}
+.rt-sz-md{font-size:calc(var(--rt-base) * 1.15)}
+.rt-sz-lg{font-size:calc(var(--rt-base) * 1.4)}
+.rt-sz-xl{font-size:calc(var(--rt-base) * 1.8)}
+.rt-sz-xxl{font-size:calc(var(--rt-base) * 2.4);line-height:1.25}
+.rt-ff-serif{font-family:Georgia,'Times New Roman',serif}
+.rt-ff-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.rt-ff-display{font-family:var(--display)}
+/* the editor shows what the browser's own font/size tags produce; these keep that matching the final look */
+.rt-editor font[size="3"]{font-size:var(--rt-base)}
+.rt-editor font[face]:not([class*="rt-ff-"]){font-family:inherit}
+/* an inline button inside text (learners, editor, explanations) */
+a.rt-button,.rt-editor a.rt-button,.blk-rich a.rt-button,.explain-text a.rt-button{display:inline-block;padding:.5em 1.05em;margin:2px 2px;border-radius:9px;font-weight:600;font-size:.95em;line-height:1.25;text-decoration:none;border:1.5px solid var(--coral);cursor:pointer;transition:background .15s,color .15s}
+a.rt-button-primary,.rt-editor a.rt-button-primary,.blk-rich a.rt-button-primary,.explain-text a.rt-button-primary{background:var(--coral);color:#fff}
+a.rt-button-primary:hover,.blk-rich a.rt-button-primary:hover{background:var(--coral-deep);border-color:var(--coral-deep)}
+a.rt-button-outline,.rt-editor a.rt-button-outline,.blk-rich a.rt-button-outline,.explain-text a.rt-button-outline{background:transparent;color:var(--coral-deep)}
+a.rt-button-outline:hover,.blk-rich a.rt-button-outline:hover{background:var(--coral-soft)}
+/* little panel that opens under the editor toolbar (size / font / color / button) */
+.rt-pop{display:flex;flex-direction:column;gap:9px;padding:10px 12px;border-bottom:1px solid var(--line-soft);background:var(--surface)}
+.rt-pop[hidden]{display:none}
+.rt-pop-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.rt-pop-label{font-size:12px;font-weight:600;color:var(--ink-faint);min-width:62px}
+.rt-opt{background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:5px 11px;color:var(--ink);line-height:1.3;cursor:pointer}
+.rt-opt:hover{border-color:var(--coral)}
+.rt-opt.active{border-color:var(--coral);background:var(--coral-soft);color:var(--coral-deep)}
+.rt-swatch{width:26px;height:26px;border-radius:7px;border:1.5px solid rgba(27,36,48,.18);padding:0;cursor:pointer;position:relative;display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-soft);background:var(--surface)}
+.rt-swatch:hover{transform:scale(1.1);border-color:var(--ink)}
+.rt-swatch-none{width:auto;padding:0 9px;font-weight:600}
+.rt-swatch-custom{overflow:hidden;background:conic-gradient(#e1503d,#d9822b,#b38600,#2f8558,#2563eb,#7c3aed,#db2777,#e1503d)}
+.rt-swatch-custom input{position:absolute;inset:-6px;width:40px;height:40px;opacity:0;cursor:pointer}
+.rt-pop-form{display:flex;flex-direction:column;gap:9px}
+.rt-pop-form label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:600;color:var(--ink-faint);flex:1;min-width:170px}
+.rt-pop-form input[type=text]{border:1.5px solid var(--line);border-radius:7px;padding:7px 10px;font-size:14px;font-family:var(--body);color:var(--ink);font-weight:400}
+.rt-pop-form input[type=text]:focus{border-color:var(--coral);outline:none}
+.rt-pop-form .rt-pop-row.fields{align-items:flex-end}
+.rt-btn small{font-size:.8em}
+.rt-color-ico{display:inline-block;font-weight:700;border-bottom:3px solid var(--coral);line-height:1;padding:0 1px}
+
 /* ---------- several screenshots per explanation, each with a caption (admin) ---------- */
 .exp-shots-label{margin-top:16px !important}
 .exp-shot-list{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
@@ -347,6 +391,39 @@ main{min-width:0}
 .blk-linkcard .t b{font-size:14.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .blk-linkcard .t small{font-size:12.5px;color:var(--ink-faint)}
 .blk-linkcard .go{font-size:13px;font-weight:600;color:var(--coral-deep);flex-shrink:0}
+/* table */
+.blk-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface)}
+.blk-table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}
+.blk-table th,.blk-table td{padding:10px 14px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere;min-width:110px;max-width:420px}
+.blk-table th+th,.blk-table td+td{border-left:1px solid var(--line-soft)}
+.blk-table thead th{background:var(--bg);font-weight:700;color:var(--ink);border-bottom:1.5px solid var(--line)}
+.blk-table tbody tr:last-child td{border-bottom:0}
+.blk-table tbody tr:nth-child(even) td{background:rgba(246,247,249,.55)}
+/* to-do list */
+.blk-todo{border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);padding:14px 18px 12px}
+.blk-todo .todo-title{font-family:var(--display);font-weight:600;font-size:16px;margin-bottom:8px}
+.blk-todo ul{list-style:none;margin:0;padding:0}
+.blk-todo li{margin:0}
+.blk-todo label{display:flex;gap:11px;align-items:flex-start;padding:7px 0;cursor:pointer;font-size:15px;line-height:1.5;color:var(--ink)}
+.blk-todo input[type=checkbox]{width:18px;height:18px;margin-top:3px;accent-color:var(--success);flex-shrink:0;cursor:pointer}
+.blk-todo input:checked + span{color:var(--ink-faint);text-decoration:line-through}
+.blk-todo .todo-count{margin-top:6px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink-faint)}
+.blk-todo .todo-count.all-done{color:var(--success);font-weight:600}
+/* button */
+.blk-btn-wrap.align-center{text-align:center}
+.blk-button{display:inline-block;padding:12px 24px;border-radius:var(--radius-sm);font-size:15px;font-weight:600;line-height:1.3;text-decoration:none;border:1.5px solid var(--coral);transition:background .15s,color .15s;max-width:100%;overflow-wrap:anywhere}
+.blk-button-primary{background:var(--coral);color:#fff}
+.blk-button-primary:hover{background:var(--coral-deep);border-color:var(--coral-deep)}
+.blk-button-outline{background:transparent;color:var(--coral-deep)}
+.blk-button-outline:hover{background:var(--coral-soft)}
+/* toggle */
+.blk-toggle{border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface)}
+.blk-toggle summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 16px;font-weight:600;font-size:15.5px;color:var(--ink);border-radius:var(--radius-sm)}
+.blk-toggle summary::-webkit-details-marker{display:none}
+.blk-toggle summary::before{content:'';width:7px;height:7px;margin:0 3px 0 2px;border-right:2px solid var(--coral);border-bottom:2px solid var(--coral);transform:rotate(-45deg);transition:transform .15s;flex-shrink:0}
+.blk-toggle[open] summary::before{transform:rotate(45deg);margin-top:-3px}
+.blk-toggle summary:hover{background:var(--bg)}
+.blk-toggle .tg-body{padding:2px 18px 16px 36px}
 /* ---------- page-block editor (admin) ---------- */
 .add-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
 .btn-add.btn-add-alt{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
@@ -381,7 +458,28 @@ main{min-width:0}
 .bc-callout-tip .rt-editor{background:#FEF7E0}
 .bc-callout-warning .rt-editor{background:var(--coral-soft)}
 .bc-callout-success .rt-editor{background:var(--success-soft)}
-.block-menu{position:fixed;z-index:80;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 36px rgba(27,36,48,.18);padding:6px;width:292px;display:none}
+/* editor cards for the table / to-do / button / toggle blocks */
+.tbl-scroll{overflow-x:auto;margin:6px 0 4px}
+.tbl-edit{border-collapse:separate;border-spacing:6px;width:100%}
+.tbl-edit td{padding:0;vertical-align:top;min-width:130px}
+.tbl-edit td.tbl-ctl{min-width:0;width:30px;text-align:center;vertical-align:middle}
+.tbl-edit textarea{field-sizing:content;width:100%;min-height:38px;border:1.5px solid var(--line);border-radius:7px;padding:8px 10px;font-size:14px;font-family:var(--body);color:var(--ink);resize:vertical;display:block;background:var(--surface)}
+.tbl-edit textarea:focus{border-color:var(--coral);outline:none}
+.tbl-edit.has-header tr:first-child textarea{background:var(--teal-soft);border-color:#BDDAD6;font-weight:700}
+.tbl-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.todo-edit-row{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.todo-edit-row .todo-box{color:var(--ink-faint);font-size:18px;line-height:1}
+.todo-edit-row input[type=text]{flex:1;border:1.5px solid var(--line);border-radius:7px;padding:8px 11px;font-size:14.5px;font-family:var(--body);color:var(--ink)}
+.todo-edit-row input[type=text]:focus{border-color:var(--coral);outline:none}
+.bc-btn-prev{margin:10px 0 2px;padding:14px;border:1px dashed var(--line);border-radius:var(--radius-sm);background:var(--bg)}
+.bc-btn-prev.center{text-align:center}
+.bc-btn-prev .blk-button{pointer-events:none}
+.block-menu{position:fixed;z-index:80;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 36px rgba(27,36,48,.18);padding:6px;width:330px;max-width:calc(100vw - 16px);max-height:min(74vh,600px);overflow-y:auto;overscroll-behavior:contain;display:none;
+  /* soft shadows at the top/bottom edge appear only while there is more to scroll to */
+  background:linear-gradient(var(--surface) 30%,transparent) center top,linear-gradient(transparent,var(--surface) 70%) center bottom,radial-gradient(farthest-side at 50% 0,rgba(27,36,48,.20),transparent) center top,radial-gradient(farthest-side at 50% 100%,rgba(27,36,48,.20),transparent) center bottom;
+  background-color:var(--surface);background-repeat:no-repeat;background-size:100% 36px,100% 36px,100% 12px,100% 12px;background-attachment:local,local,scroll,scroll}
+.block-menu .bm-group{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);padding:9px 10px 3px}
+.block-menu .bm-group:first-child{padding-top:5px}
 .block-menu.show{display:block}
 .block-menu button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:8px;color:var(--ink)}
 .block-menu button:hover{background:var(--bg)}
@@ -402,6 +500,7 @@ main{min-width:0}
 .fc-include input{width:15px;height:15px;accent-color:var(--coral)}
 .fc-remove{background:none;border:0;color:var(--ink-faint);font-size:15px;padding:2px 6px;border-radius:6px;align-self:start}
 .fc-remove:hover{background:#FBEAE7;color:var(--coral-deep)}
+#glossCardList:empty::before{content:"No flashcards yet.";display:block;color:var(--ink-faint);font-style:italic;font-size:13.5px;margin-bottom:10px}
 @media (max-width:640px){.flashcard-row{grid-template-columns:1fr}}
 
 /* ---------- glossary flashcards (learner) ---------- */
@@ -956,25 +1055,23 @@ main{min-width:0}
     <div class="section-head" style="margin-top:8px">
       <h2 style="font-size:17px">Content in this tab</h2>
     </div>
-    <p style="color:var(--ink-soft);font-size:13.5px;margin-bottom:16px">Mix guide blocks (headings, text, callouts, images, videos) and quiz questions in any order. Use ↑ ↓ to reorder, and ＋ on any card to add something right below it.</p>
+    <p style="color:var(--ink-soft);font-size:13.5px;margin-bottom:16px">Build the page in any order: text, tables, to-do lists, buttons, images, videos, quiz questions and more. Use ↑ ↓ to reorder, and ＋ on any card to add something right below it.</p>
     <div id="qcardList">
       <!-- question cards and page blocks injected here -->
     </div>
 
     <div class="add-row">
-      <button class="btn-add" id="addQuestionCardBtn">+ Add question</button>
-      <button class="btn-add btn-add-alt" id="addBlockBtn" type="button">+ Add page block ▾</button>
+      <button class="btn-add" id="addBlockBtn" type="button" aria-haspopup="menu">+ Add page block</button>
     </div>
 
     <hr class="divider" style="margin:36px 0 24px">
     <div class="section-head">
-      <h2>Glossary flashcards for this tab</h2>
+      <h2>Flashcards in this tab</h2>
     </div>
-    <p style="color:var(--ink-soft);font-size:13.5px;margin-bottom:16px">Term/definition pairs learners can flip through, shown right inside this tab (and in the "📖 Glossary reference" button, across all tabs).</p>
+    <p style="color:var(--ink-soft);font-size:13.5px;margin-bottom:16px">Term/definition pairs learners can flip through, shown as one deck at the end of this tab (and in the "📖 Glossary reference" button, across all tabs). To add one, use <b>+ Add page block → Flashcard</b>.</p>
     <div id="glossCardList">
       <!-- flashcard rows injected here -->
     </div>
-    <button class="btn-add" id="addFlashcardBtn" style="margin-bottom:20px">+ Add flashcard</button>
     <br>
     <button class="btn-publish" id="publishQuizBtn">Publish</button>
     <div class="publish-toast" id="quizPublishedToast">✓ Published — changes are live on their site now</div>
@@ -2009,7 +2106,43 @@ const RT_MARK = '<!--rt-->';
 const RT_KEEP = new Set(['B','STRONG','I','EM','U','S','BR','P','DIV','UL','OL','LI','A','BLOCKQUOTE']);
 const RT_DROP = new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','NOSCRIPT','TEMPLATE','SVG','MATH','HEAD','META','LINK','TITLE','BASE','FORM','INPUT','TEXTAREA','BUTTON','SELECT','IMG','VIDEO','AUDIO','CANVAS']);
 
-function sanitizeRichHtml(html){
+/* Formatting that survives: size, font style and color from the editor's own controls — and nothing else.
+   Sizes and fonts are stored as a fixed set of class names; colors only as a validated #rrggbb value, so a
+   saved page can never carry arbitrary CSS. */
+const RT_SIZE_CLASSES = ['rt-sz-sm','rt-sz-md','rt-sz-lg','rt-sz-xl','rt-sz-xxl'];
+const RT_FONT_CLASSES = ['rt-ff-serif','rt-ff-mono','rt-ff-display'];
+const RT_SIZE_BY_ATTR = { '1':'rt-sz-sm', '2':'rt-sz-sm', '4':'rt-sz-md', '5':'rt-sz-lg', '6':'rt-sz-xl', '7':'rt-sz-xxl' };   // 3 = normal size
+const RT_INK = '#1b2430';                                    // the default text color — "reset" simply removes color
+function rtFontClassFor(face){
+  const f = String(face||'').toLowerCase();
+  if(!f || /sans/.test(f)) return '';
+  if(/georgia|times|serif|garamond|palatino|cambria/.test(f)) return 'rt-ff-serif';
+  if(/mono|courier|consolas|menlo/.test(f)) return 'rt-ff-mono';
+  if(/sora/.test(f)) return 'rt-ff-display';
+  return '';
+}
+// '#abc' | '#aabbcc' | 'rgb(…)' | 'rgba(…)'  ->  '#rrggbb'   (anything else, or fully transparent, -> '')
+function rtHex(v){
+  v = String(v||'').trim().toLowerCase();
+  let m;
+  if((m = v.match(/^#([0-9a-f]{3})$/))) return '#' + m[1].split('').map(c=>c+c).join('');
+  if((m = v.match(/^#([0-9a-f]{6})$/))) return '#' + m[1];
+  if((m = v.match(/^rgba?\(\s*(\d{1,3})\s*[, ]\s*(\d{1,3})\s*[, ]\s*(\d{1,3})\s*(?:[,/]\s*([\d.]+%?)\s*)?\)$/))){
+    if(m[4]!==undefined && parseFloat(m[4])===0) return '';
+    const n = [m[1],m[2],m[3]].map(Number);
+    if(n.some(x=>x>255)) return '';
+    return '#' + n.map(x=>x.toString(16).padStart(2,'0')).join('');
+  }
+  return '';
+}
+function rtStyleProp(style, prop){
+  const m = String(style||'').match(new RegExp('(?:^|;)\\s*' + prop + '\\s*:\\s*([^;]+)', 'i'));
+  return m ? m[1].trim() : '';
+}
+
+/* `pasted` = text pasted from Word / the web: structure is kept (bold, lists, links) but its fonts, sizes and
+   colors are not, so pasted content doesn't drag a foreign look in. */
+function sanitizeRichHtml(html, pasted){
   const tpl = document.createElement('template');           // inert: nothing in here runs or loads
   tpl.innerHTML = String(html==null ? '' : html);
   const wrapKids = (el, tag)=>{ const w=document.createElement(tag); while(el.firstChild) w.appendChild(el.firstChild); el.appendChild(w); };
@@ -2021,12 +2154,39 @@ function sanitizeRichHtml(html){
       if(RT_DROP.has(tag)){ node.remove(); return; }
       clean(node);
       const style = (node.getAttribute('style')||'').toLowerCase();
-      if(tag==='SPAN'){
-        // Word / Google Docs express bold, italic and underline as styled spans — keep that meaning
-        if(/text-decoration[^;]*underline/.test(style)) wrapKids(node,'u');
-        if(/font-style\s*:\s*italic/.test(style)) wrapKids(node,'i');
-        if(/font-weight\s*:\s*(bold|bolder|[6-9]00)/.test(style)) wrapKids(node,'b');
-        node.replaceWith(...Array.from(node.childNodes));
+      if(tag==='STRIKE' || tag==='DEL'){
+        const s = document.createElement('s'); while(node.firstChild) s.appendChild(node.firstChild); node.replaceWith(s); return;
+      }
+      if(tag==='SPAN' || tag==='FONT'){
+        if(tag==='SPAN'){
+          // Word / Google Docs express bold, italic and underline as styled spans — keep that meaning
+          if(/text-decoration[^;]*underline/.test(style)) wrapKids(node,'u');
+          if(/font-style\s*:\s*italic/.test(style)) wrapKids(node,'i');
+          if(/font-weight\s*:\s*(bold|bolder|[6-9]00)/.test(style)) wrapKids(node,'b');
+        }
+        let sizeCls = '', fontCls = '';
+        const css = [];
+        if(!pasted){
+          (node.getAttribute('class')||'').split(/\s+/).forEach(c=>{
+            if(RT_SIZE_CLASSES.includes(c)) sizeCls = c;
+            else if(RT_FONT_CLASSES.includes(c)) fontCls = c;
+          });
+          if(tag==='FONT'){
+            sizeCls = RT_SIZE_BY_ATTR[node.getAttribute('size')] || sizeCls;
+            fontCls = rtFontClassFor(node.getAttribute('face')) || fontCls;
+          }
+          const col = rtHex(rtStyleProp(style,'color')) || (tag==='FONT' ? rtHex(node.getAttribute('color')) : '');
+          if(col && col!==RT_INK) css.push('color:'+col);
+          const bg = rtHex(rtStyleProp(style,'background-color'));
+          if(bg) css.push('background-color:'+bg);
+        }
+        const classes = [sizeCls, fontCls].filter(Boolean);
+        if(!classes.length && !css.length){ node.replaceWith(...Array.from(node.childNodes)); return; }
+        const out = document.createElement('span');          // a fresh span: nothing from the original element is carried over
+        if(classes.length) out.className = classes.join(' ');
+        if(css.length) out.setAttribute('style', css.join(';'));
+        while(node.firstChild) out.appendChild(node.firstChild);
+        node.replaceWith(out);
         return;
       }
       if(!RT_KEEP.has(tag)){ node.replaceWith(...Array.from(node.childNodes)); return; }
@@ -2034,10 +2194,17 @@ function sanitizeRichHtml(html){
       if((tag==='B' || tag==='STRONG') && /font-weight\s*:\s*(normal|[1-5]00)/.test(style)){
         node.replaceWith(...Array.from(node.childNodes)); return;
       }
+      const oldClass = node.getAttribute('class') || '';
       Array.from(node.attributes).forEach(a=>{ if(!(tag==='A' && a.name==='href')) node.removeAttribute(a.name); });
       if(tag==='A'){
         const href = (node.getAttribute('href')||'').trim();
-        if(/^(https?:|mailto:)/i.test(href)){ node.setAttribute('target','_blank'); node.setAttribute('rel','noopener noreferrer'); }
+        if(/^(https?:|mailto:)/i.test(href)){
+          node.setAttribute('target','_blank'); node.setAttribute('rel','noopener noreferrer');
+          // a link made with the editor's Button control keeps its button look (only these two class names are allowed)
+          if(!pasted && /(^|\s)rt-button(\s|$)/.test(oldClass)){
+            node.setAttribute('class', /(^|\s)rt-button-outline(\s|$)/.test(oldClass) ? 'rt-button rt-button-outline' : 'rt-button rt-button-primary');
+          }
+        }
         else node.replaceWith(...Array.from(node.childNodes));
       }
     });
@@ -2106,6 +2273,66 @@ function safeImageSrc(src){
   const s = String(src||'').trim();
   return /^(https?:\/\/|data:image\/)/i.test(s) ? s : '';
 }
+// A web address (or email link) that is safe to put behind a button. Anything else -> '' (javascript:, data:, junk…).
+// A bare "example.com/page" gets https:// added.
+function safeLinkHref(raw){
+  const s = String(raw||'').trim();
+  if(!s || /\s/.test(s)) return '';
+  if(/^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/i.test(s)) return s;
+  if(/^https?:\/\//i.test(s)){
+    try{ const u = new URL(s); return (u.protocol==='http:' || u.protocol==='https:') && u.hostname ? u.href : ''; }
+    catch(_){ return ''; }
+  }
+  if(/^[a-z][a-z0-9+.-]*:/i.test(s)) return '';                    // some other scheme — never
+  if(/^[\w-]+(\.[\w-]+)+(:\d+)?([\/?#]\S*)?$/.test(s)) return safeLinkHref('https://' + s);
+  return '';
+}
+
+/* ---- table block: cells are plain text; the first row can be a header ---- */
+const TABLE_MAX_COLS = 8, TABLE_MAX_ROWS = 40;
+function normalizeTableRows(rows){
+  let r = Array.isArray(rows) ? rows.filter(Array.isArray) : [];
+  r = r.slice(0, TABLE_MAX_ROWS).map(row=>row.slice(0, TABLE_MAX_COLS).map(c=>String(c==null ? '' : c)));
+  const cols = r.reduce((m,row)=>Math.max(m,row.length), 0);
+  return r.map(row=>row.concat(Array(cols-row.length).fill('')));        // every row the same width
+}
+function tableHasText(rows){ return normalizeTableRows(rows).some(row=>row.some(c=>c.trim())); }
+
+/* ---- to-do list block: learners tick items off; ticks are remembered on their own device ---- */
+function hashString(s){ let h = 5381; s = String(s); for(let i=0;i<s.length;i++) h = ((h<<5) + h + s.charCodeAt(i)) | 0; return (h>>>0).toString(36); }
+function todoStorageKey(title, items){
+  if(typeof currentLearner==='undefined' || !currentLearner || !currentLearner.email || typeof currentClient==='undefined' || !currentClient) return null;
+  return 'bu_todo:' + currentClient.slug + ':' + String(currentLearner.email).toLowerCase() + ':' + hashString(title + '\u0001' + items.join('\u0001'));
+}
+function todoLoad(key, n){
+  if(!key) return [];
+  try{ const v = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(v) ? v.filter(i=>Number.isInteger(i) && i>=0 && i<n) : []; }
+  catch(_){ return []; }
+}
+function todoSave(key, checked){ if(!key) return; try{ localStorage.setItem(key, JSON.stringify(checked)); }catch(_){} }
+function renderTodoEl(el, d){
+  const items = (Array.isArray(d.items) ? d.items : []).map(x=>String(x==null ? '' : x).trim()).filter(Boolean).slice(0, 60);
+  if(!items.length) return false;
+  const title = String(d.title||'').trim();
+  const key = todoStorageKey(title, items);
+  const done = new Set(todoLoad(key, items.length));
+  el.innerHTML = `<div class="blk-todo" role="group" aria-label="${escapeHtml(title || 'To-do list')}">
+      ${title ? `<div class="todo-title">${escapeHtml(title)}</div>` : ''}
+      <ul>${items.map((t,i)=>`<li><label><input type="checkbox" data-i="${i}"${done.has(i)?' checked':''}><span>${escapeHtml(t)}</span></label></li>`).join('')}</ul>
+      <div class="todo-count" aria-live="polite"></div></div>`;
+  const count = el.querySelector('.todo-count');
+  const refresh = ()=>{
+    const n = el.querySelectorAll('input:checked').length;
+    count.textContent = n===items.length ? `All ${n} done ✓` : `${n} of ${items.length} done`;
+    count.classList.toggle('all-done', n===items.length);
+  };
+  el.querySelector('.blk-todo').addEventListener('change', ()=>{
+    refresh();
+    todoSave(key, Array.from(el.querySelectorAll('input')).map((c,i)=>c.checked ? i : -1).filter(i=>i>=0));
+  });
+  refresh();
+  return true;
+}
 // one block -> a DOM element (or null when it has nothing to show, so empty blocks never leave gaps)
 function renderBlockEl(b){
   const d = (b && b.data) || {};
@@ -2142,6 +2369,28 @@ function renderBlockEl(b){
     } else {
       el.innerHTML = `<a class="blk-linkcard" href="${escapeHtml(info.href)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🔗</span><span class="t"><b>${escapeHtml(cap || info.host)}</b><small>${escapeHtml(info.host)}</small></span><span class="go">Open ↗</span></a>`;
     }
+  } else if(b.type==='table'){
+    const rows = normalizeTableRows(d.rows);
+    if(!tableHasText(rows)) return null;
+    const head = d.header !== false && rows.length ? rows[0] : null;
+    const body = head ? rows.slice(1) : rows;
+    el.innerHTML = `<div class="blk-table-wrap" role="region" aria-label="Table" tabindex="0"><table class="blk-table">${
+      head ? `<thead><tr>${head.map(c=>`<th scope="col">${escapeHtml(c)}</th>`).join('')}</tr></thead>` : ''}${
+      body.length ? `<tbody>${body.map(r=>`<tr>${r.map(c=>`<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody>` : ''}</table></div>`;
+  } else if(b.type==='todo'){
+    if(!renderTodoEl(el, d)) return null;
+  } else if(b.type==='button'){
+    const label = String(d.label||'').trim();
+    const href = safeLinkHref(d.url);
+    if(!label || !href) return null;
+    const style = d.style==='outline' ? 'outline' : 'primary';
+    const align = d.align==='center' ? 'center' : 'left';
+    el.innerHTML = `<div class="blk-btn-wrap align-${align}"><a class="blk-button blk-button-${style}" href="${escapeHtml(href)}"${/^https?:/i.test(href) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escapeHtml(label)}</a></div>`;
+  } else if(b.type==='toggle'){
+    const h = richHtml(d.html);
+    const title = String(d.title||'').trim();
+    if(!title && !h) return null;
+    el.innerHTML = `<details class="blk-toggle"><summary>${escapeHtml(title || 'Details')}</summary>${h ? `<div class="tg-body blk-rich">${h}</div>` : ''}</details>`;
   } else {
     return null;   // a block type this version doesn't know — skip it rather than break the page
   }
@@ -2383,7 +2632,7 @@ function dbQuestionToLocal(row){
 /* ---------- page blocks (headings, text, callouts, dividers, images, video) ----------
    Blocks live in their own table but share ONE ordering with the quiz questions, so a block can sit
    between any two questions. `data` holds each block type's own fields. */
-const BLOCK_TYPES = ['heading','text','callout','divider','image','embed'];
+const BLOCK_TYPES = ['heading','text','callout','toggle','table','todo','image','embed','button','divider'];
 const CALLOUT_VARIANTS = {
   info:    { icon:'ℹ️', label:'Info' },
   tip:     { icon:'💡', label:'Tip' },
@@ -3184,9 +3433,17 @@ function mountFlashcard(f){
   document.getElementById('glossCardList').insertAdjacentHTML('beforeend', flashcardTemplate(f));
 }
 
-document.getElementById('addFlashcardBtn').addEventListener('click', ()=>{
+// added from the "+ Add page block" picker; the deck lives in its own section, so bring that into view
+function addFlashcardRow(){
   mountFlashcard({term:'', definition:'', published:false});
-});
+  const rows = document.querySelectorAll('#glossCardList .flashcard-row');
+  const row = rows[rows.length-1];
+  if(row){
+    if(row.scrollIntoView) row.scrollIntoView({ block:'center', behavior:'smooth' });
+    const t = row.querySelector('.fc-term'); if(t) t.focus({ preventScroll:true });
+  }
+  return row;
+}
 
 document.getElementById('glossCardList').addEventListener('click', (e)=>{
   if(e.target.closest('[data-role="fcremove"]')){
@@ -3298,17 +3555,7 @@ function qcardTemplate(q){
     <div class="qcard-explain">
       <label>Explanation</label>
       <div class="rt-editor-wrap">
-        <div class="rt-toolbar" data-role="rtToolbar">
-          <button type="button" class="rt-btn" data-cmd="bold" title="Bold (Ctrl/⌘+B)"><b>B</b></button>
-          <button type="button" class="rt-btn" data-cmd="italic" title="Italic (Ctrl/⌘+I)"><i>I</i></button>
-          <button type="button" class="rt-btn" data-cmd="underline" title="Underline (Ctrl/⌘+U)"><u>U</u></button>
-          <span class="rt-sep"></span>
-          <button type="button" class="rt-btn" data-cmd="insertUnorderedList" title="Bulleted list">• List</button>
-          <button type="button" class="rt-btn" data-cmd="insertOrderedList" title="Numbered list">1. List</button>
-          <span class="rt-sep"></span>
-          <button type="button" class="rt-btn" data-cmd="link" title="Add or remove a link">🔗 Link</button>
-          <button type="button" class="rt-btn" data-cmd="clear" title="Clear formatting">Clear</button>
-        </div>
+        ${rtToolbarHtml()}
         <div class="rt-editor${richHtml(q.explanation)?'':' is-empty'}" contenteditable="true" data-role="rtEditor" data-placeholder="Explain why this is correct...">${richHtml(q.explanation)}</div>
       </div>
       <label class="exp-shots-label">Screenshots for the correct answer <span style="font-weight:400">— optional, each one can have its own caption</span></label>
@@ -3775,28 +4022,54 @@ function mountQcard(q, afterEl){
 /* ---------- page-block editor (admin) ---------- */
 const BLOCK_META = {
   heading: { icon:'🔠', label:'Heading',      hint:'A section title — three sizes' },
-  text:    { icon:'📝', label:'Text',         hint:'Paragraphs, lists, links, bold…' },
+  text:    { icon:'📝', label:'Text',         hint:'Paragraphs, lists, links, colors, buttons…' },
   callout: { icon:'💡', label:'Callout',      hint:'Make a tip, note or warning stand out' },
-  divider: { icon:'➖', label:'Divider',      hint:'A thin line between parts of a guide' },
+  toggle:  { icon:'▸',  label:'Toggle',       hint:'A collapsible section — click to open' },
+  table:   { icon:'▦',  label:'Table',        hint:'Rows and columns, with a header row' },
+  todo:    { icon:'☑️', label:'To-do list',   hint:'A checklist learners can tick off' },
   image:   { icon:'🖼️', label:'Image',        hint:'A screenshot or photo, with a caption' },
-  embed:   { icon:'▶️', label:'Video / link', hint:'YouTube, Loom or Vimeo — or any web link' }
+  embed:   { icon:'▶️', label:'Video / link', hint:'YouTube, Loom or Vimeo — or any web link' },
+  button:  { icon:'🔘', label:'Button',       hint:'A big button that opens a link' },
+  divider: { icon:'➖', label:'Divider',      hint:'A thin line between parts of a guide' }
 };
+// the "+ Add page block" picker: everything that can be added, in groups. Questions and flashcards live here too.
+const PICKER_EXTRA = {
+  question:  { icon:'❓', label:'Quiz question', hint:'Multiple choice or image hotspot' },
+  flashcard: { icon:'🗂️', label:'Flashcard',     hint:"A term and definition — joins this tab's flip-card deck" }
+};
+const PICKER_GROUPS = [
+  { label:'Text',                items:['heading','text','callout','toggle'] },
+  { label:'Lists & tables',      items:['table','todo'] },
+  { label:'Media & actions',     items:['image','embed','button','divider'] },
+  { label:'Quiz & flashcards',   items:['question','flashcard'] }
+];
 let bcardCounter = 0;
 
-function rtEditorHtml(stored, placeholder){
-  const h = richHtml(stored);
-  return `<div class="rt-editor-wrap">
-    <div class="rt-toolbar" data-role="rtToolbar">
+// the one toolbar every rich-text box uses (page text, callouts, toggles, quiz explanations)
+function rtToolbarHtml(){
+  return `<div class="rt-toolbar" data-role="rtToolbar">
       <button type="button" class="rt-btn" data-cmd="bold" title="Bold (Ctrl/⌘+B)"><b>B</b></button>
       <button type="button" class="rt-btn" data-cmd="italic" title="Italic (Ctrl/⌘+I)"><i>I</i></button>
       <button type="button" class="rt-btn" data-cmd="underline" title="Underline (Ctrl/⌘+U)"><u>U</u></button>
+      <button type="button" class="rt-btn" data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
+      <span class="rt-sep"></span>
+      <button type="button" class="rt-btn" data-cmd="pop-size" title="Text size" aria-haspopup="true">Size</button>
+      <button type="button" class="rt-btn" data-cmd="pop-font" title="Font style" aria-haspopup="true">Font</button>
+      <button type="button" class="rt-btn" data-cmd="pop-color" title="Text color and highlight" aria-haspopup="true"><span class="rt-color-ico" aria-hidden="true">A</span> Color</button>
       <span class="rt-sep"></span>
       <button type="button" class="rt-btn" data-cmd="insertUnorderedList" title="Bulleted list">• List</button>
       <button type="button" class="rt-btn" data-cmd="insertOrderedList" title="Numbered list">1. List</button>
       <span class="rt-sep"></span>
       <button type="button" class="rt-btn" data-cmd="link" title="Add or remove a link">🔗 Link</button>
+      <button type="button" class="rt-btn" data-cmd="pop-button" title="Insert a button that opens a link" aria-haspopup="true">🔘 Button</button>
       <button type="button" class="rt-btn" data-cmd="clear" title="Clear formatting">Clear</button>
     </div>
+    <div class="rt-pop" data-role="rtPop" hidden></div>`;
+}
+function rtEditorHtml(stored, placeholder){
+  const h = richHtml(stored);
+  return `<div class="rt-editor-wrap">
+    ${rtToolbarHtml()}
     <div class="rt-editor${h?'':' is-empty'}" contenteditable="true" data-role="rtEditor" data-placeholder="${escapeHtml(placeholder)}">${h}</div>
   </div>`;
 }
@@ -3828,6 +4101,38 @@ function blockCardTemplate(b){
     body = `<input type="text" class="bc-input" data-role="bembedurl" placeholder="Paste a YouTube, Loom or Vimeo address — or any web link" value="${escapeHtml(d.url||'')}">
       <div class="bc-note" data-role="bembedstatus"></div>
       <input type="text" class="bc-input" data-role="bcaption" placeholder="Caption (optional)" value="${escapeHtml(d.caption||'')}">`;
+  } else if(b.type==='toggle'){
+    body = `<input type="text" class="bc-input" data-role="tglTitle" placeholder="Toggle title — what learners click to open it" value="${escapeHtml(d.title||'')}">
+      ${rtEditorHtml(d.html, 'What shows when it opens…')}`;
+  } else if(b.type==='table'){
+    const hdr = d.header !== false;
+    body = `<label class="qcard-include" style="margin:0 0 6px"><input type="checkbox" data-role="tblHeader" ${hdr?'checked':''}> First row is a header</label>
+      <div class="tbl-scroll"><table class="tbl-edit${hdr?' has-header':''}" data-role="tblGrid">${tableGridInner(d.rows && d.rows.length ? d.rows : [['',''],['',''],['','']], hdr)}</table></div>
+      <div class="tbl-actions">
+        <button type="button" class="exp-shot-btn" data-role="tblAddRow">+ Row</button>
+        <button type="button" class="exp-shot-btn" data-role="tblAddCol">+ Column</button>
+      </div>`;
+  } else if(b.type==='todo'){
+    const items = (Array.isArray(d.items) && d.items.length) ? d.items : ['',''];
+    body = `<input type="text" class="bc-input" data-role="todoTitle" placeholder="List title (optional) — e.g. Before your first call" value="${escapeHtml(d.title||'')}">
+      <div data-role="todoList">${items.map(todoRowHtml).join('')}</div>
+      <button type="button" class="btn-add-opt" data-role="todoAdd">+ Add item</button>
+      <div class="bc-note">Learners tick items off as they go. Their ticks are remembered on their own device and don't count toward the score.</div>`;
+  } else if(b.type==='button'){
+    const st = d.style==='outline' ? 'outline' : 'primary', al = d.align==='center' ? 'center' : 'left';
+    attrs = ` data-bstyle="${st}" data-balign="${al}"`;
+    body = `<div style="display:flex;gap:10px;flex-wrap:wrap">
+        <div class="bc-seg" role="group" aria-label="Button style">
+          <button type="button" data-role="bbstyle" data-v="primary" class="${st==='primary'?'active':''}">Filled</button>
+          <button type="button" data-role="bbstyle" data-v="outline" class="${st==='outline'?'active':''}">Outline</button></div>
+        <div class="bc-seg" role="group" aria-label="Button position">
+          <button type="button" data-role="bbalign" data-v="left" class="${al==='left'?'active':''}">Left</button>
+          <button type="button" data-role="bbalign" data-v="center" class="${al==='center'?'active':''}">Center</button></div>
+      </div>
+      <input type="text" class="bc-input" data-role="btnlabel" placeholder="Button text — e.g. Open the dashboard" value="${escapeHtml(d.label||'')}">
+      <input type="text" class="bc-input" data-role="btnurl" placeholder="Where it goes — https://…" value="${escapeHtml(d.url||'')}">
+      <div class="bc-note" data-role="btnstatus"></div>
+      <div class="bc-btn-prev${al==='center'?' center':''}" data-role="btnprev"></div>`;
   }
   const shown = b.published !== false;
   return `<div class="bcard${shown?'':' is-hidden'}" data-id="${id}" data-type="${b.type}"${attrs}>
@@ -3845,6 +4150,60 @@ function blockCardTemplate(b){
   </div>`;
 }
 
+/* ---- table editor helpers ---- */
+function tableGridInner(rows, hdr){
+  const r = normalizeTableRows(rows);
+  const cols = r[0] ? r[0].length : 0;
+  return '<tbody>' + r.map((row,ri)=>`<tr>${row.map((c,ci)=>
+      `<td><textarea rows="1" data-role="tblCell" aria-label="Row ${ri+1}, column ${ci+1}" placeholder="${ri===0 && hdr ? 'Header' : ''}">${escapeHtml(c)}</textarea></td>`).join('')
+    }<td class="tbl-ctl"><button type="button" class="opt-remove" data-role="tblDelRow" data-r="${ri}" title="Remove this row" aria-label="Remove row ${ri+1}">✕</button></td></tr>`).join('')
+    + `<tr>${Array.from({length:cols}, (_,ci)=>`<td class="tbl-ctl"><button type="button" class="opt-remove" data-role="tblDelCol" data-c="${ci}" title="Remove this column" aria-label="Remove column ${ci+1}">✕</button></td>`).join('')}<td class="tbl-ctl"></td></tr></tbody>`;
+}
+function tblRead(card){
+  return Array.from(card.querySelectorAll('[data-role="tblGrid"] tr'))
+    .filter(tr=>tr.querySelector('textarea'))
+    .map(tr=>Array.from(tr.querySelectorAll('textarea')).map(t=>t.value));
+}
+function tblWrite(card, rows, focusRC){
+  const grid = card.querySelector('[data-role="tblGrid"]');
+  const hdr = card.querySelector('[data-role="tblHeader"]').checked;
+  grid.classList.toggle('has-header', hdr);
+  grid.innerHTML = tableGridInner(rows, hdr);
+  const r = normalizeTableRows(rows);
+  card.querySelector('[data-role="tblAddRow"]').disabled = r.length >= TABLE_MAX_ROWS;
+  card.querySelector('[data-role="tblAddCol"]').disabled = (r[0] ? r[0].length : 0) >= TABLE_MAX_COLS;
+  if(focusRC){
+    const cell = grid.querySelectorAll('tr')[focusRC[0]];
+    const ta = cell && cell.querySelectorAll('textarea')[focusRC[1]];
+    if(ta) ta.focus();
+  }
+}
+// the table as it is saved: no empty rows or columns left dangling at the end
+function tidyTableRows(rows){
+  let r = normalizeTableRows(rows).map(row=>row.map(c=>c.trim()));
+  while(r.length>1 && r[r.length-1].every(c=>!c)) r.pop();
+  let cols = r[0] ? r[0].length : 0;
+  while(cols>1 && r.every(row=>!row[cols-1])) cols--;
+  return r.map(row=>row.slice(0, cols));
+}
+function todoRowHtml(t){
+  return `<div class="todo-edit-row"><span class="todo-box" aria-hidden="true">☐</span><input type="text" data-role="todoItem" placeholder="To-do item" value="${escapeHtml(t)}"><button type="button" class="opt-remove" data-role="todoDel" title="Remove this item" aria-label="Remove this item">✕</button></div>`;
+}
+function updateButtonPreview(card){
+  const prev = card.querySelector('[data-role="btnprev"]'); if(!prev) return;
+  const label = card.querySelector('[data-role="btnlabel"]').value.trim();
+  const raw = card.querySelector('[data-role="btnurl"]').value.trim();
+  const href = safeLinkHref(raw);
+  const st = card.dataset.bstyle === 'outline' ? 'outline' : 'primary';
+  prev.className = 'bc-btn-prev' + (card.dataset.balign==='center' ? ' center' : '');
+  prev.innerHTML = `<span class="blk-button blk-button-${st}">${escapeHtml(label || 'Button text')}</span>`;
+  const status = card.querySelector('[data-role="btnstatus"]');
+  status.className = 'bc-note';
+  if(!raw) status.textContent = 'Add the web address this button should open.';
+  else if(!href) status.textContent = "That doesn't look like a web address (it should start with https://). Learners won't see the button until it does.";
+  else { status.classList.add('ok'); status.textContent = '✓ Opens ' + href.replace(/^https?:\/\//,'').slice(0,60) + (/^https?:/i.test(href) ? ' in a new tab' : ''); }
+}
+
 function mountBlockCard(b, afterEl){
   const temp = document.createElement('div');
   temp.innerHTML = blockCardTemplate(b);
@@ -3854,6 +4213,12 @@ function mountBlockCard(b, afterEl){
   else list.appendChild(card);
   if(b.type==='image'){ card.blkImageSrc = (b.data && b.data.src) || ''; renderBlockImage(card); }
   if(b.type==='embed') updateEmbedStatus(card);
+  if(b.type==='button') updateButtonPreview(card);
+  if(b.type==='table'){
+    const r = normalizeTableRows((b.data && b.data.rows && b.data.rows.length) ? b.data.rows : [['',''],['',''],['','']]);
+    card.querySelector('[data-role="tblAddRow"]').disabled = r.length >= TABLE_MAX_ROWS;
+    card.querySelector('[data-role="tblAddCol"]').disabled = (r[0] ? r[0].length : 0) >= TABLE_MAX_COLS;
+  }
   return card;
 }
 
@@ -3867,6 +4232,14 @@ function collectBlockData(card){
   else if(type==='callout') data = { variant: card.dataset.variant || 'info', html: richToStored(q('[data-role="rtEditor"]')) };
   else if(type==='image') data = { src: card.blkImageSrc || '', caption: q('[data-role="bcaption"]').value.trim() };
   else if(type==='embed') data = { url: q('[data-role="bembedurl"]').value.trim(), caption: q('[data-role="bcaption"]').value.trim() };
+  else if(type==='toggle') data = { title: q('[data-role="tglTitle"]').value.trim(), html: richToStored(q('[data-role="rtEditor"]')) };
+  else if(type==='table') data = { header: q('[data-role="tblHeader"]').checked, rows: tidyTableRows(tblRead(card)) };
+  else if(type==='todo') data = { title: q('[data-role="todoTitle"]').value.trim(), items: Array.from(card.querySelectorAll('[data-role="todoItem"]')).map(i=>i.value.trim()).filter(Boolean) };
+  else if(type==='button'){
+    const url = q('[data-role="btnurl"]').value.trim();
+    data = { label: q('[data-role="btnlabel"]').value.trim(), url: safeLinkHref(url) || url,
+             style: card.dataset.bstyle==='outline' ? 'outline' : 'primary', align: card.dataset.balign==='center' ? 'center' : 'left' };
+  }
   return { type, data, published };
 }
 // a block with nothing in it (dividers are the point of themselves) isn't worth saving
@@ -3877,6 +4250,10 @@ function blockIsEmpty(b){
   if(b.type==='text' || b.type==='callout') return !d.html;
   if(b.type==='image') return !d.src;
   if(b.type==='embed') return !d.url;
+  if(b.type==='toggle') return !d.title && !d.html;
+  if(b.type==='table') return !tableHasText(d.rows);
+  if(b.type==='todo') return !(Array.isArray(d.items) && d.items.some(x=>String(x).trim()));
+  if(b.type==='button') return !d.label && !d.url;          // a half-filled button is kept so it can be finished later; learners just don't see it yet
   return true;
 }
 
@@ -4002,10 +4379,12 @@ function ensureBlockMenu(){
   menu.id = 'blockMenu';
   menu.className = 'block-menu';
   menu.setAttribute('role','menu');
-  menu.innerHTML = Object.keys(BLOCK_META).map(k=>
-      `<button type="button" role="menuitem" data-bt="${k}"><span class="bm-ico" aria-hidden="true">${BLOCK_META[k].icon}</span><span><b>${BLOCK_META[k].label}</b><small>${BLOCK_META[k].hint}</small></span></button>`).join('')
-    + `<div class="bm-sep" data-role="bmsep"></div>
-       <button type="button" role="menuitem" data-bt="question"><span class="bm-ico" aria-hidden="true">❓</span><span><b>Quiz question</b><small>Multiple choice or image hotspot</small></span></button>`;
+  const meta = k => BLOCK_META[k] || PICKER_EXTRA[k];
+  menu.innerHTML = PICKER_GROUPS.map(g=>
+      `<div class="bm-group" role="presentation">${escapeHtml(g.label)}</div>` +
+      g.items.map(k=>
+        `<button type="button" role="menuitem" data-bt="${k}"><span class="bm-ico" aria-hidden="true">${meta(k).icon}</span><span><b>${escapeHtml(meta(k).label)}</b><small>${escapeHtml(meta(k).hint)}</small></span></button>`).join('')
+    ).join('');
   document.body.appendChild(menu);
   menu.addEventListener('click', (e)=>{
     const item = e.target.closest('[data-bt]');
@@ -4020,15 +4399,14 @@ function openBlockMenu(trigger, anchorCard){
   const menu = ensureBlockMenu();
   blockMenuAnchor = anchorCard || null;
   blockMenuTrigger = trigger;
-  // "Quiz question" is only offered under a card — the Add question button already covers the end of the list
-  const showQ = !!anchorCard;
-  menu.querySelector('[data-bt="question"]').style.display = showQ ? '' : 'none';
-  menu.querySelector('[data-role="bmsep"]').style.display = showQ ? '' : 'none';
   menu.classList.add('show');
+  menu.scrollTop = 0;
+  trigger.setAttribute('aria-expanded','true');
   const r = trigger.getBoundingClientRect();
   const mh = menu.offsetHeight, mw = menu.offsetWidth;
   let top = r.bottom + 6;
   if(top + mh > window.innerHeight - 8) top = Math.max(8, r.top - mh - 6);
+  if(top + mh > window.innerHeight - 8) top = Math.max(8, window.innerHeight - mh - 8);
   const left = Math.max(8, Math.min(r.left, window.innerWidth - mw - 8));
   menu.style.top = top + 'px';
   menu.style.left = left + 'px';
@@ -4036,6 +4414,7 @@ function openBlockMenu(trigger, anchorCard){
 function closeBlockMenu(){
   const menu = document.getElementById('blockMenu');
   if(menu) menu.classList.remove('show');
+  if(blockMenuTrigger) blockMenuTrigger.setAttribute('aria-expanded','false');
   blockMenuTrigger = null;
 }
 function blockMenuIsOpen(){
@@ -4044,14 +4423,19 @@ function blockMenuIsOpen(){
 }
 function addBlockOfType(type, anchorCard){
   let card;
+  if(type==='flashcard') return addFlashcardRow();         // flashcards join the tab's deck, in their own section
   if(type==='question'){
     card = mountQcard({ type:'mcq', question:'', options:['',''], correctIndex:0, explanation:'', published:false }, anchorCard);
   } else {
-    const defaults = { heading:{ level:2, text:'' }, text:{ html:'' }, callout:{ variant:'info', html:'' }, divider:{}, image:{ src:'', caption:'' }, embed:{ url:'', caption:'' } };
+    const defaults = {
+      heading:{ level:2, text:'' }, text:{ html:'' }, callout:{ variant:'info', html:'' }, divider:{}, image:{ src:'', caption:'' }, embed:{ url:'', caption:'' },
+      toggle:{ title:'', html:'' }, table:{ header:true, rows:[['',''],['',''],['','']] }, todo:{ title:'', items:['',''] },
+      button:{ label:'', url:'', style:'primary', align:'left' }
+    };
     if(!defaults[type]) return null;
     card = mountBlockCard({ type, data:defaults[type], published:true }, anchorCard);
-    const focusEl = card.querySelector('[data-role="bheadtext"], [data-role="rtEditor"], [data-role="bembedurl"]');
-    if(focusEl) focusEl.focus();
+    const focusEl = card.querySelector('[data-role="bheadtext"], [data-role="tglTitle"], [data-role="todoTitle"], [data-role="btnlabel"], [data-role="tblCell"], [data-role="rtEditor"], [data-role="bembedurl"]');
+    if(focusEl) focusEl.focus({ preventScroll:true });
     if(type==='image'){ const inp = card.querySelector('[data-role="bimgInput"]'); if(inp) inp.click(); }
   }
   if(card && card.scrollIntoView) card.scrollIntoView({ block:'center', behavior:'smooth' });
@@ -4104,6 +4488,31 @@ document.getElementById('qcardList').addEventListener('click', (e)=>{
     card.dataset.variant = v;
     card.querySelectorAll('[data-role="bvariant"]').forEach(b=>b.classList.toggle('active', b.dataset.variant===v));
     card.querySelector('[data-role="bcalloutwrap"]').className = 'bc-callout-' + v;
+  } else if(role==='bbstyle' || role==='bbalign'){
+    const isStyle = role==='bbstyle';
+    card.dataset[isStyle ? 'bstyle' : 'balign'] = t.dataset.v;
+    card.querySelectorAll(`[data-role="${role}"]`).forEach(b=>b.classList.toggle('active', b===t));
+    updateButtonPreview(card);
+  } else if(role==='tblAddRow' || role==='tblAddCol'){
+    const rows = tblRead(card);
+    const cols = rows[0] ? rows[0].length : 2;
+    if(role==='tblAddRow'){ if(rows.length >= TABLE_MAX_ROWS) return; rows.push(Array(cols).fill('')); tblWrite(card, rows, [rows.length-1, 0]); }
+    else { if(cols >= TABLE_MAX_COLS) return; rows.forEach(r=>r.push('')); tblWrite(card, rows, [0, cols]); }
+  } else if(role==='tblDelRow' || role==='tblDelCol'){
+    const rows = tblRead(card);
+    if(role==='tblDelRow'){ if(rows.length<=1) return; rows.splice(+t.dataset.r, 1); }
+    else { if((rows[0]||[]).length<=1) return; rows.forEach(r=>r.splice(+t.dataset.c, 1)); }
+    tblWrite(card, rows);
+  } else if(role==='todoAdd'){
+    const list = card.querySelector('[data-role="todoList"]');
+    if(list.children.length >= 60) return;
+    list.insertAdjacentHTML('beforeend', todoRowHtml(''));
+    list.lastElementChild.querySelector('input').focus();
+  } else if(role==='todoDel'){
+    const list = card.querySelector('[data-role="todoList"]');
+    const row = t.closest('.todo-edit-row');
+    if(list.children.length<=1){ row.querySelector('input').value=''; return; }      // always keep one row to type in
+    row.remove();
   } else if(role==='bimgpick'){
     if(card.blkUploading) return;
     card.querySelector('[data-role="bimgInput"]').click();
@@ -4126,10 +4535,24 @@ document.getElementById('qcardList').addEventListener('change', (e)=>{
     if(card && file) handleBlockImageFile(card, file);
   } else if(role==='bshow'){
     e.target.closest('.bcard').classList.toggle('is-hidden', !e.target.checked);
+  } else if(role==='tblHeader'){
+    const card = e.target.closest('.bcard');
+    tblWrite(card, tblRead(card));                 // redraws the grid with / without the header look
   }
 });
 document.getElementById('qcardList').addEventListener('input', (e)=>{
-  if(e.target.dataset && e.target.dataset.role==='bembedurl') updateEmbedStatus(e.target.closest('.bcard'));
+  const role = e.target.dataset && e.target.dataset.role;
+  if(role==='bembedurl') updateEmbedStatus(e.target.closest('.bcard'));
+  else if(role==='btnlabel' || role==='btnurl') updateButtonPreview(e.target.closest('.bcard'));
+});
+// Enter in a to-do item starts the next item right below it
+document.getElementById('qcardList').addEventListener('keydown', (e)=>{
+  if(e.key!=='Enter' || !e.target.dataset || e.target.dataset.role!=='todoItem') return;
+  e.preventDefault();
+  const row = e.target.closest('.todo-edit-row'), list = row.parentElement;
+  if(list.children.length >= 60) return;
+  row.insertAdjacentHTML('afterend', todoRowHtml(''));
+  row.nextElementSibling.querySelector('input').focus();
 });
 // drop a picture straight onto an Image block
 document.getElementById('qcardList').addEventListener('dragover', (e)=>{
@@ -4269,11 +4692,6 @@ document.getElementById('moduleTabBar').addEventListener('dblclick', (e)=>{
 });
 
 document.getElementById('backToClients').addEventListener('click', ()=> showAdminTab('clients'));
-
-document.getElementById('addQuestionCardBtn').addEventListener('click', ()=>{
-  const blank = {type:'mcq', question:'', options:['',''], correctIndex:0, explanation:'', published:false};
-  mountQcard(blank);
-});
 
 /* event delegation for all dynamically-added question cards */
 document.getElementById('qcardList').addEventListener('click', (e)=>{
@@ -4433,8 +4851,9 @@ function rtSyncToolbar(ed){
   bar.querySelectorAll('.rt-btn[data-cmd]').forEach(b=>{
     const c = b.dataset.cmd;
     let on = false;
-    if(['bold','italic','underline','insertUnorderedList','insertOrderedList'].includes(c)) on = state(c);
-    else if(c==='link') on = !!(el && ed.contains(el) && el.closest('a'));
+    if(['bold','italic','underline','strikeThrough','insertUnorderedList','insertOrderedList'].includes(c)) on = state(c);
+    else if(c==='link') on = !!(el && ed.contains(el) && el.closest('a:not(.rt-button)'));
+    else if(c==='pop-button') on = !!(el && ed.contains(el) && el.closest('a.rt-button'));
     b.classList.toggle('active', on);
   });
 }
@@ -4443,6 +4862,7 @@ function rtToggleLink(ed){
   if(!sel.rangeCount) return;
   const range = sel.getRangeAt(0);
   const host = range.commonAncestorContainer.nodeType===1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
+  if(host && host.closest('a.rt-button') && ed.contains(host)) return;        // a button is edited with the Button control, not turned back into a link
   const existing = host && host.closest('a');
   if(existing && ed.contains(existing)){ document.execCommand('unlink'); return; }
   const saved = range.cloneRange();
@@ -4454,26 +4874,188 @@ function rtToggleLink(ed){
   if(saved.collapsed) document.execCommand('insertHTML', false, `<a href="${escapeHtml(url)}">${escapeHtml(url)}</a>`);
   else document.execCommand('createLink', false, url);
 }
+/* ---- size / font / color / button panel under the toolbar ---- */
+const RT_SIZES = [['2','Small','13px'], ['3','Normal','15px'], ['5','Large','20px'], ['6','Extra large','26px'], ['7','Huge','34px']];
+const RT_FONTS = [['Inter','Default',"var(--body)"], ['Georgia','Serif',"Georgia,'Times New Roman',serif"], ['monospace','Monospace',"ui-monospace,Menlo,Consolas,monospace"], ['Sora','Headline',"var(--display)"]];
+const RT_TEXT_COLORS = [['#1B2430','Default'],['#5C6672','Gray'],['#E1503D','Coral'],['#D9822B','Orange'],['#B38600','Gold'],['#2F8558','Green'],['#1F6F6B','Teal'],['#2563EB','Blue'],['#7C3AED','Purple'],['#DB2777','Pink']];
+const RT_HILITES = [['#FFF1B8','Yellow'],['#D3F0DC','Green'],['#D6E6FF','Blue'],['#FFD9E6','Pink'],['#E4E8ED','Gray']];
+
+function rtPopOf(ed){ return ed.closest('.rt-editor-wrap').querySelector('.rt-pop'); }
+function rtClosePop(ed){
+  const pop = rtPopOf(ed); if(!pop) return;
+  pop.hidden = true; pop.innerHTML = ''; pop.dataset.kind = ''; pop._btnEl = null;
+  ed.closest('.rt-editor-wrap').querySelectorAll('.rt-btn[data-cmd^="pop-"]').forEach(b=>b.setAttribute('aria-expanded','false'));
+}
+// the browser's font/size tags are given our class names right away, so what the editor shows is what learners will see
+function rtDecorate(ed){
+  ed.querySelectorAll('font').forEach(f=>{
+    RT_SIZE_CLASSES.forEach(c=>f.classList.remove(c));
+    RT_FONT_CLASSES.forEach(c=>f.classList.remove(c));
+    const sz = RT_SIZE_BY_ATTR[f.getAttribute('size')]; if(sz) f.classList.add(sz);
+    const ff = rtFontClassFor(f.getAttribute('face')); if(ff) f.classList.add(ff);
+  });
+}
+// run an editing command on what was selected when the panel was opened (clicking in the panel can move the selection)
+function rtApply(ed, fn){
+  ed.focus();
+  const r = ed._rtRange;
+  if(r){ const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+  fn();
+  rtDecorate(ed); rtUpdateEmpty(ed); rtSyncToolbar(ed);
+}
+function rtFormat(ed, kind, value){
+  rtApply(ed, ()=>{
+    const ec = (c, v)=>document.execCommand(c, false, v);
+    if(kind==='size'){ ec('styleWithCSS', false); ec('fontSize', value); }
+    else if(kind==='font'){ ec('styleWithCSS', false); ec('fontName', value); }
+    else if(kind==='color'){ ec('styleWithCSS', true); ec('foreColor', value); ec('styleWithCSS', false); }
+    else if(kind==='hilite'){ ec('styleWithCSS', true); ec('hiliteColor', value==='none' ? 'transparent' : value); ec('styleWithCSS', false); }
+  });
+}
+function rtOpenPop(ed, kind, buttonEl){
+  const pop = rtPopOf(ed);
+  if(!pop.hidden && pop.dataset.kind===kind && !(kind==='button' && buttonEl)){ rtClosePop(ed); return; }
+  rtClosePop(ed);
+  pop.dataset.kind = kind;
+  if(kind==='size'){
+    pop.innerHTML = `<div class="rt-pop-row"><span class="rt-pop-label">Text size</span>${RT_SIZES.map(([v,l,px])=>`<button type="button" class="rt-opt" data-rt-size="${v}" style="font-size:${px}">${l}</button>`).join('')}</div>`;
+  } else if(kind==='font'){
+    pop.innerHTML = `<div class="rt-pop-row"><span class="rt-pop-label">Font style</span>${RT_FONTS.map(([v,l,fam])=>`<button type="button" class="rt-opt" data-rt-font="${escapeHtml(v)}" style="font-family:${fam}">${l}</button>`).join('')}</div>`;
+  } else if(kind==='color'){
+    pop.innerHTML = `<div class="rt-pop-row"><span class="rt-pop-label">Text color</span>${RT_TEXT_COLORS.map(([v,l])=>`<button type="button" class="rt-swatch" data-rt-color="${v}" title="${l}" aria-label="${l}" style="background:${v}"></button>`).join('')}<label class="rt-swatch rt-swatch-custom" title="Pick any color"><input type="color" data-rt-colorpick="color" value="#E1503D" aria-label="Custom text color"></label></div>
+      <div class="rt-pop-row"><span class="rt-pop-label">Highlight</span>${RT_HILITES.map(([v,l])=>`<button type="button" class="rt-swatch" data-rt-hilite="${v}" title="${l}" aria-label="${l} highlight" style="background:${v}"></button>`).join('')}<button type="button" class="rt-swatch rt-swatch-none" data-rt-hilite="none" title="Remove highlight">None</button></div>`;
+  } else if(kind==='button'){
+    const a = buttonEl || null;
+    let label = '', url = '', style = 'primary';
+    if(a){ label = a.textContent.trim(); url = a.getAttribute('href') || ''; style = a.classList.contains('rt-button-outline') ? 'outline' : 'primary'; }
+    else if(ed._rtRange && !ed._rtRange.collapsed){ label = ed._rtRange.toString().trim().slice(0,60); }
+    pop._btnEl = a;
+    pop.dataset.bstyle = style;
+    pop.innerHTML = `<form class="rt-pop-form" data-rt-btnform novalidate>
+        <div class="rt-pop-row fields">
+          <label>Button text<input type="text" data-rt-btnlabel maxlength="80" placeholder="e.g. Open the dashboard" value="${escapeHtml(label)}"></label>
+          <label>Where it goes<input type="text" data-rt-btnurl placeholder="https://…" value="${escapeHtml(url)}"></label>
+        </div>
+        <div class="rt-pop-row"><span class="rt-pop-label">Style</span>
+          <button type="button" class="rt-opt${style==='primary'?' active':''}" data-rt-btnstyle="primary">Filled</button>
+          <button type="button" class="rt-opt${style==='outline'?' active':''}" data-rt-btnstyle="outline">Outline</button></div>
+        <div class="bc-err" data-rt-btnerr hidden></div>
+        <div class="rt-pop-row">
+          <button type="submit" class="exp-shot-btn" style="border-color:var(--coral);color:var(--coral-deep);font-weight:600">${a ? 'Update button' : 'Insert button'}</button>
+          ${a ? '<button type="button" class="exp-shot-btn danger" data-rt-btnremove>Remove button</button>' : ''}
+          <button type="button" class="exp-shot-btn" data-rt-popclose>Cancel</button>
+        </div></form>`;
+  }
+  pop.hidden = false;
+  const tb = ed.closest('.rt-editor-wrap').querySelector('.rt-btn[data-cmd="pop-'+kind+'"]');
+  if(tb) tb.setAttribute('aria-expanded','true');
+  if(kind==='button'){ const f = pop.querySelector('[data-rt-btnlabel]'); if(f) f.focus(); }
+}
 // clicking a toolbar button must not steal the text selection from the editor
-document.addEventListener('mousedown', (e)=>{ if(e.target.closest && e.target.closest('.rt-btn')) e.preventDefault(); });
+document.addEventListener('mousedown', (e)=>{
+  const t = e.target.closest && e.target.closest('.rt-btn, .rt-opt, .rt-swatch:not(.rt-swatch-custom)');
+  if(t) e.preventDefault();
+});
 document.addEventListener('click', (e)=>{
+  const pop = e.target.closest && e.target.closest('.rt-pop');
+  if(pop){
+    const ed = pop.closest('.rt-editor-wrap').querySelector('.rt-editor');
+    const t = e.target.closest('[data-rt-size],[data-rt-font],[data-rt-color],[data-rt-hilite],[data-rt-btnstyle],[data-rt-btnremove],[data-rt-popclose]');
+    if(!t) return;
+    if(t.dataset.rtSize){ rtFormat(ed, 'size', t.dataset.rtSize); rtClosePop(ed); }
+    else if(t.dataset.rtFont){ rtFormat(ed, 'font', t.dataset.rtFont); rtClosePop(ed); }
+    else if(t.dataset.rtColor){ rtFormat(ed, 'color', t.dataset.rtColor); rtClosePop(ed); }
+    else if(t.dataset.rtHilite){ rtFormat(ed, 'hilite', t.dataset.rtHilite); rtClosePop(ed); }
+    else if(t.dataset.rtBtnstyle){
+      pop.dataset.bstyle = t.dataset.rtBtnstyle;
+      pop.querySelectorAll('[data-rt-btnstyle]').forEach(b=>b.classList.toggle('active', b===t));
+    }
+    else if(t.hasAttribute('data-rt-btnremove')){
+      const a = pop._btnEl;
+      if(a && ed.contains(a)){ a.replaceWith(document.createTextNode(a.textContent)); rtUpdateEmpty(ed); }
+      rtClosePop(ed);
+    }
+    else if(t.hasAttribute('data-rt-popclose')) rtClosePop(ed);
+    return;
+  }
+  // clicking a button inside the text opens it for editing
+  const inEd = e.target.closest && e.target.closest('.rt-editor a.rt-button');
+  if(inEd){
+    e.preventDefault();
+    const ed = inEd.closest('.rt-editor-wrap').querySelector('.rt-editor');
+    rtOpenPop(ed, 'button', inEd);
+    return;
+  }
   const btn = e.target.closest && e.target.closest('.rt-btn');
   if(!btn) return;
   const ed = btn.closest('.rt-editor-wrap').querySelector('.rt-editor');
+  const cmd = btn.dataset.cmd;
+  if(cmd && cmd.startsWith('pop-')){
+    if(!ed._rtRange){ ed.focus(); }                       // nothing selected yet: format from the start of the text
+    // typing a button over text that is selected? pre-fill from it; and if the caret is inside a button, edit that one
+    let existing = null;
+    if(cmd==='pop-button'){
+      const sel = window.getSelection(); const n = sel && sel.anchorNode;
+      const el = n && (n.nodeType===1 ? n : n.parentElement);
+      if(el && ed.contains(el)) existing = el.closest('a.rt-button');
+    }
+    rtOpenPop(ed, cmd.slice(4), existing);
+    return;
+  }
   ed.focus();
   document.execCommand('styleWithCSS', false, false);   // real <b>/<i>/<u> tags, not styled spans
-  const cmd = btn.dataset.cmd;
   if(cmd==='link') rtToggleLink(ed);
   else if(cmd==='clear'){ document.execCommand('removeFormat'); document.execCommand('unlink'); }
   else document.execCommand(cmd);
-  rtUpdateEmpty(ed); rtSyncToolbar(ed);
+  rtDecorate(ed); rtUpdateEmpty(ed); rtSyncToolbar(ed);
+});
+// the custom color picker commits once, when the user closes it
+document.addEventListener('change', (e)=>{
+  const inp = e.target.closest && e.target.closest('[data-rt-colorpick]');
+  if(!inp) return;
+  const ed = inp.closest('.rt-editor-wrap').querySelector('.rt-editor');
+  rtFormat(ed, 'color', inp.value);
+  rtClosePop(ed);
+});
+document.addEventListener('submit', (e)=>{
+  const f = e.target.closest && e.target.closest('[data-rt-btnform]');
+  if(!f) return;
+  e.preventDefault();
+  const pop = f.closest('.rt-pop');
+  const ed = pop.closest('.rt-editor-wrap').querySelector('.rt-editor');
+  const label = f.querySelector('[data-rt-btnlabel]').value.trim();
+  const href = safeLinkHref(f.querySelector('[data-rt-btnurl]').value);
+  const err = f.querySelector('[data-rt-btnerr]');
+  if(!label){ err.textContent = 'Give the button some text.'; err.hidden = false; return; }
+  if(!href){ err.textContent = "That doesn't look like a web address — it should start with https://"; err.hidden = false; return; }
+  const cls = pop.dataset.bstyle==='outline' ? 'rt-button rt-button-outline' : 'rt-button rt-button-primary';
+  const a = pop._btnEl;
+  if(a && ed.contains(a)){
+    a.setAttribute('href', href); a.setAttribute('class', cls);
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener noreferrer');
+    a.textContent = label;
+  } else {
+    rtApply(ed, ()=> document.execCommand('insertHTML', false,
+      `<a class="${cls}" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>&nbsp;`));
+  }
+  rtUpdateEmpty(ed);
+  rtClosePop(ed);
+});
+document.addEventListener('keydown', (e)=>{
+  if(e.key==='Escape'){
+    const pop = e.target.closest && e.target.closest('.rt-pop');
+    if(pop){ rtClosePop(pop.closest('.rt-editor-wrap').querySelector('.rt-editor')); }
+  }
 });
 document.addEventListener('selectionchange', ()=>{
   const sel = window.getSelection();
   if(!sel || !sel.anchorNode) return;
   const el = sel.anchorNode.nodeType===1 ? sel.anchorNode : sel.anchorNode.parentElement;
   const ed = el && el.closest && el.closest('.rt-editor');
-  if(ed) rtSyncToolbar(ed);
+  if(ed){
+    if(sel.rangeCount) ed._rtRange = sel.getRangeAt(0).cloneRange();   // remembered, so the panel can use it after it takes focus
+    rtSyncToolbar(ed);
+  }
 });
 document.addEventListener('input', (e)=>{
   const ed = e.target.closest && e.target.closest('.rt-editor');
@@ -4485,7 +5067,7 @@ document.addEventListener('paste', (e)=>{
   if(!ed) return;
   e.preventDefault();
   const html = e.clipboardData.getData('text/html');
-  if(html) document.execCommand('insertHTML', false, sanitizeRichHtml(html));
+  if(html) document.execCommand('insertHTML', false, sanitizeRichHtml(html, true));
   else document.execCommand('insertText', false, e.clipboardData.getData('text/plain'));
   rtUpdateEmpty(ed);
 });
@@ -4616,7 +5198,8 @@ document.getElementById('publishQuizBtn').addEventListener('click', async ()=>{
   mod.questions = qList;
   mod.blocks = bList;
   const rows = Array.from(document.querySelectorAll('#glossCardList .flashcard-row'));
-  mod.flashcards = rows.map(collectFlashcardData);
+  // a flashcard row nobody typed anything into isn't worth saving (same as empty page blocks)
+  mod.flashcards = rows.map(collectFlashcardData).filter(f=>f.term.trim() || f.definition.trim());
 
   const btn = document.getElementById('publishQuizBtn');
   btn.disabled = true;
