@@ -46,7 +46,10 @@ h1,h2,h3,h4{font-family:var(--display);color:var(--ink);letter-spacing:-.01em}
 .signin-card{background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:44px 40px;max-width:420px;width:100%;position:relative;z-index:1;border:1px solid var(--line-soft)}
 .client-brand{display:flex;align-items:center;gap:10px;margin-bottom:28px}
 .client-logo{width:38px;height:38px;border-radius:10px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:16px;flex-shrink:0;overflow:hidden}
-.client-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.client-logo img{width:100%;height:100%;object-fit:contain;display:block}
+/* an uploaded logo is shown whole (never cropped): on a white tile that is as wide as the logo's own shape needs */
+.client-logo.has-img{width:auto;min-width:38px;max-width:132px;padding:3px;background:#fff;border:1px solid var(--line)}
+.client-logo.has-img img{width:auto;max-width:100%}
 .client-brand .cname{font-size:14px;color:var(--ink-soft);font-weight:500}
 .signin-card h1{font-size:26px;font-weight:700;line-height:1.15;margin-bottom:8px}
 .signin-card .sub{color:var(--ink-soft);font-size:15px;margin-bottom:26px}
@@ -69,6 +72,7 @@ h1,h2,h3,h4{font-family:var(--display);color:var(--ink);letter-spacing:-.01em}
 .sidebar{background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
 .sb-brand{padding:22px 22px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line-soft)}
 .sb-brand .client-logo{width:34px;height:34px;font-size:14px;border-radius:9px}
+.sb-brand .client-logo.has-img{width:auto;min-width:34px;max-width:112px}
 .sb-brand .cname{font-family:var(--display);font-weight:600;font-size:15px;color:var(--ink)}
 .sb-title{padding:16px 22px 14px;border-bottom:1px solid var(--line-soft)}
 .sb-title .label{font-size:11.5px;color:var(--ink-faint);font-weight:500;margin-bottom:2px}
@@ -199,7 +203,9 @@ main{min-width:0}
 .client-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
 .client-card .chead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .client-card .clogo{width:34px;height:34px;border-radius:9px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:14px;overflow:hidden}
-.client-card .clogo img{width:100%;height:100%;object-fit:cover}
+.client-card .clogo img{width:100%;height:100%;object-fit:contain}
+.client-card .clogo.has-img{width:auto;min-width:34px;max-width:112px;padding:3px;background:#fff;border:1px solid var(--line)}
+.client-card .clogo.has-img img{width:auto;max-width:100%}
 .client-card h4{font-size:15px}
 .client-card .curl{font-size:12.5px;color:var(--ink-faint);margin-bottom:14px;font-family:monospace}
 .client-card .link-row{display:flex;align-items:center;gap:6px;margin-bottom:10px;font-size:12px;font-family:monospace}
@@ -229,7 +235,7 @@ main{min-width:0}
 .upload-box .uicon{font-size:22px;margin-bottom:6px}
 .upload-box .utext{font-size:13.5px;color:var(--ink-soft)}
 .upload-preview{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg)}
-.upload-preview img{width:90px;height:56px;object-fit:cover;border-radius:7px;border:1px solid var(--line)}
+.upload-preview img{width:90px;height:56px;object-fit:contain;background:#fff;padding:3px;box-sizing:border-box;border-radius:7px;border:1px solid var(--line)}
 .upload-preview .fname{font-size:13px;color:var(--ink-soft);flex:1}
 .upload-preview button{background:none;border:0;color:var(--ink-faint);font-size:12.5px;text-decoration:underline}
 
@@ -834,7 +840,22 @@ body.is-dragging,body.is-dragging *{cursor:grabbing !important;user-select:none 
 
 /* ================= preview the whole module ================= */
 .preview-overlay{display:none;position:fixed;inset:0;z-index:120;background:var(--bg);flex-direction:column}
-.preview-overlay.show{display:flex}
+.preview-overlay.show{display:flex;animation:pvIn .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes pvIn{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:none}}
+/* the dark top bar drops in only when the preview opens (not on every tab switch / restart, which re-draws it) */
+.preview-overlay.opening .pv-bar{animation:pvBar .36s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pvBar{from{transform:translateY(-100%)}to{transform:none}}
+/* the page itself fades up each time it is drawn — on open, and again when you switch tabs or restart */
+.pv-scroll .page{animation:pvPage .34s .07s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pvPage{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* a picture of the preview that fades away on close, so it doesn't just vanish */
+.pv-ghost{position:fixed;inset:0;z-index:121;pointer-events:none;background:var(--bg);display:flex;flex-direction:column;animation:pvOut .22s ease-in forwards}
+.pv-ghost .pv-bar,.pv-ghost .page{animation:none}
+@keyframes pvOut{to{opacity:0;transform:translateY(16px) scale(.99)}}
+@media (prefers-reduced-motion:reduce){
+  .preview-overlay.show,.preview-overlay.opening .pv-bar,.pv-scroll .page{animation:none}
+  .pv-ghost{display:none}
+}
 .pv-bar{flex:none;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:10px 20px;background:var(--ink);color:#fff}
 .pv-tag{background:var(--coral);color:#fff;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:99px;letter-spacing:.05em;text-transform:uppercase;flex-shrink:0}
 .pv-note{font-size:13px;opacity:.85;flex:1;min-width:220px;line-height:1.4}
@@ -1146,7 +1167,7 @@ body.pv-open{overflow:hidden}
   <div class="admin-screen" id="screenQuizzes">
     <button class="back-link" id="backToClients">← Back to clients</button>
     <div class="section-head">
-      <h2>Managing quiz — <span id="quizClientName">April Housing</span></h2>
+      <h2>Managing module — <span id="quizClientName">April Housing</span></h2>
     </div>
     <p style="color:var(--ink-soft);font-size:13.5px;margin-bottom:14px">Each tab is a bucket learners see as its own item in their left-nav — with its own questions and its own flashcards.</p>
 
@@ -2762,6 +2783,7 @@ function sessionKeyFor(slug){ return 'banner_session_'+slug; }
 
 function setClientLogoEl(el, client){
   el.innerHTML = client.logo ? `<img src="${escapeHtml(client.logo)}" alt="">` : '';
+  el.classList.toggle('has-img', !!client.logo);
   if(!client.logo) el.textContent = client.initials;
 }
 function brandSigninFor(client){
@@ -3267,7 +3289,7 @@ function clientCardTemplate(c, idx){
       <button type="button" data-role="archivebtn">Archive</button>
       <button type="button" class="danger" data-role="deletebtn">Delete permanently</button>
     </div>
-    <div class="chead"><div class="clogo">${logo}</div><h4>${escapeHtml(c.name)}</h4></div>
+    <div class="chead"><div class="clogo${c.logo ? ' has-img' : ''}">${logo}</div><h4>${escapeHtml(c.name)}</h4></div>
     ${(c.allowedDomains && c.allowedDomains.length) ? `<div class="domain-chip" data-role="domainchip" title="Only these email domains can sign up or log in">🔒 ${c.allowedDomains.map(d=>'@'+escapeHtml(d)).join(', ')}</div>` : ''}
     <div class="link-row">
       <span class="link-label">Learner:</span>
@@ -3279,13 +3301,13 @@ function clientCardTemplate(c, idx){
       <a href="${SITE_ORIGIN}/${c.slug}admin" target="_blank" rel="noopener" title="${SITE_ORIGIN}/${c.slug}admin">${SITE_ORIGIN}/${c.slug}admin</a>
       <button type="button" class="copy-link-btn" data-role="copylink" data-link="${SITE_ORIGIN}/${c.slug}admin">Copy</button>
     </div>
-    <div class="cactions"><button type="button" data-role="managequizzes">Manage quizzes</button><button type="button" data-role="editbtn">Edit</button></div>
+    <div class="cactions"><button type="button" data-role="managequizzes">Manage module</button><button type="button" data-role="editbtn">Edit</button></div>
   </div>`;
 }
 function archivedCardTemplate(c, idx){
   const logo = c.logo ? `<img src="${escapeHtml(c.logo)}">` : escapeHtml(c.initials);
   return `<div class="client-card" data-idx="${idx}">
-    <div class="chead"><div class="clogo">${logo}</div><h4>${escapeHtml(c.name)}</h4></div>
+    <div class="chead"><div class="clogo${c.logo ? ' has-img' : ''}">${logo}</div><h4>${escapeHtml(c.name)}</h4></div>
     <div class="link-row">
       <span class="link-label">Learner:</span>
       <a href="${SITE_ORIGIN}/${c.slug}" target="_blank" rel="noopener" title="${SITE_ORIGIN}/${c.slug}">${SITE_ORIGIN}/${c.slug}</a>
@@ -5994,15 +6016,35 @@ function openPreview(){
   pvReturnFocus = document.activeElement;
   renderPreview();
   const o = pvOverlay();
-  o.classList.add('show');
+  o.classList.add('show', 'opening');
+  setTimeout(()=>o.classList.remove('opening'), 600);
   document.body.classList.add('pv-open');
   const admin = document.getElementById('adminView'); if(admin) admin.setAttribute('inert','');
   const closeBtn = o.querySelector('[data-pv="close"]'); if(closeBtn) closeBtn.focus({ preventScroll:true });
   if(window.__updateToTop) window.__updateToTop();
 }
+// leave a picture of the preview behind and fade it out (skipped for people who ask for less motion)
+function fadePreviewAway(o){
+  try{
+    if(!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if(!o.classList.contains('show')) return;
+    const scroller = o.querySelector('.pv-scroll'), top = scroller ? scroller.scrollTop : 0;
+    const g = o.cloneNode(true);
+    g.className = 'pv-ghost';
+    ['id','role','aria-modal','aria-label'].forEach(a=>g.removeAttribute(a));
+    g.setAttribute('aria-hidden','true'); g.setAttribute('inert','');
+    g.querySelectorAll('iframe,video,audio').forEach(n=>n.remove());     // never restart a video for a 0.2 s fade
+    g.querySelectorAll('[id],[data-pv]').forEach(n=>{ n.removeAttribute('id'); n.removeAttribute('data-pv'); });
+    document.body.appendChild(g);
+    const gs = g.querySelector('.pv-scroll'); if(gs) gs.scrollTop = top;
+    const gone = ()=>{ if(g.parentNode) g.remove(); };
+    g.addEventListener('animationend', gone, { once:true });
+    setTimeout(gone, 500);
+  }catch(_){}
+}
 function closePreview(){
   const o = document.getElementById('previewOverlay');
-  if(o){ hsExitFullview(); o.classList.remove('show'); o.innerHTML = ''; }
+  if(o){ hsExitFullview(); fadePreviewAway(o); o.classList.remove('show', 'opening'); o.innerHTML = ''; }
   document.body.classList.remove('pv-open');
   const admin = document.getElementById('adminView'); if(admin) admin.removeAttribute('inert');
   pvState = null;
